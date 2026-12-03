@@ -1,1021 +1,504 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- CUSTOMIZE: Your Name & Title -->
-  <title>Haseeb Ali — Economics, Interactive Systems &amp; Digital Craft</title>
-  <meta name="description" content="Personal portfolio, interactive simulations, and essays by Haseeb Ali." />
+  <title>HASEEB | Portfolio</title>
 
-  <!-- Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Telemetry) -->
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js Import Map (Allows any section file to import Three.js directly without build tools) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 
   <style>
     /* ==========================================================================
-       1. OBSIDIAN TERMINAL & ANALOG INSTRUMENT TOKENS
+       GLOBAL OBSIDIAN DESIGN TOKENS (Matched to Reference)
        ========================================================================== */
     :root {
-      --bg-void: #08090b;
-      --bg-panel: #0f1116;
-      --bg-panel-elevated: #151820;
-      --border-hairline: rgba(255, 255, 255, 0.08);
-      --border-active: rgba(255, 255, 255, 0.22);
+      color-scheme: dark;
 
-      --text-primary: #f4f5f7;
-      --text-secondary: #98a0ad;
-      --text-muted: #5e6673;
+      /* Core Obsidian Surfaces */
+      --bg-primary: #09090b;
+      --bg-secondary: #0d0d11;
+      --bg-elevated: #121218;
+      --bg-card: #111116;
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.05);
 
+      /* Uniform Architectural Grid Lines */
+      --grid-line: rgba(255, 255, 255, 0.045);
+      --grid-size: 48px;
+
+      /* Typography Colors */
+      --text-primary: #f4f4f6;
+      --text-secondary: #8e909e;
+      --text-muted: #525461;
+
+      /* Telemetry & UI Accents (Amber, Emerald & Crisp White) */
+      --accent-primary: #ffffff;
       --accent-amber: #f59e0b;
-      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-amber-bg: rgba(245, 158, 11, 0.08);
+      --accent-amber-border: rgba(245, 158, 11, 0.25);
       --accent-emerald: #10b981;
-      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
-      --accent-cyan: #38bdf8;
-      --accent-cyan-soft: rgba(56, 189, 248, 0.12);
+      --accent-glow: #f59e0b;
 
+      /* Font Families */
       --font-display: 'Space Grotesk', sans-serif;
       --font-sans: 'Inter', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
+
+      /* Layout Metrics */
+      --nav-height: 68px;
+      --section-padding: 5.5rem 1.5rem;
+      --max-width: 1140px;
     }
 
+    /* ==========================================================================
+       RESET & OBSIDIAN ARCHITECTURAL BACKGROUND
+       ========================================================================== */
     *, *::before, *::after {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-void);
+      background-color: var(--bg-primary);
       color: var(--text-primary);
       font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.06), transparent 38%),
-        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.05), transparent 40%),
-        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      line-height: 1.6;
+      background-color: var(--bg-primary);
+
+      /* Uniform Horizontal & Vertical Obsidian Architectural Grid */
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: var(--grid-size) var(--grid-size);
+      background-position: center top;
+      background-attachment: fixed;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      background: none;
-      border: none;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
+    /* Subtle top radial lighting */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.025) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: -1;
     }
 
     /* ==========================================================================
-       2. TOP TELEMETRY NAVBAR
+       SHARED UTILITY CLASSES FOR ALL SECTION FILES
        ========================================================================== */
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(8, 9, 11, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-hairline);
+    main {
+      padding-top: var(--nav-height);
     }
 
-    .top-bar-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 62px;
-      gap: 1rem;
+    .section-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--section-padding);
     }
 
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
+    .section-kicker {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
       font-weight: 700;
-      letter-spacing: 0.04em;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
+    .obsidian-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .obsidian-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background-color: var(--bg-elevated);
+    }
+
+    .telemetry-amber {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+    }
+
+    .telemetry-emerald {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+    }
+
+    /* Universal Scroll-Reveal Transition Class */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       INITIAL LOADER OVERLAY
+       ========================================================================== */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      z-index: 9999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--border-glass);
+      border-top-color: var(--accent-glow);
       border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 10px var(--accent-emerald);
-      animation: pulse 2.2s infinite;
+      animation: spin 0.75s linear infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+    .loader-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       INTEGRATED OBSIDIAN NAVIGATION BAR (Matched to Reference)
+       ========================================================================== */
+    .obsidian-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .obsidian-nav-inner {
+      max-width: var(--max-width);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-brand:hover {
+      opacity: 0.85;
+    }
+
+    .nav-brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .nav-brand-muted {
+      color: var(--text-muted);
+      font-weight: 400;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
       color: var(--text-secondary);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
       color: var(--text-primary);
     }
 
-    .status-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      background: var(--accent-amber-soft);
-      color: var(--accent-amber);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-    }
-
-    /* ==========================================================================
-       3. HERO: EDITORIAL CONSOLE + INTERACTIVE EQUILIBRIUM SANDBOX
-       ========================================================================== */
-    .hero {
-      padding: 3.5rem 0 2.5rem;
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 1.5rem;
-      align-items: stretch;
-    }
-
-    .panel {
-      background: linear-gradient(180deg, rgba(21, 24, 32, 0.85) 0%, rgba(15, 17, 22, 0.95) 100%);
-      border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      padding: 1.75rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.25s ease;
-    }
-
-    .panel:hover {
-      border-color: var(--border-active);
-    }
-
-    .hero-intro {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.75rem;
-    }
-
-    .kicker {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-amber);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-    }
-
-    .hero-title span {
-      background: linear-gradient(90deg, var(--accent-amber), var(--accent-emerald));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      line-height: 1.65;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn-primary {
-      background: var(--text-primary);
-      color: var(--bg-void);
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 0.78rem 1.3rem;
-      border-radius: 10px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-amber);
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
-      border: 1px solid var(--border-active);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-primary);
-      font-size: 0.88rem;
-      font-weight: 500;
-      padding: 0.76rem 1.25rem;
-      border-radius: 10px;
-      transition: background 0.2s ease;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    /* Interactive Supply/Demand Market Simulator Panel */
-    .sim-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .sim-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-    }
-
-    .sim-badge {
-      color: var(--accent-emerald);
-      background: var(--accent-emerald-soft);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-
-    #marketCanvas {
-      width: 100%;
-      height: 230px;
-      display: block;
-      background: rgba(8, 9, 11, 0.65);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-    }
-
-    .sim-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .slider-box {
-      background: rgba(8, 9, 11, 0.55);
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
-    }
-
-    .slider-label {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.45rem;
-    }
-
-    .slider-label strong {
-      color: var(--text-primary);
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent-amber);
-      cursor: pointer;
-    }
-
-    /* ==========================================================================
-       4. SELECTED WORK & INTERACTIVE INSPECTOR
-       ========================================================================== */
-    .section {
-      padding: 2.75rem 0;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .section-sub {
+    .nav-clock {
       font-family: var(--font-mono);
       font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .work-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .project-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.9rem;
-    }
-
-    .project-card {
-      text-align: left;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 155px;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-active);
-    }
-
-    .project-card.active {
-      background: var(--bg-panel-elevated);
-      border-color: var(--accent-amber);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .tag-pill {
-      padding: 0.18rem 0.5rem;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-    }
-
-    .card-name {
-      font-family: var(--font-display);
-      font-size: 1.12rem;
-      font-weight: 600;
-      line-height: 1.25;
-      margin-bottom: 0.4rem;
-    }
-
-    .card-meta {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent-emerald);
-    }
-
-    /* Right Inspector Panel */
-    .inspector-panel {
-      position: sticky;
-      top: 82px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .inspector-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--accent-cyan);
-    }
-
-    .inspector-title {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .inspector-desc {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      line-height: 1.65;
-    }
-
-    .spec-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      background: rgba(8, 9, 11, 0.55);
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 0.9rem;
-    }
-
-    .spec-item span {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .spec-item strong {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       5. CAPABILITIES & FOCUS PILLARS (3 CARDS)
-       ========================================================================== */
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.1rem;
-    }
-
-    .pillar-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 1.5rem;
-    }
-
-    .pillar-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-weight: 500;
       color: var(--accent-amber);
-      margin-bottom: 0.65rem;
-      display: block;
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      user-select: none;
     }
 
-    .pillar-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-    }
-
-    .pillar-body {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* ==========================================================================
-       6. FOOTER / TERMINAL CONTACT
-       ========================================================================== */
-    .footer {
-      margin-top: 2rem;
-      border-top: 1px solid var(--border-hairline);
-      padding: 2.75rem 0 3.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-
-    .footer-title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-
-    .footer-sub {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-    }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    /* ==========================================================================
-       7. RESPONSIVE
-       ========================================================================== */
-    @media (max-width: 940px) {
-      .hero,
-      .work-grid {
-        grid-template-columns: 1fr;
-      }
-      .inspector-panel {
-        position: static;
-      }
-      .pillars-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 580px) {
-      .project-list,
-      .sim-controls {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 720px) {
       .nav-links {
         display: none;
+      }
+      .nav-brand {
+        font-size: 0.78rem;
+      }
+      .nav-clock {
+        font-size: 0.72rem;
+        padding: 0.3rem 0.7rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       STICKY TELEMETRY HEADER
-       ======================================================================== -->
-  <header class="top-bar">
-    <div class="container top-bar-inner">
-      <!-- CUSTOMIZE: Your Name / Handle -->
-      <a href="#" class="brand-mark">
-        <span class="pulse-dot"></span>
-        <span>HASEEB.ALI // INDEX</span>
-      </a>
+  <!-- Loading Overlay -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="spinner"></div>
+    <span class="loader-label">Initializing System</span>
+  </div>
 
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#work">01. WORK</a>
-        <a href="#focus">02. DISCIPLINES</a>
-        <a href="#contact">03. CONTACT</a>
-      </nav>
+  <!-- Navigation Section (Integrated from navbar.html) -->
+  <header id="section-navbar">
+    <nav class="obsidian-nav" aria-label="Primary Navigation">
+      <div class="obsidian-nav-inner">
+        <!-- Left: HASEEB -->
+        <a href="#" class="nav-brand">
+          <span class="nav-brand-dot"></span>
+          <span>HASEEB <span class="nav-brand-muted">// INDEX</span></span>
+        </a>
 
-      <span class="status-pill" id="liveClock">SYS ONLINE</span>
-    </div>
+        <!-- Center: Section Telemetry Links -->
+        <div class="nav-links">
+          <a href="#section-projects">01. Work</a>
+          <a href="#section-skills">02. Disciplines</a>
+          <a href="#section-contact">03. Contact</a>
+        </div>
+
+        <!-- Right: Live Clock (AM / PM) -->
+        <div class="nav-clock" title="Local Time">
+          <span id="nav-live-clock">12:00:00 AM</span>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main class="container">
-    <!-- ======================================================================
-         HERO + INTERACTIVE EQUILIBRIUM SIMULATOR
-         ====================================================================== -->
-    <section class="hero">
-      <div class="panel hero-intro">
-        <div>
-          <span class="kicker">// Economics &bull; Systems &bull; Digital Media</span>
-          <h1 class="hero-title">
-            Decoding <span>incentives</span>, game economies, and digital craft.
-          </h1>
-        </div>
-
-        <p class="hero-desc">
-          I'm an economics student exploring how rules, scarcity, and psychology govern both real-world markets and virtual worlds. I build lightweight web tools, visual essays, and clean interfaces.
-        </p>
-
-        <div class="cta-row">
-          <a href="#work" class="btn-primary">Inspect Projects</a>
-          <!-- CUSTOMIZE: Your GitHub URL -->
-          <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub Profile &rarr;</a>
-        </div>
-      </div>
-
-      <!-- Interactive Live Supply & Demand Simulator -->
-      <div class="panel sim-panel">
-        <div class="sim-header">
-          <span>FIG 01 // INTERACTIVE MARKET EQUILIBRIUM</span>
-          <span class="sim-badge" id="eqReadout">P*: 50.0 | Q*: 50.0</span>
-        </div>
-
-        <canvas id="marketCanvas" aria-label="Interactive supply and demand curve simulation"></canvas>
-
-        <div class="sim-controls">
-          <div class="slider-box">
-            <div class="slider-label">
-              <span>DEMAND SHIFT (D)</span>
-              <strong id="demandVal">+0%</strong>
-            </div>
-            <input type="range" id="demandSlider" min="-35" max="35" value="0" />
-          </div>
-
-          <div class="slider-box">
-            <div class="slider-label">
-              <span>SUPPLY SHIFT (S)</span>
-              <strong id="supplyVal">+0%</strong>
-            </div>
-            <input type="range" id="supplySlider" min="-35" max="35" value="0" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SELECTED WORK & INTERACTIVE INSPECTOR
-         ====================================================================== -->
-    <section id="work" class="section">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Selected Work &amp; Research</h2>
-          <p class="section-sub">SELECT ANY MODULE TO INSPECT ARCHITECTURE &amp; NOTES</p>
-        </div>
-      </div>
-
-      <div class="work-grid">
-        <!-- Left Grid of Cards -->
-        <div class="project-list" id="projectList">
-          <button type="button" class="project-card active" data-index="0">
-            <div>
-              <div class="card-top">
-                <span>MOD // 01</span>
-                <span class="tag-pill">ECONOMICS</span>
-              </div>
-              <h3 class="card-name">Virtual Economies &amp; In-Game Inflation</h3>
-            </div>
-            <span class="card-meta">VISUAL ESSAY &bull; IN PROGRESS</span>
-          </button>
-
-          <button type="button" class="project-card" data-index="1">
-            <div>
-              <div class="card-top">
-                <span>MOD // 02</span>
-                <span class="tag-pill">WEB TOOL</span>
-              </div>
-              <h3 class="card-name">15-Minute Frictionless Focus Engine</h3>
-            </div>
-            <span class="card-meta">VANILLA JS &bull; PROTOTYPE</span>
-          </button>
-
-          <button type="button" class="project-card" data-index="2">
-            <div>
-              <div class="card-top">
-                <span>MOD // 03</span>
-                <span class="tag-pill">GAME THEORY</span>
-              </div>
-              <h3 class="card-name">Behavioral Paradoxes in Modern Games</h3>
-            </div>
-            <span class="card-meta">SCRIPTING &bull; SERIES</span>
-          </button>
-
-          <button type="button" class="project-card" data-index="3">
-            <div>
-              <div class="card-top">
-                <span>MOD // 04</span>
-                <span class="tag-pill">FINANCE</span>
-              </div>
-              <h3 class="card-name">Creator Cashflow &amp; Runway Ledger</h3>
-            </div>
-            <span class="card-meta">MODELING &bull; CONCEPT</span>
-          </button>
-        </div>
-
-        <!-- Right Live Inspector -->
-        <aside class="panel inspector-panel" aria-live="polite">
-          <div class="inspector-header">
-            <span id="inspCode">MODULE 01 // SPECIFICATION</span>
-            <span id="inspStatus">ACTIVE</span>
-          </div>
-
-          <h3 class="inspector-title" id="inspTitle">Virtual Economies &amp; In-Game Inflation</h3>
-          <p class="inspector-desc" id="inspDesc">
-            An illustrated deep-dive comparing multiplayer auction houses, currency sinks, and loot-drop rates to real-world central banking, scarcity, and hyperinflation.
-          </p>
-
-          <div class="spec-grid">
-            <div class="spec-item">
-              <span>DOMAIN</span>
-              <strong id="inspDomain">Macro &amp; Game Design</strong>
-            </div>
-            <div class="spec-item">
-              <span>FORMAT</span>
-              <strong id="inspFormat">Video Essay + Charts</strong>
-            </div>
-          </div>
-
-          <!-- CUSTOMIZE: Update href to your repo or project link -->
-          <a id="inspLink" href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center;">
-            Open Repository &rarr;
-          </a>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         CORE DISCIPLINES
-         ====================================================================== -->
-    <section id="focus" class="section">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Core Disciplines</h2>
-          <p class="section-sub">WHERE ANALYTICAL RIGOR MEETS DIGITAL CREATION</p>
-        </div>
-      </div>
-
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <span class="pillar-num">01 // ECONOMIC SYSTEMS</span>
-          <h3 class="pillar-title">Incentives &amp; Market Design</h3>
-          <p class="pillar-body">
-            Studying price discovery, behavioral biases, and mechanism design—applying economic intuition to digital platforms and competitive ecosystems.
-          </p>
-        </article>
-
-        <article class="pillar-card">
-          <span class="pillar-num">02 // VISUAL STORYTELLING</span>
-          <h3 class="pillar-title">Essays &amp; Explainers</h3>
-          <p class="pillar-body">
-            Distilling dense concepts from game theory and macroeconomics into clear, engaging visual narratives and structured scripts.
-          </p>
-        </article>
-
-        <article class="pillar-card">
-          <span class="pillar-num">03 // WEB ARCHITECTURE</span>
-          <h3 class="pillar-title">Lightweight Interfaces</h3>
-          <p class="pillar-body">
-            Building fast, single-file interactive simulations, calculators, and personal dashboards with zero bloat.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         FOOTER / CONTACT
-         ====================================================================== -->
-    <footer id="contact" class="footer">
-      <div>
-        <h2 class="footer-title">Let's build or discuss an idea.</h2>
-        <p class="footer-sub">Open to research collaborations, creative projects, and web builds.</p>
-      </div>
-
-      <div class="footer-actions">
-        <!-- CUSTOMIZE: Your Email & GitHub -->
-        <a href="mailto:haseeb.ali@example.com" class="btn-primary">haseeb.ali@example.com</a>
-        <button type="button" id="copyEmailBtn" data-email="haseeb.ali@example.com" class="btn-ghost">Copy Email</button>
-        <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub</a>
-      </div>
-    </footer>
+  <!-- Main Portfolio Sections (Loaded in order from root directory) -->
+  <main>
+    <div id="section-hero"></div>
+    <div id="section-about"></div>
+    <div id="section-skills"></div>
+    <div id="section-projects"></div>
+    <div id="section-experience"></div>
+    <div id="section-contact"></div>
   </main>
 
-  <!-- ========================================================================
-       INTERACTIVE CANVAS & INSPECTOR LOGIC
-       ======================================================================== -->
+  <!-- Footer Section (footer.html) -->
+  <footer id="section-footer"></footer>
+
+  <!-- ==========================================================================
+       MODULAR FLAT-ROOT SECTION LOADER & PERFORMANCE HELPERS
+       ========================================================================== -->
   <script>
-    (function () {
-      /* 1. Live Clock */
-      const clockEl = document.getElementById("liveClock");
+    // Live Clock Controller (Navbar)
+    (function initObsidianClock() {
+      const clockEl = document.getElementById("nav-live-clock");
+      if (!clockEl) return;
+
       function updateClock() {
         const now = new Date();
-        clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        let hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const seconds = String(now.getSeconds()).padStart(2, "0");
+        const period = hours >= 12 ? "PM" : "AM";
+        hours = hours % 12 || 12;
+        const formattedHours = String(hours).padStart(2, "0");
+        clockEl.textContent = `${formattedHours}:${minutes}:${seconds} ${period}`;
       }
+
       updateClock();
       setInterval(updateClock, 1000);
+    })();
 
-      /* 2. Project Inspector Data & Selection */
-      const projects = [
-        {
-          code: "MODULE 01 // SPECIFICATION",
-          status: "IN PROGRESS",
-          title: "Virtual Economies & In-Game Inflation",
-          desc: "An illustrated deep-dive comparing multiplayer auction houses, currency sinks, and loot-drop rates to real-world central banking, scarcity, and hyperinflation.",
-          domain: "Macro & Game Design",
-          format: "Video Essay + Charts",
-          link: "https://github.com/yourusername"
+    // Registry of remaining root-level section files mapped to their target containers
+    const PORTFOLIO_SECTIONS = [
+      { id: "section-hero",       file: "hero.html" },
+      { id: "section-about",      file: "about.html" },
+      { id: "section-skills",     file: "skills.html" },
+      { id: "section-projects",   file: "projects.html" },
+      { id: "section-experience", file: "experience.html" },
+      { id: "section-contact",    file: "contact.html" },
+      { id: "section-footer",     file: "footer.html" }
+    ];
+
+    /**
+     * 3D / Canvas Visibility Observer:
+     * Allows Three.js or 2D Canvas sections to pause rendering when scrolled off-screen.
+     */
+    window.observeSectionVisibility = function(element, onVisibilityChange) {
+      if (!element) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => onVisibilityChange(entry.isIntersecting));
         },
-        {
-          code: "MODULE 02 // SPECIFICATION",
-          status: "PROTOTYPE",
-          title: "15-Minute Frictionless Focus Engine",
-          desc: "A zero-setup browser sprint timer built to eliminate friction—designed around committing to fifteen uninterrupted minutes of deep output.",
-          domain: "Productivity Utility",
-          format: "Single-File Web App",
-          link: "https://github.com/yourusername"
+        { threshold: 0.05 }
+      );
+      observer.observe(element);
+    };
+
+    /**
+     * Scroll-Reveal Observer:
+     * Triggers `.is-visible` on any element using `.reveal` across dynamically loaded sections.
+     */
+    window.initScrollReveals = function(root = document) {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
         },
-        {
-          code: "MODULE 03 // SPECIFICATION",
-          status: "SCRIPTING",
-          title: "Behavioral Paradoxes in Modern Games",
-          desc: "Concise visual stories unpacking sunk-cost traps, Goodhart's Law, and Cobra Effects inside competitive matchmaking and digital economies.",
-          domain: "Behavioral Economics",
-          format: "Short-Form Series",
-          link: "https://github.com/yourusername"
-        },
-        {
-          code: "MODULE 04 // SPECIFICATION",
-          status: "CONCEPT",
-          title: "Creator Cashflow & Runway Ledger",
-          desc: "A clean financial framework for students and independent builders to smooth variable project income into a predictable monthly baseline.",
-          domain: "Personal Finance",
-          format: "Interactive Model",
-          link: "https://github.com/yourusername"
-        }
-      ];
+        { threshold: 0.1 }
+      );
+      root.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+    };
 
-      const cards = document.querySelectorAll(".project-card");
-      cards.forEach((card) => {
-        card.addEventListener("click", () => {
-          cards.forEach((c) => c.classList.remove("active"));
-          card.classList.add("active");
-          const item = projects[Number(card.getAttribute("data-index"))];
-          document.getElementById("inspCode").textContent = item.code;
-          document.getElementById("inspStatus").textContent = item.status;
-          document.getElementById("inspTitle").textContent = item.title;
-          document.getElementById("inspDesc").textContent = item.desc;
-          document.getElementById("inspDomain").textContent = item.domain;
-          document.getElementById("inspFormat").textContent = item.format;
-          document.getElementById("inspLink").href = item.link;
-        });
-      });
+    /**
+     * Dynamically fetches a self-contained section HTML file from the root directory,
+     * injects its HTML & <style>, and executes all embedded <script> / <script type="module"> tags.
+     */
+    async function loadSection({ id, file }) {
+      const container = document.getElementById(id);
+      if (!container) return;
 
-      /* 3. Copy Email Button */
-      const copyBtn = document.getElementById("copyEmailBtn");
-      copyBtn.addEventListener("click", () => {
-        const email = copyBtn.getAttribute("data-email");
-        const temp = document.createElement("textarea");
-        temp.value = email;
-        temp.style.position = "fixed";
-        temp.style.opacity = "0";
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          document.execCommand("copy");
-          copyBtn.textContent = "Copied!";
-          setTimeout(() => {
-            copyBtn.textContent = "Copy Email";
-          }, 2200);
-        } catch (err) {}
-        document.body.removeChild(temp);
-      });
-
-      /* 4. Interactive Supply & Demand Canvas */
-      const canvas = document.getElementById("marketCanvas");
-      const ctx = canvas.getContext("2d");
-      const demandSlider = document.getElementById("demandSlider");
-      const supplySlider = document.getElementById("supplySlider");
-      const demandVal = document.getElementById("demandVal");
-      const supplyVal = document.getElementById("supplyVal");
-      const eqReadout = document.getElementById("eqReadout");
-
-      function drawMarket() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const w = rect.width;
-        const h = rect.height;
-        const pad = 28;
-
-        ctx.clearRect(0, 0, w, h);
-
-        // Subtle grid lines
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
-        ctx.lineWidth = 1;
-        for (let i = 1; i <= 4; i++) {
-          const gx = pad + ((w - pad * 2) * i) / 4;
-          const gy = pad + ((h - pad * 2) * i) / 4;
-          ctx.beginPath();
-          ctx.moveTo(gx, pad);
-          ctx.lineTo(gx, h - pad);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(pad, gy);
-          ctx.lineTo(w - pad, gy);
-          ctx.stroke();
-        }
-
-        // Axes
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(pad, pad);
-        ctx.lineTo(pad, h - pad);
-        ctx.lineTo(w - pad, h - pad);
-        ctx.stroke();
-
-        // Normalized [0, 100] coordinates
-        const dShift = Number(demandSlider.value);
-        const sShift = Number(supplySlider.value);
-
-        demandVal.textContent = (dShift >= 0 ? "+" : "") + dShift + "%";
-        supplyVal.textContent = (sShift >= 0 ? "+" : "") + sShift + "%";
-
-        // Demand: P = 100 + dShift - Q
-        // Supply: P = 0 - sShift + Q
-        // Equilibrium: 100 + dShift - Q = -sShift + Q => 2Q = 100 + dShift + sShift
-        const eqQ = Math.max(10, Math.min(90, (100 + dShift + sShift) / 2));
-        const eqP = Math.max(10, Math.min(90, eqQ - sShift));
-
-        eqReadout.textContent = `P*: ${eqP.toFixed(1)} | Q*: ${eqQ.toFixed(1)}`;
-
-        const toX = (q) => pad + (q / 100) * (w - pad * 2);
-        const toY = (p) => h - pad - (p / 100) * (h - pad * 2);
-
-        // Consumer & Producer Surplus Shading
-        ctx.fillStyle = "rgba(245, 158, 11, 0.08)";
-        ctx.beginPath();
-        ctx.moveTo(toX(0), toY(eqP));
-        ctx.lineTo(toX(eqQ), toY(eqP));
-        ctx.lineTo(toX(0), toY(Math.min(100, 100 + dShift)));
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "rgba(16, 185, 129, 0.08)";
-        ctx.beginPath();
-        ctx.moveTo(toX(0), toY(eqP));
-        ctx.lineTo(toX(eqQ), toY(eqP));
-        ctx.lineTo(toX(0), toY(Math.max(0, -sShift)));
-        ctx.closePath();
-        ctx.fill();
-
-        // Demand Curve (Amber)
-        ctx.strokeStyle = "#f59e0b";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(toX(0), toY(Math.max(0, Math.min(100, 100 + dShift))));
-        ctx.lineTo(toX(100), toY(Math.max(0, Math.min(100, dShift))));
-        ctx.stroke();
-
-        // Supply Curve (Emerald)
-        ctx.strokeStyle = "#10b981";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(toX(0), toY(Math.max(0, Math.min(100, -sShift))));
-        ctx.lineTo(toX(100), toY(Math.max(0, Math.min(100, 100 - sShift))));
-        ctx.stroke();
-
-        // Dashed Equilibrium Guides
-        const cx = toX(eqQ);
-        const cy = toY(eqP);
-
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(pad, cy);
-        ctx.lineTo(cx, cy);
-        ctx.lineTo(cx, h - pad);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Equilibrium Glow Point
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(245, 158, 11, 0.5)";
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 9, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Axis Labels
-        ctx.fillStyle = "#98a0ad";
-        ctx.font = "500 10px 'JetBrains Mono', monospace";
-        ctx.fillText("PRICE (P)", pad + 6, pad + 10);
-        ctx.fillText("OUTPUT (Q)", w - pad - 62, h - pad - 6);
+      // Safe fallback for non-HTTP sandbox previews (blob: / file:)
+      const isHttpProtocol = window.location.protocol === "http:" || window.location.protocol === "https:";
+      if (!isHttpProtocol) {
+        container.innerHTML = `
+          <div style="max-width: var(--max-width); margin: 1rem auto; padding: 1.25rem; border: 1px dashed var(--border-glass); border-radius: 10px; background: var(--bg-card); font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); text-align: center;">
+            [MODULE SLOT: <span style="color: var(--accent-glow);">${file}</span> — auto-loads on GitHub Pages / HTTP server]
+          </div>
+        `;
+        return;
       }
 
-      demandSlider.addEventListener("input", drawMarket);
-      supplySlider.addEventListener("input", drawMarket);
-      window.addEventListener("resize", drawMarket);
-      window.onload = drawMarket;
-    })();
+      try {
+        const response = await fetch(new URL(file, window.location.href).href);
+        if (!response.ok) {
+          console.info(`Section pending creation: ${file}`);
+          return;
+        }
+
+        const html = await response.text();
+        container.innerHTML = html;
+
+        // Re-create and execute scripts inside the injected section
+        const scripts = container.querySelectorAll("script");
+        scripts.forEach((oldScript) => {
+          const newScript = document.createElement("script");
+          Array.from(oldScript.attributes).forEach((attr) => {
+            newScript.setAttribute(attr.name, attr.value);
+          });
+          newScript.textContent = oldScript.textContent;
+          document.body.appendChild(newScript);
+          oldScript.remove();
+        });
+      } catch (error) {
+        console.warn(`Unable to load ${file}:`, error.message);
+      }
+    }
+
+    // Initialize all sections and remove loading screen
+    async function initPortfolio() {
+      await Promise.all(PORTFOLIO_SECTIONS.map(loadSection));
+      window.initScrollReveals();
+
+      const loader = document.getElementById("page-loader");
+      if (loader) {
+        requestAnimationFrame(() => loader.classList.add("hidden"));
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initPortfolio);
   </script>
+
 </body>
 </html>
