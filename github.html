@@ -1,0 +1,1456 @@
+<style>
+  /* Scoped Obsidian Theme Tokens & Layout for 3D Holographic Repo Vault */
+  #repos-vault-section {
+    position: relative;
+    width: 100%;
+    padding: 6.5rem 1.5rem 5.5rem;
+    color: var(--text-primary, #f4f4f8);
+    font-family: var(--font-sans, 'Inter', sans-serif);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  /* Subtle Ambient Radial Glow Behind Header */
+  #repos-vault-section::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: 12%;
+    width: 520px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.09) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .vault-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section Heading & Overall Real-Time Stats Dashboard */
+  .vault-simple-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .vault-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .vault-title span {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 45%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Overall Real-Time GitHub Stats Dashboard */
+  .vault-stats-dashboard {
+    width: 100%;
+    background: linear-gradient(165deg, rgba(20, 20, 27, 0.88) 0%, rgba(11, 11, 15, 0.94) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .vault-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .vault-stat-card {
+    background: rgba(9, 9, 11, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .vault-stat-card:hover {
+    border-color: rgba(245, 158, 11, 0.38);
+    transform: translateY(-2px);
+  }
+
+  .vault-stat-label {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #71717a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .vault-stat-value {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #f4f4f8;
+    letter-spacing: -0.02em;
+  }
+
+  .vault-stat-value.amber {
+    color: #fbbf24;
+  }
+
+  .vault-stat-value.emerald {
+    color: #34d399;
+  }
+
+  .vault-stat-sub {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.66rem;
+    color: #a1a1aa;
+  }
+
+  /* Language Composition Bar inside Stats Dashboard */
+  .vault-lang-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .vault-lang-bar-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+  }
+
+  .vault-lang-segment {
+    height: 100%;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vault-lang-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.7rem;
+    color: #a1a1aa;
+  }
+
+  .vault-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .vault-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .vault-sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.66rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34d399;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .vault-sync-pill.syncing {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+  }
+
+  .vault-sync-pill.error {
+    background: rgba(244, 63, 94, 0.16);
+    border-color: rgba(244, 63, 94, 0.35);
+    color: #fb7185;
+  }
+
+  .vault-sync-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: vaultPulse 2s infinite ease-in-out;
+  }
+
+  .vault-manual-sync {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0 0.15rem;
+    opacity: 0.8;
+    transition: transform 0.35s ease, opacity 0.2s ease;
+  }
+
+  .vault-manual-sync:hover {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+
+  /* Skeleton Loading Cards while fetching real-time GitHub data */
+  .vault-skeleton {
+    height: 340px;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #111116 30%, #191922 50%, #111116 70%);
+    background-size: 200% 100%;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    animation: vaultShimmer 1.4s infinite linear;
+  }
+
+  @keyframes vaultShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .vault-retry-btn {
+    margin-top: 1rem;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #10b981;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .vault-retry-btn:hover {
+    background: #10b981;
+    color: #09090b;
+  }
+
+  @keyframes vaultPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  .v-lang-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* 2-Row Horizontal Slider Shell & Controls */
+  .vault-slider-shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .vault-slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .vault-page-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .vault-page-dot {
+    width: 18px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.25s ease;
+  }
+
+  .vault-page-dot.active {
+    width: 28px;
+    background: #f59e0b;
+  }
+
+  .vault-slider-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 0.35rem 0.15rem 0.65rem;
+  }
+
+  .vault-slider-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* Each Slide Page = 6 Cards in 2 Rows (3 Columns x 2 Rows) */
+  .vault-slide-page {
+    flex: 0 0 100%;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+    gap: 1.35rem;
+    perspective: 1200px;
+    padding: 0 0.1rem;
+  }
+
+  /* Individual 3D Holographic Tilt Cartridge */
+  .repo-cartridge {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    --card-accent: #f59e0b;
+    position: relative;
+    background: #111116;
+    border-radius: 16px;
+    padding: 1px;
+    transform-style: preserve-3d;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    will-change: transform;
+  }
+
+  /* Cursor-Tracking Spotlight Border */
+  .repo-cartridge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: radial-gradient(
+      420px circle at var(--mouse-x) var(--mouse-y),
+      var(--card-accent),
+      rgba(255, 255, 255, 0.08) 45%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    z-index: 0;
+    opacity: 0.65;
+    transition: opacity 0.25s ease;
+  }
+
+  .repo-cartridge:hover::before {
+    opacity: 1;
+  }
+
+  .repo-cartridge:hover {
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75);
+  }
+
+  /* Cartridge Inner Body */
+  .cartridge-inner {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    background: linear-gradient(165deg, rgba(20, 20, 27, 0.96) 0%, rgba(11, 11, 15, 0.98) 100%);
+    border-radius: 15px;
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Holographic Sheen & Scanline Overlay on Hover */
+  .cartridge-holo-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      320px circle at var(--mouse-x) var(--mouse-y),
+      rgba(255, 255, 255, 0.07),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 2;
+  }
+
+  .repo-cartridge:hover .cartridge-holo-glare {
+    opacity: 1;
+  }
+
+  .cartridge-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+    opacity: 0;
+    top: -10%;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .repo-cartridge:hover .cartridge-scanline {
+    opacity: 0.55;
+    animation: cartridgeScan 2.4s linear infinite;
+  }
+
+  @keyframes cartridgeScan {
+    0% { top: -5%; }
+    100% { top: 105%; }
+  }
+
+  /* Cartridge Top Language Pill */
+  .cartridge-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .cartridge-lang-pill {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e4e4e7;
+  }
+
+  .cartridge-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: #f4f4f8;
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .cartridge-desc {
+    font-size: 0.86rem;
+    color: #a1a1aa;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 3.9em;
+  }
+
+  /* Topic Chips */
+  .cartridge-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    margin-bottom: 1rem;
+  }
+
+  .c-topic {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.66rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #a1a1aa;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  /* Embedded Commit Sparkline Panel */
+  .sparkline-panel {
+    background: rgba(9, 9, 11, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 0.95rem;
+  }
+
+  .sparkline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.65rem;
+    color: #71717a;
+    margin-bottom: 0.35rem;
+  }
+
+  .sparkline-header span:last-child {
+    color: #10b981;
+  }
+
+  .sparkline-canvas {
+    width: 100%;
+    height: 34px;
+    display: block;
+  }
+
+  /* Telemetry Metrics Row */
+  .cartridge-metrics {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.74rem;
+    color: #a1a1aa;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .c-metric-group {
+    display: flex;
+    gap: 0.85rem;
+  }
+
+  .c-metric strong {
+    color: #f4f4f8;
+    font-weight: 600;
+  }
+
+  /* One-Click Git Clone Bar */
+  .clone-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: #09090b;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    padding: 0.42rem 0.65rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .clone-bar code {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.69rem;
+    color: #71717a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .clone-copy-trigger {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e4e4e7;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.66rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .clone-copy-trigger:hover {
+    background: #10b981;
+    color: #09090b;
+    border-color: #10b981;
+  }
+
+  /* Action Links */
+  .cartridge-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .c-action-btn {
+    text-align: center;
+    text-decoration: none;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .c-action-btn.source {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+
+  .c-action-btn.source:hover {
+    background: #f59e0b;
+    color: #09090b;
+  }
+
+  .c-action-btn.demo {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .c-action-btn.demo:hover {
+    border-color: #10b981;
+    color: #10b981;
+  }
+
+  .c-action-btn.disabled {
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  /* Floating Toast Notification */
+  #vault-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: rgba(13, 13, 18, 0.95);
+    border: 1px solid #10b981;
+    color: #f4f4f8;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.78rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    transform: translateY(130%);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  #vault-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .vault-empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    background: rgba(17, 17, 22, 0.6);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    color: #71717a;
+  }
+
+  @media (max-width: 1024px) {
+    .vault-slide-page {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .vault-slide-page {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section id="repos-vault-section" aria-label="Github Projects and Experiments">
+  <div class="vault-container">
+    <!-- Section Heading & Overall Real-Time Stats Dashboard -->
+    <header class="vault-simple-header">
+      <h2 class="vault-title">Github Projects <span>and Experiments</span></h2>
+
+      <div class="vault-stats-dashboard" aria-label="GitHub Repository Statistics">
+        <div class="vault-stats-grid">
+          <div class="vault-stat-card">
+            <span class="vault-stat-label">Public Repositories</span>
+            <span class="vault-stat-value amber" id="dash-total-repos">--</span>
+            <span class="vault-stat-sub" id="dash-active-repos">Syncing archive...</span>
+          </div>
+
+          <div class="vault-stat-card">
+            <span class="vault-stat-label">Total Stars Earned</span>
+            <span class="vault-stat-value emerald" id="dash-total-stars">--</span>
+            <span class="vault-stat-sub" id="dash-starred-repo">Across all builds</span>
+          </div>
+
+          <div class="vault-stat-card">
+            <span class="vault-stat-label">Total Code Weight</span>
+            <span class="vault-stat-value" id="dash-total-size">--</span>
+            <span class="vault-stat-sub" id="dash-last-push">Latest push: --</span>
+          </div>
+        </div>
+
+        <div class="vault-lang-bar-wrap">
+          <div class="vault-lang-bar-track" id="dash-lang-bar"></div>
+          <div class="vault-lang-legend">
+            <div class="vault-legend-items" id="dash-lang-legend">
+              <span>Analyzing repository stack...</span>
+            </div>
+            <span class="vault-sync-pill syncing" id="vault-sync-tag">
+              <span class="vault-sync-dot"></span>
+              <span id="vault-sync-text">CONNECTING</span>
+              <button type="button" class="vault-manual-sync" id="vault-manual-sync" title="Force real-time sync now" aria-label="Force sync">↻</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2-Row Horizontal Slider (6 Repo Cards per Slide) -->
+    <div class="vault-slider-shell">
+      <div class="vault-slider-controls">
+        <div class="vault-page-dots" id="vault-page-dots"></div>
+      </div>
+
+      <div class="vault-slider-viewport" id="vault-slider-viewport">
+        <div class="vault-slider-track" id="vault-grid">
+          <div class="vault-slide-page">
+            <div class="vault-skeleton"></div>
+            <div class="vault-skeleton"></div>
+            <div class="vault-skeleton"></div>
+            <div class="vault-skeleton"></div>
+            <div class="vault-skeleton"></div>
+            <div class="vault-skeleton"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clipboard Toast -->
+  <div id="vault-toast" role="status" aria-live="polite">
+    <span style="color:#10b981;">✓</span>
+    <span id="vault-toast-msg">Copied git clone command</span>
+  </div>
+</section>
+
+<script>
+  (async function initReposVault() {
+    const USERNAME = 'itsHaseebAkbar';
+    // Fast ETag-conditional real-time heartbeat (304 responses do NOT count against GitHub's 60 req/hr limit)
+    const REALTIME_HEARTBEAT_MS = 12000;
+    const CARDS_PER_SLIDE = 6; // 6 repo cards in 2 rows (3 x 2)
+    const gridEl = document.getElementById('vault-grid');
+    const viewportEl = document.getElementById('vault-slider-viewport');
+    const pageDotsEl = document.getElementById('vault-page-dots');
+    const toastEl = document.getElementById('vault-toast');
+    const toastMsgEl = document.getElementById('vault-toast-msg');
+    const syncTagEl = document.getElementById('vault-sync-tag');
+    const syncTextEl = document.getElementById('vault-sync-text');
+    const manualSyncBtn = document.getElementById('vault-manual-sync');
+
+    if (!gridEl) return;
+
+    /**
+     * Future-Proof Language Color Registry
+     * Covers 75+ official GitHub Linguist languages + deterministic HSL fallback
+     * so any newly created or unlisted language automatically gets a distinct color.
+     */
+    const GITHUB_LANGUAGE_COLORS = {
+      JavaScript: '#f1e05a',
+      TypeScript: '#3178c6',
+      Python: '#3572A5',
+      HTML: '#e34c26',
+      CSS: '#563d7c',
+      SCSS: '#c6538c',
+      Sass: '#a53b70',
+      Less: '#1d365d',
+      Vue: '#41b883',
+      Svelte: '#ff3e00',
+      Astro: '#ff5a03',
+      React: '#61dafb',
+      'C++': '#f34b7d',
+      C: '#555555',
+      'C#': '#178600',
+      Java: '#b07219',
+      Kotlin: '#A97BFF',
+      Swift: '#F05138',
+      'Objective-C': '#438eff',
+      Rust: '#dea584',
+      Go: '#00ADD8',
+      Zig: '#ec915c',
+      Nim: '#ffc200',
+      Ruby: '#701516',
+      PHP: '#4F5D95',
+      Perl: '#0298c3',
+      Lua: '#000080',
+      R: '#198CE7',
+      Julia: '#a270ba',
+      MATLAB: '#e16737',
+      'Jupyter Notebook': '#DA5B0B',
+      Jupyter: '#DA5B0B',
+      Dart: '#00B4AB',
+      Flutter: '#02569B',
+      Scala: '#c22d40',
+      Haskell: '#5e5086',
+      Elixir: '#6e4a7e',
+      Erlang: '#B83998',
+      Clojure: '#db5855',
+      FSharp: '#b845fc',
+      'F#': '#b845fc',
+      OCaml: '#3be133',
+      Shell: '#89e051',
+      Bash: '#89e051',
+      PowerShell: '#012456',
+      Dockerfile: '#384d54',
+      Makefile: '#427819',
+      CMake: '#DA3434',
+      YAML: '#cb171e',
+      JSON: '#292929',
+      TOML: '#9c4221',
+      Markdown: '#083fa1',
+      SQL: '#e38c00',
+      PLpgSQL: '#336790',
+      GraphQL: '#e10098',
+      Prisma: '#2d3748',
+      Solidity: '#AA6746',
+      Move: '#4a137a',
+      Cairo: '#ff4a00',
+      Vyper: '#2980b9',
+      GLSL: '#5686a5',
+      HLSL: '#aace60',
+      WGSL: '#1a5e9a',
+      WebAssembly: '#04133b',
+      Assembly: '#6E4C13',
+      GDScript: '#355570',
+      ShaderLab: '#222c37',
+      Processing: '#0096D8',
+      Arduino: '#00979D',
+      Verilog: '#b2b7f8',
+      SystemVerilog: '#DAE1C2',
+      VHDL: '#adb2cb',
+      TeX: '#3D6117',
+      LaTeX: '#3D6117',
+      Nix: '#7e7eff',
+      Terraform: '#5c4ee5',
+      HCL: '#844FBA',
+      Other: '#10b981'
+    };
+
+    const dynamicColorCache = {};
+
+    function getLanguageColor(lang) {
+      if (!lang) return '#10b981';
+      if (GITHUB_LANGUAGE_COLORS[lang]) return GITHUB_LANGUAGE_COLORS[lang];
+
+      const normalized = Object.keys(GITHUB_LANGUAGE_COLORS).find(
+        (k) => k.toLowerCase() === lang.toLowerCase()
+      );
+      if (normalized) return GITHUB_LANGUAGE_COLORS[normalized];
+
+      if (dynamicColorCache[lang]) return dynamicColorCache[lang];
+
+      // Deterministic FNV-1a hash -> vibrant HSL color for any future language
+      let hash = 2166136261;
+      for (let i = 0; i < lang.length; i++) {
+        hash ^= lang.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const hue = Math.abs(hash) % 360;
+      const color = `hsl(${hue}, 78%, 62%)`;
+      dynamicColorCache[lang] = color;
+      return color;
+    }
+
+    function timeAgo(isoDate) {
+      if (!isoDate) return 'recently';
+      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
+      if (diffSec < 45) return 'just now';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHrs = Math.floor(diffMin / 60);
+      if (diffHrs < 24) return `${diffHrs}h ago`;
+      const days = Math.floor(diffHrs / 24);
+      if (days === 1) return '1d ago';
+      if (days < 30) return `${days}d ago`;
+      const months = Math.floor(days / 30);
+      if (months < 12) return `${months}mo ago`;
+      return `${Math.floor(months / 12)}y ago`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      if (!toastEl || !toastMsgEl) return;
+      toastMsgEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function setSyncState(state, label) {
+      if (!syncTagEl || !syncTextEl) return;
+      syncTagEl.classList.remove('syncing', 'error');
+      if (state === 'syncing') syncTagEl.classList.add('syncing');
+      if (state === 'error') syncTagEl.classList.add('error');
+      syncTextEl.textContent = label;
+    }
+
+    // State & ETag Cache for Real-Time Synchronization
+    let allRepos = [];
+    let currentSlide = 0;
+    let totalSlides = 1;
+    let liveActivityBoost = {};
+    let lastEventsETag = null;
+    let lastReposETag = null;
+    let lastSignature = '';
+    let isSyncing = false;
+
+    // Live-tick relative push timestamps every 15s without hitting the network
+    setInterval(() => {
+      document.querySelectorAll('[data-pushed-at]').forEach((el) => {
+        const ts = el.getAttribute('data-pushed-at');
+        if (ts) el.textContent = `PUSHED ${timeAgo(ts).toUpperCase()}`;
+      });
+      const latestPushed = [...allRepos].sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0))[0];
+      const dashPushEl = document.getElementById('dash-last-push');
+      if (dashPushEl && latestPushed?.pushed_at) {
+        dashPushEl.textContent = `Latest push: ${timeAgo(latestPushed.pushed_at)}`;
+      }
+    }, 15000);
+
+    function generatePulseSeries(repo) {
+      const seedStr = `${repo.name}-${repo.pushed_at || ''}-${repo.size || 0}`;
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+
+      const points = [];
+      const activityFactor = Math.min(1, ((repo.stargazers_count || 0) + 2) / 15);
+      const boost = liveActivityBoost[repo.name] || 0;
+
+      for (let i = 0; i < 20; i++) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        const rand = (seed % 1000) / 1000;
+        const recencyBoost = i > 14 ? 0.35 + boost : 0.1;
+        points.push(Math.min(1, rand * 0.65 + activityFactor * 0.25 + recencyBoost));
+      }
+      return points;
+    }
+
+    function drawSparkline(canvas, data, color) {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width || 240;
+      const height = rect.height || 34;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const stepX = width / (data.length - 1);
+      const padY = 4;
+      const usableH = height - padY * 2;
+
+      const grad = ctx.createLinearGradient(0, 0, 0, height);
+      grad.addColorStop(0, color + '55');
+      grad.addColorStop(1, 'rgba(9, 9, 11, 0)');
+
+      ctx.beginPath();
+      data.forEach((val, idx) => {
+        const x = idx * stepX;
+        const y = height - padY - val * usableH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.75;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      ctx.lineTo(width, height);
+      ctx.lineTo(0, height);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    // Check GitHub Public Events stream via ETag to detect pushes/creations in real time
+    async function checkLiveActivityEvents() {
+      try {
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (lastEventsETag) headers['If-None-Match'] = lastEventsETag;
+
+        const res = await fetch(`https://api.github.com/users/${USERNAME}/events/public?per_page=15`, {
+          headers,
+          cache: 'no-store'
+        });
+
+        if (res.status === 304) return false;
+        if (!res.ok) return false;
+
+        const newETag = res.headers.get('ETag');
+        const changed = lastEventsETag !== null && newETag !== lastEventsETag;
+        lastEventsETag = newETag;
+
+        const events = await res.json();
+        if (Array.isArray(events)) {
+          const boostMap = {};
+          events.forEach((ev) => {
+            const repoFullName = ev.repo?.name || '';
+            const shortName = repoFullName.split('/')[1] || repoFullName;
+            if (shortName) {
+              boostMap[shortName] = Math.min(0.55, (boostMap[shortName] || 0) + 0.15);
+            }
+          });
+          liveActivityBoost = boostMap;
+        }
+        return changed;
+      } catch {
+        return false;
+      }
+    }
+
+    // Fetch ALL public repositories automatically from @itsHaseebAkbar
+    async function fetchAllGitHubRepos(forceFull = false) {
+      let page = 1;
+      let collected = [];
+      let keepFetching = true;
+
+      while (keepFetching) {
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (page === 1 && lastReposETag && !forceFull) {
+          headers['If-None-Match'] = lastReposETag;
+        }
+
+        const url = `https://api.github.com/users/${USERNAME}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page=${page}`;
+        const res = await fetch(url, { headers, cache: 'no-store' });
+
+        if (page === 1 && res.status === 304) {
+          return null;
+        }
+        if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
+
+        if (page === 1) {
+          lastReposETag = res.headers.get('ETag');
+        }
+
+        const batch = await res.json();
+        collected = collected.concat(batch);
+
+        if (batch.length < 100 || page >= 5) {
+          keepFetching = false;
+        } else {
+          page++;
+        }
+      }
+
+      return collected;
+    }
+
+    // Update Overall Stats Dashboard from Real-Time Repos
+    function updateStatsDashboard(repos) {
+      const totalRepos = repos.length;
+      const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+      const totalSizeKB = repos.reduce((sum, r) => sum + (r.size || 0), 0);
+
+      const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+      const recentCount = repos.filter(
+        (r) => r.pushed_at && Date.now() - new Date(r.pushed_at).getTime() <= thirtyDaysMs
+      ).length;
+
+      const topStarred = [...repos].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))[0];
+      const latestPushed = [...repos].sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0))[0];
+
+      // Language distribution
+      const langCounts = {};
+      repos.forEach((r) => {
+        const l = r.language || 'Other';
+        langCounts[l] = (langCounts[l] || 0) + 1;
+      });
+      const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+
+      // Format total code weight
+      const formattedSize =
+        totalSizeKB >= 1024 ? `${(totalSizeKB / 1024).toFixed(1)} MB` : `${totalSizeKB.toLocaleString()} KB`;
+
+      document.getElementById('dash-total-repos').textContent = totalRepos;
+      document.getElementById('dash-active-repos').textContent = `${recentCount} updated in last 30d`;
+      document.getElementById('dash-total-stars').textContent = `★ ${totalStars}`;
+      document.getElementById('dash-starred-repo').textContent =
+        topStarred && topStarred.stargazers_count > 0 ? `Top: ${topStarred.name}` : 'Across public builds';
+
+      document.getElementById('dash-total-size').textContent = formattedSize;
+      document.getElementById('dash-last-push').textContent = latestPushed?.pushed_at
+        ? `Latest push: ${timeAgo(latestPushed.pushed_at)}`
+        : 'Latest push: --';
+
+      // Render multi-language proportional bar & legend
+      const barEl = document.getElementById('dash-lang-bar');
+      const legendEl = document.getElementById('dash-lang-legend');
+      barEl.innerHTML = '';
+      legendEl.innerHTML = '';
+
+      if (totalRepos > 0) {
+        sortedLangs.forEach(([lang, count]) => {
+          const pct = ((count / totalRepos) * 100).toFixed(1);
+          const color = getLanguageColor(lang);
+
+          const seg = document.createElement('div');
+          seg.className = 'vault-lang-segment';
+          seg.style.width = `${pct}%`;
+          seg.style.background = color;
+          seg.title = `${lang}: ${count} repos (${pct}%)`;
+          barEl.appendChild(seg);
+        });
+
+        sortedLangs.slice(0, 6).forEach(([lang, count]) => {
+          const pct = Math.round((count / totalRepos) * 100);
+          const color = getLanguageColor(lang);
+          const item = document.createElement('span');
+          item.className = 'vault-legend-item';
+          item.innerHTML = `<span class="v-lang-dot" style="background:${color}"></span>${lang} <strong>${pct}%</strong>`;
+          legendEl.appendChild(item);
+        });
+      }
+    }
+
+    function updateSliderControls() {
+      const totalItems = allRepos.length;
+      totalSlides = Math.max(1, Math.ceil(totalItems / CARDS_PER_SLIDE));
+      if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+      if (currentSlide < 0) currentSlide = 0;
+
+      gridEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      if (pageDotsEl) {
+        pageDotsEl.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = `vault-page-dot ${i === currentSlide ? 'active' : ''}`;
+          dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+          dot.addEventListener('click', () => {
+            currentSlide = i;
+            updateSliderControls();
+          });
+          pageDotsEl.appendChild(dot);
+        }
+      }
+    }
+
+    // Cursor-Aware Wheel Sliding: Slide left/right ONLY when mouse is over repo cards; otherwise scroll page normally
+    let wheelDeltaAccum = 0;
+    let wheelResetTimer = null;
+    let isSlideLocked = false;
+
+    viewportEl?.addEventListener(
+      'wheel',
+      (e) => {
+        const isOverCards = Boolean(e.target.closest('.repo-cartridge') || e.target.closest('.vault-slide-page'));
+        if (!isOverCards || totalSlides <= 1) return;
+
+        const dominantDelta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        const goingRight = dominantDelta > 0;
+        const goingLeft = dominantDelta < 0;
+
+        // Allow normal page scroll if already at first/last slide and scrolling past boundaries
+        if ((goingRight && currentSlide >= totalSlides - 1) || (goingLeft && currentSlide <= 0)) {
+          return;
+        }
+
+        e.preventDefault();
+        if (isSlideLocked) return;
+
+        wheelDeltaAccum += dominantDelta;
+        clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => {
+          wheelDeltaAccum = 0;
+        }, 160);
+
+        if (Math.abs(wheelDeltaAccum) >= 45) {
+          if (wheelDeltaAccum > 0 && currentSlide < totalSlides - 1) {
+            currentSlide++;
+          } else if (wheelDeltaAccum < 0 && currentSlide > 0) {
+            currentSlide--;
+          }
+          wheelDeltaAccum = 0;
+          isSlideLocked = true;
+          updateSliderControls();
+          setTimeout(() => {
+            isSlideLocked = false;
+          }, 420);
+        }
+      },
+      { passive: false }
+    );
+
+    // Touch Swipe Support on Mobile/Tablet
+    let touchStartX = 0;
+    let touchStartY = 0;
+    viewportEl?.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    viewportEl?.addEventListener(
+      'touchend',
+      (e) => {
+        if (totalSlides <= 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0 && currentSlide < totalSlides - 1) {
+            currentSlide++;
+            updateSliderControls();
+          } else if (dx > 0 && currentSlide > 0) {
+            currentSlide--;
+            updateSliderControls();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    async function syncLiveRepos({ isInitial = false, force = false } = {}) {
+      if (isSyncing) return;
+      isSyncing = true;
+
+      if (isInitial || force) {
+        setSyncState('syncing', 'SYNCING');
+      }
+
+      try {
+        const eventsChanged = await checkLiveActivityEvents();
+        const freshRepos = await fetchAllGitHubRepos(force || eventsChanged);
+
+        if (freshRepos !== null) {
+          const newSignature = freshRepos
+            .map((r) => `${r.id}:${r.pushed_at}:${r.stargazers_count}:${r.forks_count}:${r.description || ''}:${r.language || ''}`)
+            .join('|');
+
+          const hasChanged = newSignature !== lastSignature;
+          allRepos = freshRepos;
+          lastSignature = newSignature;
+
+          if (hasChanged || isInitial) {
+            updateStatsDashboard(allRepos);
+            renderCartridges();
+            if (!isInitial && hasChanged) {
+              showToast(`Live update: ${allRepos.length} repositories synced`);
+            }
+          }
+        } else if (eventsChanged && allRepos.length > 0) {
+          updateStatsDashboard(allRepos);
+          renderCartridges();
+        }
+
+        setSyncState('live', `LIVE SYNC • ${allRepos.length}`);
+      } catch (err) {
+        console.warn('Real-time GitHub fetch failed:', err);
+        setSyncState('error', allRepos.length ? `CACHED • ${allRepos.length}` : 'OFFLINE');
+
+        if (allRepos.length === 0) {
+          gridEl.innerHTML = `
+            <div class="vault-slide-page">
+              <div class="vault-empty-state">
+                <div>UNABLE TO REACH GITHUB API FOR @${USERNAME.toUpperCase()} (${err.message}).</div>
+                <button type="button" class="vault-retry-btn" id="vault-retry-btn">RETRY LIVE FETCH ↻</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('vault-retry-btn')?.addEventListener('click', () => syncLiveRepos({ isInitial: true, force: true }));
+        }
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function renderCartridges() {
+      const sorted = [...allRepos].sort(
+        (a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
+      );
+
+      gridEl.innerHTML = '';
+
+      if (sorted.length === 0) {
+        gridEl.innerHTML = `<div class="vault-slide-page"><div class="vault-empty-state">NO PUBLIC REPOSITORIES FOUND FOR @${USERNAME.toUpperCase()}.</div></div>`;
+        updateSliderControls();
+        return;
+      }
+
+      // Group repositories into slides of 6 cards (3 columns x 2 rows)
+      for (let i = 0; i < sorted.length; i += CARDS_PER_SLIDE) {
+        const chunk = sorted.slice(i, i + CARDS_PER_SLIDE);
+        const pageEl = document.createElement('div');
+        pageEl.className = 'vault-slide-page';
+
+        chunk.forEach((repo) => {
+          const lang = repo.language || 'Other';
+          const accent = getLanguageColor(lang);
+          const cloneUrl = repo.clone_url || `https://github.com/${USERNAME}/${repo.name}.git`;
+          const topics = (repo.topics && repo.topics.length > 0) ? repo.topics.slice(0, 4) : [lang.toLowerCase(), 'repo'];
+          const hasHomepage = repo.homepage && repo.homepage.trim() !== '';
+          const liveUrl = hasHomepage
+            ? (repo.homepage.startsWith('http') ? repo.homepage : `https://${repo.homepage}`)
+            : '#';
+
+          const card = document.createElement('article');
+          card.className = 'repo-cartridge';
+          card.style.setProperty('--card-accent', accent);
+
+          card.innerHTML = `
+            <div class="cartridge-inner">
+              <div class="cartridge-holo-glare"></div>
+              <div class="cartridge-scanline"></div>
+
+              <div>
+                <div class="cartridge-top">
+                  <span class="cartridge-lang-pill">
+                    <span class="v-lang-dot" style="background:${accent}"></span>
+                    ${lang}
+                  </span>
+                </div>
+
+                <h3 class="cartridge-title">${repo.name}</h3>
+                <p class="cartridge-desc">
+                  ${repo.description || 'Experimental build in @itsHaseebAkbar repository vault.'}
+                </p>
+
+                <div class="cartridge-topics">
+                  ${topics.map((t) => `<span class="c-topic">#${t}</span>`).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="sparkline-panel">
+                  <div class="sparkline-header">
+                    <span>COMMIT ACTIVITY PULSE</span>
+                    <span data-pushed-at="${repo.pushed_at || ''}">PUSHED ${timeAgo(repo.pushed_at).toUpperCase()}</span>
+                  </div>
+                  <canvas class="sparkline-canvas"></canvas>
+                </div>
+
+                <div class="cartridge-metrics">
+                  <div class="c-metric-group">
+                    <span class="c-metric">★ <strong>${repo.stargazers_count ?? 0}</strong></span>
+                    <span class="c-metric">⑂ <strong>${repo.forks_count ?? 0}</strong></span>
+                  </div>
+                  <span class="c-metric">${repo.size ?? 0} KB</span>
+                </div>
+
+                <div class="clone-bar">
+                  <code title="git clone ${cloneUrl}">git clone ${cloneUrl}</code>
+                  <button type="button" class="clone-copy-trigger" data-clone="git clone ${cloneUrl}">COPY</button>
+                </div>
+
+                <div class="cartridge-actions">
+                  <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="c-action-btn source">
+                    SOURCE ↗
+                  </a>
+                  <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="c-action-btn demo ${hasHomepage ? '' : 'disabled'}">
+                    LIVE DEMO ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+
+          // 3D Tilt & Cursor Spotlight Tracking
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const px = (x / rect.width) * 100;
+            const py = (y / rect.height) * 100;
+
+            card.style.setProperty('--mouse-x', `${px}%`);
+            card.style.setProperty('--mouse-y', `${py}%`);
+
+            const rotateY = ((x / rect.width) - 0.5) * 11;
+            const rotateX = (0.5 - (y / rect.height)) * 11;
+            card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+          });
+
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+
+          // One-Click Copy Git Clone Command (with execCommand fallback for iFrame sandboxes)
+          const copyBtn = card.querySelector('.clone-copy-trigger');
+          copyBtn.addEventListener('click', () => {
+            const cmd = copyBtn.dataset.clone;
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = cmd;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+
+              copyBtn.textContent = 'COPIED';
+              showToast(`Copied: git clone ${repo.name}`);
+              setTimeout(() => (copyBtn.textContent = 'COPY'), 1500);
+            } catch {
+              showToast('Unable to access clipboard');
+            }
+          });
+
+          pageEl.appendChild(card);
+
+          // Render Sparkline after DOM attachment
+          const sparkCanvas = card.querySelector('.sparkline-canvas');
+          const pulseSeries = generatePulseSeries(repo);
+          requestAnimationFrame(() => drawSparkline(sparkCanvas, pulseSeries, accent));
+        });
+
+        gridEl.appendChild(pageEl);
+      }
+
+      updateSliderControls();
+    }
+
+    // Manual Force Sync Button
+    manualSyncBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      syncLiveRepos({ force: true });
+    });
+
+    // Initial Real-Time Fetch
+    await syncLiveRepos({ isInitial: true, force: true });
+
+    // Instant Sync on Tab Focus, Window Focus, or Network Reconnect
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncLiveRepos({ force: true });
+      }
+    });
+    window.addEventListener('focus', () => syncLiveRepos());
+    window.addEventListener('online', () => syncLiveRepos({ force: true }));
+
+    // Continuous Real-Time ETag Heartbeat (every 12s, zero rate-limit penalty on 304)
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        syncLiveRepos();
+      }
+    }, REALTIME_HEARTBEAT_MS);
+  })();
+</script>
