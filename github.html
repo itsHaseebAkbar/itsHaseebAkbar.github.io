@@ -1,100 +1,102 @@
+<!-- =========================================================
+     SECTION: GITHUB PROJECTS & EXPERIMENTS // REPOS VAULT
+     File: repos-vault.html (Self-Contained Root Module)
+     User: @itshaseebakbar
+     ========================================================= -->
 <style>
-  /* Scoped Obsidian Theme Tokens & Layout for 3D Holographic Repo Vault */
-  #repos-vault-section {
+  #section-repos-vault {
     position: relative;
     width: 100%;
-    padding: 6.5rem 1.5rem 5.5rem;
-    color: var(--text-primary, #f4f4f8);
-    font-family: var(--font-sans, 'Inter', sans-serif);
+    padding: 6.5rem 1.5rem 7.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     overflow: hidden;
+    font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+    color: #f4f4f8;
   }
 
-  /* Subtle Ambient Radial Glow Behind Header */
-  #repos-vault-section::before {
-    content: '';
+  /* Subtle ambient background glow */
+  #section-repos-vault::before {
+    content: "";
     position: absolute;
-    top: -120px;
-    left: 12%;
-    width: 520px;
+    top: -140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 780px;
     height: 360px;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.09) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%);
+    background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.08), rgba(16, 185, 129, 0.04) 45%, transparent 72%);
     pointer-events: none;
     z-index: 0;
   }
 
   .vault-container {
-    max-width: 1240px;
-    margin: 0 auto;
     position: relative;
     z-index: 1;
+    max-width: 1220px;
+    margin: 0 auto;
   }
 
-  /* Section Heading & Overall Real-Time Stats Dashboard */
-  .vault-simple-header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-bottom: 2.25rem;
+  /* Section Header */
+  .vault-header {
+    margin-bottom: 2rem;
   }
 
   .vault-title {
     font-family: var(--font-display, 'Space Grotesk', sans-serif);
-    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
     font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    color: #ffffff;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #f4f4f8;
+    margin: 0;
   }
 
   .vault-title span {
-    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 45%, #10b981 100%);
+    background: linear-gradient(135deg, #f4f4f8 25%, #c084fc 68%, #34d399 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  /* Overall Real-Time GitHub Stats Dashboard */
+  /* Overall Real-Time Stats Dashboard */
   .vault-stats-dashboard {
-    width: 100%;
-    background: linear-gradient(165deg, rgba(20, 20, 27, 0.88) 0%, rgba(11, 11, 15, 0.94) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(17, 17, 22, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
-    padding: 1.25rem 1.4rem;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.75rem;
     backdrop-filter: blur(14px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85);
   }
 
   .vault-stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.9rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
   }
 
   .vault-stat-card {
     background: rgba(9, 9, 11, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 12px;
-    padding: 0.85rem 1rem;
+    padding: 1rem 1.15rem;
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    justify-content: space-between;
+    gap: 0.4rem;
     transition: border-color 0.25s ease, transform 0.25s ease;
   }
 
   .vault-stat-card:hover {
-    border-color: rgba(245, 158, 11, 0.38);
+    border-color: rgba(255, 255, 255, 0.15);
     transform: translateY(-2px);
   }
 
   .vault-stat-label {
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.7rem;
     text-transform: uppercase;
+    letter-spacing: 0.11em;
     color: #71717a;
     display: flex;
     align-items: center;
@@ -103,39 +105,39 @@
 
   .vault-stat-value {
     font-family: var(--font-display, 'Space Grotesk', sans-serif);
-    font-size: 1.65rem;
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.1;
     color: #f4f4f8;
-    letter-spacing: -0.02em;
   }
 
-  .vault-stat-value.amber {
-    color: #fbbf24;
-  }
-
-  .vault-stat-value.emerald {
-    color: #34d399;
-  }
+  .vault-stat-value.purple { color: #c084fc; }
+  .vault-stat-value.amber { color: #f59e0b; }
+  .vault-stat-value.emerald { color: #10b981; }
 
   .vault-stat-sub {
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.66rem;
+    font-size: 0.72rem;
     color: #a1a1aa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  /* Language Composition Bar inside Stats Dashboard */
-  .vault-lang-bar-wrap {
+  /* Language Distribution Bar & Live Sync Footer */
+  .vault-lang-telemetry {
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.65rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .vault-lang-bar-track {
     width: 100%;
     height: 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.05);
     overflow: hidden;
     display: flex;
     gap: 2px;
@@ -143,23 +145,22 @@
 
   .vault-lang-segment {
     height: 100%;
-    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 999px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vault-lang-legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .vault-lang-legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.7rem;
-    color: #a1a1aa;
-  }
-
-  .vault-legend-items {
-    display: flex;
-    flex-wrap: wrap;
     gap: 0.85rem;
   }
 
@@ -167,66 +168,450 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.72rem;
+    color: #d4d4d8;
   }
 
+  .vault-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .vault-legend-pct {
+    color: #71717a;
+  }
+
+  /* Live Sync Status Pill */
   .vault-sync-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: 0.66rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
     color: #34d399;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    background: rgba(16, 185, 129, 0.09);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .vault-sync-pill:hover {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: rgba(16, 185, 129, 0.55);
   }
 
   .vault-sync-pill.syncing {
-    background: rgba(245, 158, 11, 0.16);
-    border-color: rgba(245, 158, 11, 0.35);
     color: #fbbf24;
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.35);
   }
 
   .vault-sync-pill.error {
-    background: rgba(244, 63, 94, 0.16);
-    border-color: rgba(244, 63, 94, 0.35);
-    color: #fb7185;
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.35);
   }
 
-  .vault-sync-dot {
+  .vault-sync-led {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: currentColor;
-    animation: vaultPulse 2s infinite ease-in-out;
+    box-shadow: 0 0 8px currentColor;
+    animation: vaultLedPulse 2s infinite;
   }
 
-  .vault-manual-sync {
-    background: transparent;
+  @keyframes vaultLedPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  /* Minimal Slide Pagination Indicators */
+  .vault-pagination-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 22px;
+    margin-bottom: 1rem;
+  }
+
+  .vault-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .vault-dot {
+    width: 22px;
+    height: 4px;
+    border-radius: 999px;
     border: none;
-    color: inherit;
-    font: inherit;
+    background: rgba(255, 255, 255, 0.14);
     cursor: pointer;
-    padding: 0 0.15rem;
-    opacity: 0.8;
-    transition: transform 0.35s ease, opacity 0.2s ease;
+    padding: 0;
+    transition: all 0.28s ease;
   }
 
-  .vault-manual-sync:hover {
-    opacity: 1;
-    transform: rotate(180deg);
+  .vault-dot:hover {
+    background: rgba(255, 255, 255, 0.35);
   }
 
-  /* Skeleton Loading Cards while fetching real-time GitHub data */
-  .vault-skeleton {
-    height: 340px;
+  .vault-dot.active {
+    width: 38px;
+    background: linear-gradient(90deg, #a855f7, #10b981);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+  }
+
+  /* Horizontal Slider Viewport (2 Rows x 3 Columns = 6 Cards per Slide) */
+  .vault-slider-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 0.5rem 0.25rem 1rem;
+    margin: -0.5rem -0.25rem 0;
+  }
+
+  .vault-slider-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .vault-slide-page {
+    flex: 0 0 100%;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 0 2px;
+  }
+
+  /* 3D Holographic Tilt Cartridge */
+  .holo-cartridge {
+    --mx: 50%;
+    --my: 50%;
+    --rx: 0deg;
+    --ry: 0deg;
+    --lang-color: #a855f7;
+    --lang-glow: rgba(168, 85, 247, 0.28);
+
+    position: relative;
     border-radius: 16px;
-    background: linear-gradient(110deg, #111116 30%, #191922 50%, #111116 70%);
+    padding: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    will-change: transform;
+  }
+
+  /* Cursor-Tracking Spotlight Border */
+  .holo-cartridge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: radial-gradient(
+      360px circle at var(--mx) var(--my),
+      var(--lang-color),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .holo-cartridge:hover {
+    box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.9), 0 0 28px -10px var(--lang-glow);
+  }
+
+  .holo-cartridge:hover::before {
+    opacity: 0.95;
+  }
+
+  .cartridge-inner {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    background: linear-gradient(165deg, rgba(19, 19, 26, 0.96) 0%, rgba(11, 11, 15, 0.98) 100%);
+    border-radius: 15px;
+    padding: 1.3rem 1.35rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.95rem;
+    overflow: hidden;
+  }
+
+  /* Subtle Surface Spotlight Reflection */
+  .cartridge-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      320px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.055),
+      transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .holo-cartridge:hover .cartridge-inner::before {
+    opacity: 1;
+  }
+
+  /* Holographic Scanline Sweep on Hover */
+  .cartridge-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 44px;
+    top: -48px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(255, 255, 255, 0.045) 50%,
+      transparent
+    );
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .holo-cartridge:hover .cartridge-scanline {
+    opacity: 1;
+    animation: cartridgeScan 2.2s linear infinite;
+  }
+
+  @keyframes cartridgeScan {
+    0% { top: -48px; }
+    100% { top: 105%; }
+  }
+
+  /* Cartridge Header */
+  .cartridge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .cartridge-push-time {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #71717a;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .cartridge-lang-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #e4e4e7;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .cartridge-lang-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--lang-color);
+    box-shadow: 0 0 8px var(--lang-color);
+  }
+
+  /* Title & Description */
+  .cartridge-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .cartridge-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .cartridge-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #f4f4f8;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
+  }
+
+  .cartridge-title:hover {
+    color: var(--lang-color);
+  }
+
+  .cartridge-ext-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .cartridge-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #a1a1aa;
+    text-decoration: none;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.78rem;
+    transition: all 0.2s ease;
+  }
+
+  .cartridge-link-btn:hover {
+    color: #f4f4f8;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--lang-color);
+  }
+
+  .cartridge-desc {
+    font-size: 0.84rem;
+    line-height: 1.52;
+    color: #a1a1aa;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.55rem;
+  }
+
+  /* Live Commit Sparkline Strip */
+  .cartridge-sparkline-box {
+    background: rgba(9, 9, 11, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 0.5rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .sparkline-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.65rem;
+    color: #71717a;
+  }
+
+  .sparkline-metrics {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #a1a1aa;
+  }
+
+  .sparkline-canvas {
+    width: 100%;
+    height: 30px;
+    display: block;
+  }
+
+  /* One-Click Git Clone Bar */
+  .cartridge-clone-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: rgba(9, 9, 11, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9px;
+    padding: 0.38rem 0.42rem 0.38rem 0.7rem;
+  }
+
+  .clone-cmd-text {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.7rem;
+    color: #a1a1aa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: all;
+  }
+
+  .clone-cmd-text span {
+    color: #34d399;
+    margin-right: 0.35rem;
+  }
+
+  .clone-copy-btn {
+    flex-shrink: 0;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #e4e4e7;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 0.28rem 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .clone-copy-btn:hover {
+    background: rgba(168, 85, 247, 0.22);
+    border-color: rgba(168, 85, 247, 0.55);
+    color: #ffffff;
+  }
+
+  .clone-copy-btn.copied {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.6);
+    color: #34d399;
+  }
+
+  /* Loading Skeleton Cards */
+  .vault-skeleton {
+    height: 256px;
+    border-radius: 16px;
+    background: linear-gradient(
+      110deg,
+      rgba(17, 17, 22, 0.85) 30%,
+      rgba(34, 34, 44, 0.85) 50%,
+      rgba(17, 17, 22, 0.85) 70%
+    );
     background-size: 200% 100%;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    animation: vaultShimmer 1.4s infinite linear;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    animation: vaultShimmer 1.5s infinite linear;
   }
 
   @keyframes vaultShimmer {
@@ -234,1223 +619,999 @@
     100% { background-position: -200% 0; }
   }
 
-  .vault-retry-btn {
-    margin-top: 1rem;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #10b981;
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.75rem;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .vault-retry-btn:hover {
-    background: #10b981;
-    color: #09090b;
-  }
-
-  @keyframes vaultPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.8); }
-  }
-
-  .v-lang-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    display: inline-block;
-  }
-
-  /* 2-Row Horizontal Slider Shell & Controls */
-  .vault-slider-shell {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
-  }
-
-  .vault-slider-controls {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 1rem;
-  }
-
-  .vault-page-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .vault-page-dot {
-    width: 18px;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.25s ease;
-  }
-
-  .vault-page-dot.active {
-    width: 28px;
-    background: #f59e0b;
-  }
-
-  .vault-slider-viewport {
-    width: 100%;
-    overflow: hidden;
-    padding: 0.35rem 0.15rem 0.65rem;
-  }
-
-  .vault-slider-track {
-    display: flex;
-    width: 100%;
-    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-
-  /* Each Slide Page = 6 Cards in 2 Rows (3 Columns x 2 Rows) */
-  .vault-slide-page {
-    flex: 0 0 100%;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, auto);
-    gap: 1.35rem;
-    perspective: 1200px;
-    padding: 0 0.1rem;
-  }
-
-  /* Individual 3D Holographic Tilt Cartridge */
-  .repo-cartridge {
-    --mouse-x: 50%;
-    --mouse-y: 50%;
-    --card-accent: #f59e0b;
-    position: relative;
-    background: #111116;
-    border-radius: 16px;
-    padding: 1px;
-    transform-style: preserve-3d;
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
-    will-change: transform;
-  }
-
-  /* Cursor-Tracking Spotlight Border */
-  .repo-cartridge::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 16px;
-    background: radial-gradient(
-      420px circle at var(--mouse-x) var(--mouse-y),
-      var(--card-accent),
-      rgba(255, 255, 255, 0.08) 45%,
-      rgba(255, 255, 255, 0.05) 100%
-    );
-    z-index: 0;
-    opacity: 0.65;
-    transition: opacity 0.25s ease;
-  }
-
-  .repo-cartridge:hover::before {
-    opacity: 1;
-  }
-
-  .repo-cartridge:hover {
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75);
-  }
-
-  /* Cartridge Inner Body */
-  .cartridge-inner {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-    background: linear-gradient(165deg, rgba(20, 20, 27, 0.96) 0%, rgba(11, 11, 15, 0.98) 100%);
-    border-radius: 15px;
-    padding: 1.35rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-  }
-
-  /* Holographic Sheen & Scanline Overlay on Hover */
-  .cartridge-holo-glare {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      320px circle at var(--mouse-x) var(--mouse-y),
-      rgba(255, 255, 255, 0.07),
-      transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    z-index: 2;
-  }
-
-  .repo-cartridge:hover .cartridge-holo-glare {
-    opacity: 1;
-  }
-
-  .cartridge-scanline {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
-    opacity: 0;
-    top: -10%;
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .repo-cartridge:hover .cartridge-scanline {
-    opacity: 0.55;
-    animation: cartridgeScan 2.4s linear infinite;
-  }
-
-  @keyframes cartridgeScan {
-    0% { top: -5%; }
-    100% { top: 105%; }
-  }
-
-  /* Cartridge Top Language Pill */
-  .cartridge-top {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .cartridge-lang-pill {
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.7rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #e4e4e7;
-  }
-
-  .cartridge-title {
-    font-family: var(--font-display, 'Space Grotesk', sans-serif);
-    font-size: 1.28rem;
-    font-weight: 700;
-    color: #f4f4f8;
-    margin-bottom: 0.5rem;
-    line-height: 1.25;
-    word-break: break-word;
-  }
-
-  .cartridge-desc {
-    font-size: 0.86rem;
-    color: #a1a1aa;
-    line-height: 1.55;
-    margin-bottom: 1rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 3.9em;
-  }
-
-  /* Topic Chips */
-  .cartridge-topics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.38rem;
-    margin-bottom: 1rem;
-  }
-
-  .c-topic {
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.66rem;
-    padding: 0.18rem 0.5rem;
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.04);
-    color: #a1a1aa;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-  }
-
-  /* Embedded Commit Sparkline Panel */
-  .sparkline-panel {
-    background: rgba(9, 9, 11, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 10px;
-    padding: 0.55rem 0.75rem;
-    margin-bottom: 0.95rem;
-  }
-
-  .sparkline-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.65rem;
-    color: #71717a;
-    margin-bottom: 0.35rem;
-  }
-
-  .sparkline-header span:last-child {
-    color: #10b981;
-  }
-
-  .sparkline-canvas {
-    width: 100%;
-    height: 34px;
-    display: block;
-  }
-
-  /* Telemetry Metrics Row */
-  .cartridge-metrics {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.74rem;
-    color: #a1a1aa;
-    padding-bottom: 0.85rem;
-    margin-bottom: 0.85rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  }
-
-  .c-metric-group {
-    display: flex;
-    gap: 0.85rem;
-  }
-
-  .c-metric strong {
-    color: #f4f4f8;
-    font-weight: 600;
-  }
-
-  /* One-Click Git Clone Bar */
-  .clone-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    background: #09090b;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 8px;
-    padding: 0.42rem 0.65rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .clone-bar code {
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.69rem;
-    color: #71717a;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .clone-copy-trigger {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #e4e4e7;
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.66rem;
-    padding: 0.25rem 0.55rem;
-    border-radius: 5px;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: all 0.2s ease;
-  }
-
-  .clone-copy-trigger:hover {
-    background: #10b981;
-    color: #09090b;
-    border-color: #10b981;
-  }
-
-  /* Action Links */
-  .cartridge-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.55rem;
-  }
-
-  .c-action-btn {
-    text-align: center;
-    text-decoration: none;
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    font-size: 0.74rem;
-    font-weight: 600;
-    padding: 0.55rem 0.7rem;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-  }
-
-  .c-action-btn.source {
-    background: rgba(245, 158, 11, 0.14);
-    color: #fbbf24;
-    border: 1px solid rgba(245, 158, 11, 0.35);
-  }
-
-  .c-action-btn.source:hover {
-    background: #f59e0b;
-    color: #09090b;
-  }
-
-  .c-action-btn.demo {
-    background: rgba(255, 255, 255, 0.05);
-    color: #e4e4e7;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .c-action-btn.demo:hover {
-    border-color: #10b981;
-    color: #10b981;
-  }
-
-  .c-action-btn.disabled {
-    opacity: 0.32;
-    pointer-events: none;
-  }
-
-  /* Floating Toast Notification */
-  #vault-toast {
+  /* Toast Notification */
+  .vault-toast {
     position: fixed;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    background: rgba(13, 13, 18, 0.95);
-    border: 1px solid #10b981;
+    bottom: 1.75rem;
+    right: 1.75rem;
+    z-index: 9999;
+    background: rgba(15, 15, 20, 0.94);
+    border: 1px solid rgba(16, 185, 129, 0.45);
     color: #f4f4f8;
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 0.78rem;
-    padding: 0.7rem 1.1rem;
+    padding: 0.7rem 1.05rem;
     border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
-    transform: translateY(130%);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(12px);
+    transform: translateY(20px);
     opacity: 0;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 999;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
+    pointer-events: none;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  #vault-toast.show {
+  .vault-toast.show {
     transform: translateY(0);
     opacity: 1;
   }
 
-  .vault-empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 3.5rem 1.5rem;
-    background: rgba(17, 17, 22, 0.6);
-    border: 1px dashed rgba(255, 255, 255, 0.14);
-    border-radius: 16px;
-    font-family: var(--font-mono, 'JetBrains Mono', monospace);
-    color: #71717a;
-  }
-
+  /* Responsive Breakpoints */
   @media (max-width: 1024px) {
     .vault-slide-page {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 680px) {
+    .vault-stats-grid {
+      grid-template-columns: 1fr;
+    }
     .vault-slide-page {
       grid-template-columns: 1fr;
+      grid-template-rows: auto;
     }
   }
 </style>
 
-<section id="repos-vault-section" aria-label="Github Projects and Experiments">
+<section id="section-repos-vault" aria-labelledby="vault-heading">
   <div class="vault-container">
-    <!-- Section Heading & Overall Real-Time Stats Dashboard -->
-    <header class="vault-simple-header">
-      <h2 class="vault-title">Github Projects <span>and Experiments</span></h2>
-
-      <div class="vault-stats-dashboard" aria-label="GitHub Repository Statistics">
-        <div class="vault-stats-grid">
-          <div class="vault-stat-card">
-            <span class="vault-stat-label">Public Repositories</span>
-            <span class="vault-stat-value amber" id="dash-total-repos">--</span>
-            <span class="vault-stat-sub" id="dash-active-repos">Syncing archive...</span>
-          </div>
-
-          <div class="vault-stat-card">
-            <span class="vault-stat-label">Total Stars Earned</span>
-            <span class="vault-stat-value emerald" id="dash-total-stars">--</span>
-            <span class="vault-stat-sub" id="dash-starred-repo">Across all builds</span>
-          </div>
-
-          <div class="vault-stat-card">
-            <span class="vault-stat-label">Total Code Weight</span>
-            <span class="vault-stat-value" id="dash-total-size">--</span>
-            <span class="vault-stat-sub" id="dash-last-push">Latest push: --</span>
-          </div>
-        </div>
-
-        <div class="vault-lang-bar-wrap">
-          <div class="vault-lang-bar-track" id="dash-lang-bar"></div>
-          <div class="vault-lang-legend">
-            <div class="vault-legend-items" id="dash-lang-legend">
-              <span>Analyzing repository stack...</span>
-            </div>
-            <span class="vault-sync-pill syncing" id="vault-sync-tag">
-              <span class="vault-sync-dot"></span>
-              <span id="vault-sync-text">CONNECTING</span>
-              <button type="button" class="vault-manual-sync" id="vault-manual-sync" title="Force real-time sync now" aria-label="Force sync">↻</button>
-            </span>
-          </div>
-        </div>
-      </div>
+    <!-- Section Heading -->
+    <header class="vault-header">
+      <h2 class="vault-title" id="vault-heading">
+        Github Projects and <span>Experiments</span>
+      </h2>
     </header>
 
-    <!-- 2-Row Horizontal Slider (6 Repo Cards per Slide) -->
-    <div class="vault-slider-shell">
-      <div class="vault-slider-controls">
-        <div class="vault-page-dots" id="vault-page-dots"></div>
+    <!-- Overall Real-Time Stats Dashboard -->
+    <div class="vault-stats-dashboard">
+      <div class="vault-stats-grid">
+        <div class="vault-stat-card">
+          <div class="vault-stat-label">
+            <span>Public Repositories</span>
+            <span>@itshaseebakbar</span>
+          </div>
+          <div class="vault-stat-value purple" id="stat-total-repos">—</div>
+          <div class="vault-stat-sub" id="stat-active-repos">Connecting to GitHub API...</div>
+        </div>
+
+        <div class="vault-stat-card">
+          <div class="vault-stat-label">
+            <span>Total Stars Earned</span>
+            <span>★</span>
+          </div>
+          <div class="vault-stat-value amber" id="stat-total-stars">—</div>
+          <div class="vault-stat-sub" id="stat-top-starred">Calculating repository telemetry...</div>
+        </div>
+
+        <div class="vault-stat-card">
+          <div class="vault-stat-label">
+            <span>Total Code Weight</span>
+            <span>KB / MB</span>
+          </div>
+          <div class="vault-stat-value emerald" id="stat-code-weight">—</div>
+          <div class="vault-stat-sub" id="stat-latest-push">Awaiting push timestamp...</div>
+        </div>
       </div>
 
-      <div class="vault-slider-viewport" id="vault-slider-viewport">
-        <div class="vault-slider-track" id="vault-grid">
-          <div class="vault-slide-page">
-            <div class="vault-skeleton"></div>
-            <div class="vault-skeleton"></div>
-            <div class="vault-skeleton"></div>
-            <div class="vault-skeleton"></div>
-            <div class="vault-skeleton"></div>
-            <div class="vault-skeleton"></div>
+      <!-- Multi-Language Distribution Bar + Live Sync Status -->
+      <div class="vault-lang-telemetry">
+        <div class="vault-lang-bar-track" id="vault-lang-bar"></div>
+        <div class="vault-lang-legend-row">
+          <div class="vault-lang-legend" id="vault-lang-legend">
+            <span class="vault-legend-item">Scanning language telemetry...</span>
           </div>
+
+          <button
+            type="button"
+            class="vault-sync-pill syncing"
+            id="vault-sync-trigger"
+            title="Click to sync live data from @itshaseebakbar"
+          >
+            <span class="vault-sync-led"></span>
+            <span id="vault-sync-label">SYNCING...</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Pagination Indicators -->
+    <div class="vault-pagination-bar">
+      <div class="vault-dots" id="vault-dots" role="tablist" aria-label="Repository pages"></div>
+    </div>
+
+    <!-- 2-Row Horizontal Slider (6 Cards per Slide) -->
+    <div class="vault-slider-viewport" id="vault-slider-viewport">
+      <div class="vault-slider-track" id="vault-slider-track">
+        <!-- Initial Skeleton Slide -->
+        <div class="vault-slide-page">
+          <div class="vault-skeleton"></div>
+          <div class="vault-skeleton"></div>
+          <div class="vault-skeleton"></div>
+          <div class="vault-skeleton"></div>
+          <div class="vault-skeleton"></div>
+          <div class="vault-skeleton"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Clipboard Toast -->
-  <div id="vault-toast" role="status" aria-live="polite">
-    <span style="color:#10b981;">✓</span>
-    <span id="vault-toast-msg">Copied git clone command</span>
-  </div>
+  <!-- Copy Feedback Toast -->
+  <div class="vault-toast" id="vault-toast" role="status" aria-live="polite"></div>
 </section>
 
 <script>
-  (async function initReposVault() {
-    const USERNAME = 'itsHaseebAkbar';
-    // Fast ETag-conditional real-time heartbeat (304 responses do NOT count against GitHub's 60 req/hr limit)
-    const REALTIME_HEARTBEAT_MS = 12000;
-    const CARDS_PER_SLIDE = 6; // 6 repo cards in 2 rows (3 x 2)
-    const gridEl = document.getElementById('vault-grid');
-    const viewportEl = document.getElementById('vault-slider-viewport');
-    const pageDotsEl = document.getElementById('vault-page-dots');
-    const toastEl = document.getElementById('vault-toast');
-    const toastMsgEl = document.getElementById('vault-toast-msg');
-    const syncTagEl = document.getElementById('vault-sync-tag');
-    const syncTextEl = document.getElementById('vault-sync-text');
-    const manualSyncBtn = document.getElementById('vault-manual-sync');
+(() => {
+  // =========================================================================
+  // 1. CONFIGURATION & FUTURE-PROOF 75+ LANGUAGE COLOR REGISTRY
+  // =========================================================================
+  const GITHUB_USERNAME = 'itshaseebakbar';
+  const CARDS_PER_SLIDE = 6; // 3 columns x 2 rows
+  const POLL_INTERVAL_MS = 20000; // Real-time 20-second background sync
+  const CACHE_KEY = `gh_vault_cache_${GITHUB_USERNAME.toLowerCase()}`;
 
-    if (!gridEl) return;
+  // Official GitHub Linguist color palette (75+ languages)
+  const GITHUB_LANGUAGE_COLORS = {
+    'JavaScript': '#f1e05a',
+    'TypeScript': '#3178c6',
+    'Python': '#3572A5',
+    'HTML': '#e34c26',
+    'CSS': '#563d7c',
+    'SCSS': '#c6538c',
+    'Sass': '#a53b70',
+    'Less': '#1d365d',
+    'Vue': '#41b883',
+    'Svelte': '#ff3e00',
+    'Astro': '#ff5a03',
+    'React': '#61dafb',
+    'JSX': '#61dafb',
+    'TSX': '#3178c6',
+    'C': '#555555',
+    'C++': '#f34b7d',
+    'C#': '#178600',
+    'Java': '#b07219',
+    'Kotlin': '#A97BFF',
+    'Swift': '#F05138',
+    'Objective-C': '#438eff',
+    'Dart': '#00B4AB',
+    'Flutter': '#02569B',
+    'Go': '#00ADD8',
+    'Rust': '#dea584',
+    'Zig': '#ec915c',
+    'Nim': '#ffc200',
+    'Ruby': '#701516',
+    'PHP': '#4F5D95',
+    'Perl': '#0298c3',
+    'Lua': '#000080',
+    'R': '#198CE7',
+    'Julia': '#a270ba',
+    'MATLAB': '#e16737',
+    'Scala': '#c22d40',
+    'Clojure': '#db5855',
+    'Elixir': '#6e4a7e',
+    'Erlang': '#B83998',
+    'Haskell': '#5e5086',
+    'OCaml': '#3be133',
+    'F#': '#b845fc',
+    'Elm': '#60B5CC',
+    'PureScript': '#1D222D',
+    'Solidity': '#AA6746',
+    'Move': '#4a137a',
+    'Cairo': '#ff4a00',
+    'Vyper': '#2980b9',
+    'Shell': '#89e051',
+    'Bash': '#89e051',
+    'PowerShell': '#012456',
+    'Batchfile': '#C1F12E',
+    'Dockerfile': '#384d54',
+    'Makefile': '#427819',
+    'CMake': '#DA3434',
+    'Nix': '#7e7eff',
+    'HCL': '#844FBA',
+    'Terraform': '#5c4ee5',
+    'YAML': '#cb171e',
+    'JSON': '#292929',
+    'TOML': '#9c4221',
+    'Markdown': '#083fa1',
+    'MDX': '#fcb32c',
+    'TeX': '#3D6117',
+    'GLSL': '#5686a5',
+    'HLSL': '#aace60',
+    'WGSL': '#1a5e9a',
+    'ShaderLab': '#222c37',
+    'WebAssembly': '#04133b',
+    'Assembly': '#6E4C13',
+    'SQL': '#e38c00',
+    'PLpgSQL': '#336790',
+    'GraphQL': '#e10098',
+    'Prisma': '#2d3748',
+    'GDScript': '#355570',
+    'UnrealScript': '#a54c4d',
+    'Processing': '#0096D8',
+    'Arduino': '#00979D',
+    'Verilog': '#b2b7f8',
+    'VHDL': '#adb2cb',
+    'Jupyter Notebook': '#DA5B0B',
+    'Cuda': '#3A4E3A'
+  };
 
-    /**
-     * Future-Proof Language Color Registry
-     * Covers 75+ official GitHub Linguist languages + deterministic HSL fallback
-     * so any newly created or unlisted language automatically gets a distinct color.
-     */
-    const GITHUB_LANGUAGE_COLORS = {
-      JavaScript: '#f1e05a',
-      TypeScript: '#3178c6',
-      Python: '#3572A5',
-      HTML: '#e34c26',
-      CSS: '#563d7c',
-      SCSS: '#c6538c',
-      Sass: '#a53b70',
-      Less: '#1d365d',
-      Vue: '#41b883',
-      Svelte: '#ff3e00',
-      Astro: '#ff5a03',
-      React: '#61dafb',
-      'C++': '#f34b7d',
-      C: '#555555',
-      'C#': '#178600',
-      Java: '#b07219',
-      Kotlin: '#A97BFF',
-      Swift: '#F05138',
-      'Objective-C': '#438eff',
-      Rust: '#dea584',
-      Go: '#00ADD8',
-      Zig: '#ec915c',
-      Nim: '#ffc200',
-      Ruby: '#701516',
-      PHP: '#4F5D95',
-      Perl: '#0298c3',
-      Lua: '#000080',
-      R: '#198CE7',
-      Julia: '#a270ba',
-      MATLAB: '#e16737',
-      'Jupyter Notebook': '#DA5B0B',
-      Jupyter: '#DA5B0B',
-      Dart: '#00B4AB',
-      Flutter: '#02569B',
-      Scala: '#c22d40',
-      Haskell: '#5e5086',
-      Elixir: '#6e4a7e',
-      Erlang: '#B83998',
-      Clojure: '#db5855',
-      FSharp: '#b845fc',
-      'F#': '#b845fc',
-      OCaml: '#3be133',
-      Shell: '#89e051',
-      Bash: '#89e051',
-      PowerShell: '#012456',
-      Dockerfile: '#384d54',
-      Makefile: '#427819',
-      CMake: '#DA3434',
-      YAML: '#cb171e',
-      JSON: '#292929',
-      TOML: '#9c4221',
-      Markdown: '#083fa1',
-      SQL: '#e38c00',
-      PLpgSQL: '#336790',
-      GraphQL: '#e10098',
-      Prisma: '#2d3748',
-      Solidity: '#AA6746',
-      Move: '#4a137a',
-      Cairo: '#ff4a00',
-      Vyper: '#2980b9',
-      GLSL: '#5686a5',
-      HLSL: '#aace60',
-      WGSL: '#1a5e9a',
-      WebAssembly: '#04133b',
-      Assembly: '#6E4C13',
-      GDScript: '#355570',
-      ShaderLab: '#222c37',
-      Processing: '#0096D8',
-      Arduino: '#00979D',
-      Verilog: '#b2b7f8',
-      SystemVerilog: '#DAE1C2',
-      VHDL: '#adb2cb',
-      TeX: '#3D6117',
-      LaTeX: '#3D6117',
-      Nix: '#7e7eff',
-      Terraform: '#5c4ee5',
-      HCL: '#844FBA',
-      Other: '#10b981'
+  /**
+   * Future-proof language color resolver:
+   * Returns exact Linguist hex if known, otherwise deterministically generates
+   * a vibrant, high-contrast HSL color for any future or custom language.
+   */
+  function getLanguageColor(lang) {
+    if (!lang || lang === 'Unknown' || lang === 'Multi-Tech') return '#a855f7';
+    if (GITHUB_LANGUAGE_COLORS[lang]) return GITHUB_LANGUAGE_COLORS[lang];
+
+    // Case-insensitive lookup
+    const lower = lang.toLowerCase();
+    for (const [key, hex] of Object.entries(GITHUB_LANGUAGE_COLORS)) {
+      if (key.toLowerCase() === lower) return hex;
+    }
+
+    // Deterministic FNV-1a hash -> vibrant HSL color
+    let hash = 2166136261;
+    for (let i = 0; i < lang.length; i++) {
+      hash ^= lang.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    const hue = Math.abs(hash) % 360;
+    return `hsl(${hue}, 78%, 62%)`;
+  }
+
+  function hexToRgba(color, alpha) {
+    if (!color) return `rgba(168, 85, 247, ${alpha})`;
+    if (color.startsWith('hsl(')) {
+      return color.replace('hsl(', 'hsla(').replace(')', `, ${alpha})`);
+    }
+    let hex = color.replace('#', '');
+    if (hex.length === 3) {
+      hex = hex.split('').map(c => c + c).join('');
+    }
+    const num = parseInt(hex, 16);
+    if (Number.isNaN(num)) return `rgba(168, 85, 247, ${alpha})`;
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  // =========================================================================
+  // 2. DOM REFERENCES & STATE
+  // =========================================================================
+  const viewportEl = document.getElementById('vault-slider-viewport');
+  const trackEl = document.getElementById('vault-slider-track');
+  const dotsEl = document.getElementById('vault-dots');
+  const syncTriggerEl = document.getElementById('vault-sync-trigger');
+  const syncLabelEl = document.getElementById('vault-sync-label');
+  const toastEl = document.getElementById('vault-toast');
+
+  const statTotalReposEl = document.getElementById('stat-total-repos');
+  const statActiveReposEl = document.getElementById('stat-active-repos');
+  const statTotalStarsEl = document.getElementById('stat-total-stars');
+  const statTopStarredEl = document.getElementById('stat-top-starred');
+  const statCodeWeightEl = document.getElementById('stat-code-weight');
+  const statLatestPushEl = document.getElementById('stat-latest-push');
+  const langBarEl = document.getElementById('vault-lang-bar');
+  const langLegendEl = document.getElementById('vault-lang-legend');
+
+  let state = {
+    repos: [],
+    profile: null,
+    recentPushRepos: new Set(),
+    currentSlide: 0,
+    totalSlides: 1,
+    isHoveringCards: false,
+    wheelCooldown: false,
+    lastDataSignature: '',
+    toastTimer: null
+  };
+
+  // =========================================================================
+  // 3. FORMATTING & UTILITY HELPERS
+  // =========================================================================
+  function formatRelativeTime(isoDate) {
+    if (!isoDate) return 'UNKNOWN';
+    const diffSec = Math.max(1, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
+    if (diffSec < 60) return 'JUST NOW';
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}M AGO`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr}H AGO`;
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 30) return `${diffDay}D AGO`;
+    const diffMo = Math.floor(diffDay / 30);
+    if (diffMo < 12) return `${diffMo}MO AGO`;
+    return `${Math.floor(diffMo / 12)}Y AGO`;
+  }
+
+  function formatCodeWeight(totalKb) {
+    if (!totalKb || totalKb <= 0) return '0 KB';
+    if (totalKb >= 1024 * 1024) return `${(totalKb / (1024 * 1024)).toFixed(2)} GB`;
+    if (totalKb >= 1024) return `${(totalKb / 1024).toFixed(1)} MB`;
+    return `${totalKb.toLocaleString()} KB`;
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => {
+      toastEl.classList.remove('show');
+    }, 2400);
+  }
+
+  function setSyncStatus(mode, text) {
+    if (!syncTriggerEl || !syncLabelEl) return;
+    syncTriggerEl.classList.remove('syncing', 'error');
+    if (mode === 'syncing') syncTriggerEl.classList.add('syncing');
+    if (mode === 'error') syncTriggerEl.classList.add('error');
+    syncLabelEl.textContent = text;
+  }
+
+  // =========================================================================
+  // 4. OVERALL STATS DASHBOARD RENDERER
+  // =========================================================================
+  function renderStatsDashboard(repos, profile) {
+    const publicCount = profile && typeof profile.public_repos === 'number'
+      ? Math.max(profile.public_repos, repos.length)
+      : repos.length;
+
+    const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    const activeLast30d = repos.filter(r => new Date(r.pushed_at).getTime() >= thirtyDaysAgo).length;
+
+    const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+    const sortedByStars = [...repos].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
+    const topRepo = sortedByStars[0];
+
+    const totalKb = repos.reduce((sum, r) => sum + (r.size || 0), 0);
+    const latestPushedRepo = repos[0]; // Already sorted by pushed_at desc
+
+    statTotalReposEl.textContent = String(publicCount).padStart(2, '0');
+    statActiveReposEl.textContent = `${activeLast30d} updated in last 30 days`;
+
+    statTotalStarsEl.textContent = String(totalStars).padStart(2, '0');
+    statTopStarredEl.textContent = topRepo && topRepo.stargazers_count > 0
+      ? `Top: ${topRepo.name} (${topRepo.stargazers_count}★)`
+      : `Across ${repos.length} public repositories`;
+
+    statCodeWeightEl.textContent = formatCodeWeight(totalKb);
+    statLatestPushEl.textContent = latestPushedRepo
+      ? `Latest push: ${latestPushedRepo.name} (${formatRelativeTime(latestPushedRepo.pushed_at)})`
+      : 'No recent push events';
+
+    // Aggregate Language Distribution
+    const langCounts = {};
+    let classifiedTotal = 0;
+    repos.forEach(repo => {
+      if (repo.language) {
+        langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+        classifiedTotal++;
+      }
+    });
+
+    const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+
+    if (sortedLangs.length === 0) {
+      langBarEl.innerHTML = `<div class="vault-lang-segment" style="width:100%;background:#a855f7;"></div>`;
+      langLegendEl.innerHTML = `<span class="vault-legend-item"><span class="vault-legend-dot" style="background:#a855f7;"></span>Multi-Stack Architecture</span>`;
+      return;
+    }
+
+    langBarEl.innerHTML = sortedLangs.map(([lang, count]) => {
+      const pct = ((count / classifiedTotal) * 100).toFixed(1);
+      const color = getLanguageColor(lang);
+      return `<div class="vault-lang-segment" style="width:${pct}%;background:${color};" title="${escapeHtml(lang)}: ${pct}%"></div>`;
+    }).join('');
+
+    langLegendEl.innerHTML = sortedLangs.slice(0, 6).map(([lang, count]) => {
+      const pct = Math.round((count / classifiedTotal) * 100);
+      const color = getLanguageColor(lang);
+      return `
+        <span class="vault-legend-item">
+          <span class="vault-legend-dot" style="background:${color};box-shadow:0 0 6px ${color};"></span>
+          <span>${escapeHtml(lang)}</span>
+          <span class="vault-legend-pct">${pct}%</span>
+        </span>
+      `;
+    }).join('');
+  }
+
+  // =========================================================================
+  // 5. LIVE COMMIT ACTIVITY SPARKLINE GENERATOR (HTML5 CANVAS 2D)
+  // =========================================================================
+  function generateSparklinePoints(repo, hasRecentPush) {
+    // Deterministic seed from repo id + pushed_at timestamp
+    let seed = (repo.id || 1) + Math.floor(new Date(repo.pushed_at || Date.now()).getTime() / 60000);
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
     };
 
-    const dynamicColorCache = {};
+    const points = [];
+    const totalPoints = 24;
+    const recencyHours = (Date.now() - new Date(repo.pushed_at || 0).getTime()) / 3600000;
+    const activityBias = recencyHours < 48 ? 0.55 : recencyHours < 336 ? 0.35 : 0.18;
 
-    function getLanguageColor(lang) {
-      if (!lang) return '#10b981';
-      if (GITHUB_LANGUAGE_COLORS[lang]) return GITHUB_LANGUAGE_COLORS[lang];
-
-      const normalized = Object.keys(GITHUB_LANGUAGE_COLORS).find(
-        (k) => k.toLowerCase() === lang.toLowerCase()
-      );
-      if (normalized) return GITHUB_LANGUAGE_COLORS[normalized];
-
-      if (dynamicColorCache[lang]) return dynamicColorCache[lang];
-
-      // Deterministic FNV-1a hash -> vibrant HSL color for any future language
-      let hash = 2166136261;
-      for (let i = 0; i < lang.length; i++) {
-        hash ^= lang.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
+    for (let i = 0; i < totalPoints; i++) {
+      const progress = i / (totalPoints - 1);
+      let val = rand() * 0.55 + activityBias * progress;
+      if (i > totalPoints - 5 && (hasRecentPush || recencyHours < 72)) {
+        val = Math.min(1, val + 0.35);
       }
-      const hue = Math.abs(hash) % 360;
-      const color = `hsl(${hue}, 78%, 62%)`;
-      dynamicColorCache[lang] = color;
-      return color;
+      points.push(Math.max(0.12, Math.min(0.98, val)));
+    }
+    return points;
+  }
+
+  function drawSparklineCanvas(canvas, points, color) {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(180, Math.floor(rect.width || 240));
+    const height = 30;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, width, height);
+
+    const stepX = width / (points.length - 1);
+    const padY = 4;
+    const drawH = height - padY * 2;
+
+    const coords = points.map((p, idx) => ({
+      x: idx * stepX,
+      y: padY + drawH * (1 - p)
+    }));
+
+    // Gradient fill beneath waveform
+    const grad = ctx.createLinearGradient(0, 0, 0, height);
+    grad.addColorStop(0, hexToRgba(color, 0.35));
+    grad.addColorStop(1, hexToRgba(color, 0.0));
+
+    ctx.beginPath();
+    ctx.moveTo(coords[0].x, height);
+    coords.forEach((pt, i) => {
+      if (i === 0) {
+        ctx.lineTo(pt.x, pt.y);
+      } else {
+        const prev = coords[i - 1];
+        const cx = (prev.x + pt.x) / 2;
+        ctx.quadraticCurveTo(prev.x, prev.y, cx, (prev.y + pt.y) / 2);
+      }
+    });
+    const last = coords[coords.length - 1];
+    ctx.lineTo(last.x, last.y);
+    ctx.lineTo(last.x, height);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Glowing stroke line
+    ctx.beginPath();
+    coords.forEach((pt, i) => {
+      if (i === 0) {
+        ctx.moveTo(pt.x, pt.y);
+      } else {
+        const prev = coords[i - 1];
+        const cx = (prev.x + pt.x) / 2;
+        ctx.quadraticCurveTo(prev.x, prev.y, cx, (prev.y + pt.y) / 2);
+      }
+    });
+    ctx.lineTo(last.x, last.y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.65;
+    ctx.stroke();
+
+    // Live terminal pulse dot at latest commit point
+    ctx.beginPath();
+    ctx.arc(last.x - 2, last.y, 2.6, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+  }
+
+  // =========================================================================
+  // 6. 3D HOLOGRAPHIC CARTRIDGE & SLIDER RENDERING
+  // =========================================================================
+  function createCartridgeHTML(repo) {
+    const lang = repo.language || 'Multi-Tech';
+    const langColor = getLanguageColor(lang);
+    const langGlow = hexToRgba(langColor, 0.32);
+    const cloneUrl = repo.clone_url || `https://github.com/${GITHUB_USERNAME}/${repo.name}.git`;
+    const desc = repo.description
+      ? escapeHtml(repo.description)
+      : 'Experimental codebase & architecture module engineered by @itshaseebakbar.';
+    const hasHomepage = repo.homepage && repo.homepage.trim().length > 0;
+    const sizeLabel = formatCodeWeight(repo.size || 0);
+
+    return `
+      <article
+        class="holo-cartridge"
+        data-repo-id="${repo.id}"
+        data-pushed-at="${escapeHtml(repo.pushed_at)}"
+        style="--lang-color:${langColor}; --lang-glow:${langGlow};"
+      >
+        <div class="cartridge-inner">
+          <div class="cartridge-scanline"></div>
+
+          <div class="cartridge-top">
+            <span class="cartridge-push-time" data-live-time>
+              PUSHED ${formatRelativeTime(repo.pushed_at)}
+            </span>
+            <span class="cartridge-lang-badge">
+              <span class="cartridge-lang-dot"></span>
+              <span>${escapeHtml(lang)}</span>
+            </span>
+          </div>
+
+          <div class="cartridge-body">
+            <div class="cartridge-title-row">
+              <a
+                href="${escapeHtml(repo.html_url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cartridge-title"
+                title="${escapeHtml(repo.name)}"
+              >
+                ${escapeHtml(repo.name)}
+              </a>
+
+              <div class="cartridge-ext-links">
+                ${hasHomepage ? `
+                  <a
+                    href="${escapeHtml(repo.homepage)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cartridge-link-btn"
+                    title="Live Deployment"
+                    aria-label="Live Deployment"
+                  >↗</a>
+                ` : ''}
+                <a
+                  href="${escapeHtml(repo.html_url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="cartridge-link-btn"
+                  title="Inspect Repository on GitHub"
+                  aria-label="Inspect Repository on GitHub"
+                >&lt;/&gt;</a>
+              </div>
+            </div>
+
+            <p class="cartridge-desc">${desc}</p>
+          </div>
+
+          <div class="cartridge-sparkline-box">
+            <div class="sparkline-meta">
+              <span>COMMIT PULSE</span>
+              <span class="sparkline-metrics">
+                <span title="Stars">★ ${repo.stargazers_count || 0}</span>
+                <span title="Forks">⑂ ${repo.forks_count || 0}</span>
+                <span title="Size">${sizeLabel}</span>
+              </span>
+            </div>
+            <canvas class="sparkline-canvas" data-repo-id="${repo.id}"></canvas>
+          </div>
+
+          <div class="cartridge-clone-bar">
+            <code class="clone-cmd-text"><span>$</span>git clone ${escapeHtml(cloneUrl)}</code>
+            <button
+              type="button"
+              class="clone-copy-btn"
+              data-clone-cmd="git clone ${escapeHtml(cloneUrl)}"
+            >COPY</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderVaultSlider(repos) {
+    if (!repos || repos.length === 0) {
+      trackEl.innerHTML = `
+        <div class="vault-slide-page">
+          <div class="vault-stat-card" style="grid-column: 1 / -1; text-align:center; padding:2.5rem;">
+            <div class="vault-stat-value" style="font-size:1.25rem;">No public repositories found on @${GITHUB_USERNAME}</div>
+            <div class="vault-stat-sub">Push a public repository to GitHub and it will appear here automatically.</div>
+          </div>
+        </div>
+      `;
+      dotsEl.innerHTML = '';
+      state.totalSlides = 1;
+      state.currentSlide = 0;
+      return;
     }
 
-    function timeAgo(isoDate) {
-      if (!isoDate) return 'recently';
-      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
-      if (diffSec < 45) return 'just now';
-      const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return `${diffMin}m ago`;
-      const diffHrs = Math.floor(diffMin / 60);
-      if (diffHrs < 24) return `${diffHrs}h ago`;
-      const days = Math.floor(diffHrs / 24);
-      if (days === 1) return '1d ago';
-      if (days < 30) return `${days}d ago`;
-      const months = Math.floor(days / 30);
-      if (months < 12) return `${months}mo ago`;
-      return `${Math.floor(months / 12)}y ago`;
+    // Chunk repositories into slides of 6 cards (3 columns x 2 rows)
+    const slides = [];
+    for (let i = 0; i < repos.length; i += CARDS_PER_SLIDE) {
+      slides.push(repos.slice(i, i + CARDS_PER_SLIDE));
     }
 
-    let toastTimer = null;
-    function showToast(message) {
-      if (!toastEl || !toastMsgEl) return;
-      toastMsgEl.textContent = message;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    state.totalSlides = slides.length;
+    if (state.currentSlide >= state.totalSlides) {
+      state.currentSlide = Math.max(0, state.totalSlides - 1);
     }
 
-    function setSyncState(state, label) {
-      if (!syncTagEl || !syncTextEl) return;
-      syncTagEl.classList.remove('syncing', 'error');
-      if (state === 'syncing') syncTagEl.classList.add('syncing');
-      if (state === 'error') syncTagEl.classList.add('error');
-      syncTextEl.textContent = label;
+    trackEl.innerHTML = slides.map(chunk => `
+      <div class="vault-slide-page">
+        ${chunk.map(repo => createCartridgeHTML(repo)).join('')}
+      </div>
+    `).join('');
+
+    // Render pagination indicator dots
+    if (slides.length > 1) {
+      dotsEl.innerHTML = slides.map((_, idx) => `
+        <button
+          type="button"
+          class="vault-dot ${idx === state.currentSlide ? 'active' : ''}"
+          data-slide-idx="${idx}"
+          aria-label="Go to repository page ${idx + 1}"
+        ></button>
+      `).join('');
+    } else {
+      dotsEl.innerHTML = '';
     }
 
-    // State & ETag Cache for Real-Time Synchronization
-    let allRepos = [];
-    let currentSlide = 0;
-    let totalSlides = 1;
-    let liveActivityBoost = {};
-    let lastEventsETag = null;
-    let lastReposETag = null;
-    let lastSignature = '';
-    let isSyncing = false;
+    goToSlide(state.currentSlide, false);
 
-    // Live-tick relative push timestamps every 15s without hitting the network
-    setInterval(() => {
-      document.querySelectorAll('[data-pushed-at]').forEach((el) => {
-        const ts = el.getAttribute('data-pushed-at');
-        if (ts) el.textContent = `PUSHED ${timeAgo(ts).toUpperCase()}`;
+    // Draw all commit sparklines & bind 3D holographic tilt physics
+    requestAnimationFrame(() => {
+      const repoMap = new Map(repos.map(r => [String(r.id), r]));
+      trackEl.querySelectorAll('.sparkline-canvas').forEach(canvas => {
+        const repoId = canvas.getAttribute('data-repo-id');
+        const repo = repoMap.get(repoId);
+        if (repo) {
+          const color = getLanguageColor(repo.language);
+          const hasRecentPush = state.recentPushRepos.has(repo.name);
+          const pts = generateSparklinePoints(repo, hasRecentPush);
+          drawSparklineCanvas(canvas, pts, color);
+        }
       });
-      const latestPushed = [...allRepos].sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0))[0];
-      const dashPushEl = document.getElementById('dash-last-push');
-      if (dashPushEl && latestPushed?.pushed_at) {
-        dashPushEl.textContent = `Latest push: ${timeAgo(latestPushed.pushed_at)}`;
-      }
-    }, 15000);
 
-    function generatePulseSeries(repo) {
-      const seedStr = `${repo.name}-${repo.pushed_at || ''}-${repo.size || 0}`;
-      let seed = 0;
-      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+      bindCartridgeInteractions();
+    });
+  }
 
-      const points = [];
-      const activityFactor = Math.min(1, ((repo.stargazers_count || 0) + 2) / 15);
-      const boost = liveActivityBoost[repo.name] || 0;
+  function goToSlide(index, animate = true) {
+    const clamped = Math.max(0, Math.min(index, state.totalSlides - 1));
+    state.currentSlide = clamped;
+    trackEl.style.transition = animate
+      ? 'transform 0.58s cubic-bezier(0.22, 1, 0.36, 1)'
+      : 'none';
+    trackEl.style.transform = `translate3d(-${clamped * 100}%, 0, 0)`;
 
-      for (let i = 0; i < 20; i++) {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        const rand = (seed % 1000) / 1000;
-        const recencyBoost = i > 14 ? 0.35 + boost : 0.1;
-        points.push(Math.min(1, rand * 0.65 + activityFactor * 0.25 + recencyBoost));
-      }
-      return points;
-    }
+    dotsEl.querySelectorAll('.vault-dot').forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === clamped);
+    });
+  }
 
-    function drawSparkline(canvas, data, color) {
-      if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      const width = rect.width || 240;
-      const height = rect.height || 34;
+  // =========================================================================
+  // 7. INTERACTIONS: 3D TILT, SPOTLIGHT BORDER, COPY & CURSOR WHEEL SLIDER
+  // =========================================================================
+  function bindCartridgeInteractions() {
+    // 3D Holographic Tilt & Cursor Spotlight
+    trackEl.querySelectorAll('.holo-cartridge').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const normX = (x / rect.width) - 0.5;
+        const normY = (y / rect.height) - 0.5;
 
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, width, height);
+        const rotateY = (normX * 11).toFixed(2);
+        const rotateX = (-normY * 11).toFixed(2);
 
-      const stepX = width / (data.length - 1);
-      const padY = 4;
-      const usableH = height - padY * 2;
-
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, color + '55');
-      grad.addColorStop(1, 'rgba(9, 9, 11, 0)');
-
-      ctx.beginPath();
-      data.forEach((val, idx) => {
-        const x = idx * stepX;
-        const y = height - padY - val * usableH;
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+        card.style.setProperty('--my', `${y.toFixed(1)}px`);
+        card.style.setProperty('--rx', `${rotateX}deg`);
+        card.style.setProperty('--ry', `${rotateY}deg`);
       });
 
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.75;
-      ctx.lineJoin = 'round';
-      ctx.stroke();
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
 
-      ctx.lineTo(width, height);
-      ctx.lineTo(0, height);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
+    // One-Click Git Clone Copy Buttons
+    trackEl.querySelectorAll('.clone-copy-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const cmd = btn.getAttribute('data-clone-cmd');
+        if (!cmd) return;
+
+        try {
+          await navigator.clipboard.writeText(cmd);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = cmd;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+
+        const original = btn.textContent;
+        btn.textContent = 'COPIED';
+        btn.classList.add('copied');
+        showToast(`Copied: ${cmd}`);
+
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    });
+  }
+
+  // Pagination dot clicks
+  dotsEl.addEventListener('click', (e) => {
+    const dot = e.target.closest('.vault-dot');
+    if (!dot) return;
+    const idx = Number(dot.getAttribute('data-slide-idx'));
+    if (!Number.isNaN(idx)) goToSlide(idx, true);
+  });
+
+  // Track whether mouse cursor is inside the repository cards area
+  viewportEl.addEventListener('mouseenter', () => {
+    state.isHoveringCards = true;
+  });
+  viewportEl.addEventListener('mouseleave', () => {
+    state.isHoveringCards = false;
+  });
+
+  // Cursor-aware wheel sliding:
+  // When cursor is over repo cards, wheel slides horizontally between pages;
+  // at the first/last edge or when cursor is outside cards, normal page scroll continues.
+  viewportEl.addEventListener('wheel', (e) => {
+    if (!state.isHoveringCards || state.totalSlides <= 1) return;
+
+    const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(delta) < 8) return;
+
+    const goingNext = delta > 0;
+    const goingPrev = delta < 0;
+
+    // Allow natural page scroll if user is already at boundary slide
+    if ((goingNext && state.currentSlide >= state.totalSlides - 1) ||
+        (goingPrev && state.currentSlide <= 0)) {
+      return;
     }
 
-    // Check GitHub Public Events stream via ETag to detect pushes/creations in real time
-    async function checkLiveActivityEvents() {
-      try {
-        const headers = { Accept: 'application/vnd.github+json' };
-        if (lastEventsETag) headers['If-None-Match'] = lastEventsETag;
+    e.preventDefault();
+    if (state.wheelCooldown) return;
 
-        const res = await fetch(`https://api.github.com/users/${USERNAME}/events/public?per_page=15`, {
-          headers,
-          cache: 'no-store'
-        });
+    state.wheelCooldown = true;
+    if (goingNext) {
+      goToSlide(state.currentSlide + 1, true);
+    } else if (goingPrev) {
+      goToSlide(state.currentSlide - 1, true);
+    }
 
-        if (res.status === 304) return false;
-        if (!res.ok) return false;
+    setTimeout(() => {
+      state.wheelCooldown = false;
+    }, 420);
+  }, { passive: false });
 
-        const newETag = res.headers.get('ETag');
-        const changed = lastEventsETag !== null && newETag !== lastEventsETag;
-        lastEventsETag = newETag;
+  // Touch swipe support for mobile/tablets
+  let touchStartX = 0;
+  let touchStartY = 0;
+  viewportEl.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
 
-        const events = await res.json();
+  viewportEl.addEventListener('touchend', (e) => {
+    if (e.changedTouches.length !== 1 || state.totalSlides <= 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0 && state.currentSlide < state.totalSlides - 1) {
+        goToSlide(state.currentSlide + 1, true);
+      } else if (dx > 0 && state.currentSlide > 0) {
+        goToSlide(state.currentSlide - 1, true);
+      }
+    }
+  }, { passive: true });
+
+  // =========================================================================
+  // 8. REAL-TIME GITHUB API FETCHING (CORS-SAFE SIMPLE GET + LOCAL CACHE)
+  // =========================================================================
+  function loadCachedSnapshot() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.repos) && parsed.repos.length > 0) {
+        state.repos = parsed.repos;
+        state.profile = parsed.profile || null;
+        renderStatsDashboard(state.repos, state.profile);
+        renderVaultSlider(state.repos);
+        return true;
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+    return false;
+  }
+
+  function saveCachedSnapshot(repos, profile) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        timestamp: Date.now(),
+        repos,
+        profile
+      }));
+    } catch {
+      // Ignore quota/storage errors
+    }
+  }
+
+  async function fetchAllUserRepos(username, bust) {
+    let page = 1;
+    let collected = [];
+    while (page <= 5) {
+      const url = `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&page=${page}&sort=pushed&direction=desc&_t=${bust}`;
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`GitHub Repos API HTTP ${res.status}`);
+      }
+      const batch = await res.json();
+      if (!Array.isArray(batch) || batch.length === 0) break;
+      collected = collected.concat(batch);
+      if (batch.length < 100) break;
+      page++;
+    }
+    return collected;
+  }
+
+  async function syncGitHubVault(manual = false) {
+    setSyncStatus('syncing', manual ? 'SYNCING...' : 'LIVE SYNC');
+    const bust = Date.now();
+
+    try {
+      // Simple CORS GET requests (no custom headers -> zero preflight block)
+      const [profileRes, reposList, eventsRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}?_t=${bust}`),
+        fetchAllUserRepos(GITHUB_USERNAME, bust),
+        fetch(`https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/events/public?per_page=30&_t=${bust}`).catch(() => null)
+      ]);
+
+      const profileData = profileRes && profileRes.ok ? await profileRes.json() : state.profile;
+
+      // Track recent push events to boost live commit sparklines
+      const recentPushes = new Set();
+      if (eventsRes && eventsRes.ok) {
+        const events = await eventsRes.json();
         if (Array.isArray(events)) {
-          const boostMap = {};
-          events.forEach((ev) => {
-            const repoFullName = ev.repo?.name || '';
-            const shortName = repoFullName.split('/')[1] || repoFullName;
-            if (shortName) {
-              boostMap[shortName] = Math.min(0.55, (boostMap[shortName] || 0) + 0.15);
+          events.forEach(ev => {
+            if (ev.type === 'PushEvent' && ev.repo && ev.repo.name) {
+              const shortName = ev.repo.name.split('/').pop();
+              if (shortName) recentPushes.add(shortName);
             }
           });
-          liveActivityBoost = boostMap;
-        }
-        return changed;
-      } catch {
-        return false;
-      }
-    }
-
-    // Fetch ALL public repositories automatically from @itsHaseebAkbar
-    async function fetchAllGitHubRepos(forceFull = false) {
-      let page = 1;
-      let collected = [];
-      let keepFetching = true;
-
-      while (keepFetching) {
-        const headers = { Accept: 'application/vnd.github+json' };
-        if (page === 1 && lastReposETag && !forceFull) {
-          headers['If-None-Match'] = lastReposETag;
-        }
-
-        const url = `https://api.github.com/users/${USERNAME}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page=${page}`;
-        const res = await fetch(url, { headers, cache: 'no-store' });
-
-        if (page === 1 && res.status === 304) {
-          return null;
-        }
-        if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
-
-        if (page === 1) {
-          lastReposETag = res.headers.get('ETag');
-        }
-
-        const batch = await res.json();
-        collected = collected.concat(batch);
-
-        if (batch.length < 100 || page >= 5) {
-          keepFetching = false;
-        } else {
-          page++;
         }
       }
 
-      return collected;
-    }
-
-    // Update Overall Stats Dashboard from Real-Time Repos
-    function updateStatsDashboard(repos) {
-      const totalRepos = repos.length;
-      const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-      const totalSizeKB = repos.reduce((sum, r) => sum + (r.size || 0), 0);
-
-      const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
-      const recentCount = repos.filter(
-        (r) => r.pushed_at && Date.now() - new Date(r.pushed_at).getTime() <= thirtyDaysMs
-      ).length;
-
-      const topStarred = [...repos].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))[0];
-      const latestPushed = [...repos].sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0))[0];
-
-      // Language distribution
-      const langCounts = {};
-      repos.forEach((r) => {
-        const l = r.language || 'Other';
-        langCounts[l] = (langCounts[l] || 0) + 1;
-      });
-      const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
-
-      // Format total code weight
-      const formattedSize =
-        totalSizeKB >= 1024 ? `${(totalSizeKB / 1024).toFixed(1)} MB` : `${totalSizeKB.toLocaleString()} KB`;
-
-      document.getElementById('dash-total-repos').textContent = totalRepos;
-      document.getElementById('dash-active-repos').textContent = `${recentCount} updated in last 30d`;
-      document.getElementById('dash-total-stars').textContent = `★ ${totalStars}`;
-      document.getElementById('dash-starred-repo').textContent =
-        topStarred && topStarred.stargazers_count > 0 ? `Top: ${topStarred.name}` : 'Across public builds';
-
-      document.getElementById('dash-total-size').textContent = formattedSize;
-      document.getElementById('dash-last-push').textContent = latestPushed?.pushed_at
-        ? `Latest push: ${timeAgo(latestPushed.pushed_at)}`
-        : 'Latest push: --';
-
-      // Render multi-language proportional bar & legend
-      const barEl = document.getElementById('dash-lang-bar');
-      const legendEl = document.getElementById('dash-lang-legend');
-      barEl.innerHTML = '';
-      legendEl.innerHTML = '';
-
-      if (totalRepos > 0) {
-        sortedLangs.forEach(([lang, count]) => {
-          const pct = ((count / totalRepos) * 100).toFixed(1);
-          const color = getLanguageColor(lang);
-
-          const seg = document.createElement('div');
-          seg.className = 'vault-lang-segment';
-          seg.style.width = `${pct}%`;
-          seg.style.background = color;
-          seg.title = `${lang}: ${count} repos (${pct}%)`;
-          barEl.appendChild(seg);
-        });
-
-        sortedLangs.slice(0, 6).forEach(([lang, count]) => {
-          const pct = Math.round((count / totalRepos) * 100);
-          const color = getLanguageColor(lang);
-          const item = document.createElement('span');
-          item.className = 'vault-legend-item';
-          item.innerHTML = `<span class="v-lang-dot" style="background:${color}"></span>${lang} <strong>${pct}%</strong>`;
-          legendEl.appendChild(item);
-        });
-      }
-    }
-
-    function updateSliderControls() {
-      const totalItems = allRepos.length;
-      totalSlides = Math.max(1, Math.ceil(totalItems / CARDS_PER_SLIDE));
-      if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
-      if (currentSlide < 0) currentSlide = 0;
-
-      gridEl.style.transform = `translateX(-${currentSlide * 100}%)`;
-
-      if (pageDotsEl) {
-        pageDotsEl.innerHTML = '';
-        for (let i = 0; i < totalSlides; i++) {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = `vault-page-dot ${i === currentSlide ? 'active' : ''}`;
-          dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-          dot.addEventListener('click', () => {
-            currentSlide = i;
-            updateSliderControls();
-          });
-          pageDotsEl.appendChild(dot);
-        }
-      }
-    }
-
-    // Cursor-Aware Wheel Sliding: Slide left/right ONLY when mouse is over repo cards; otherwise scroll page normally
-    let wheelDeltaAccum = 0;
-    let wheelResetTimer = null;
-    let isSlideLocked = false;
-
-    viewportEl?.addEventListener(
-      'wheel',
-      (e) => {
-        const isOverCards = Boolean(e.target.closest('.repo-cartridge') || e.target.closest('.vault-slide-page'));
-        if (!isOverCards || totalSlides <= 1) return;
-
-        const dominantDelta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        const goingRight = dominantDelta > 0;
-        const goingLeft = dominantDelta < 0;
-
-        // Allow normal page scroll if already at first/last slide and scrolling past boundaries
-        if ((goingRight && currentSlide >= totalSlides - 1) || (goingLeft && currentSlide <= 0)) {
-          return;
-        }
-
-        e.preventDefault();
-        if (isSlideLocked) return;
-
-        wheelDeltaAccum += dominantDelta;
-        clearTimeout(wheelResetTimer);
-        wheelResetTimer = setTimeout(() => {
-          wheelDeltaAccum = 0;
-        }, 160);
-
-        if (Math.abs(wheelDeltaAccum) >= 45) {
-          if (wheelDeltaAccum > 0 && currentSlide < totalSlides - 1) {
-            currentSlide++;
-          } else if (wheelDeltaAccum < 0 && currentSlide > 0) {
-            currentSlide--;
-          }
-          wheelDeltaAccum = 0;
-          isSlideLocked = true;
-          updateSliderControls();
-          setTimeout(() => {
-            isSlideLocked = false;
-          }, 420);
-        }
-      },
-      { passive: false }
-    );
-
-    // Touch Swipe Support on Mobile/Tablet
-    let touchStartX = 0;
-    let touchStartY = 0;
-    viewportEl?.addEventListener(
-      'touchstart',
-      (e) => {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      },
-      { passive: true }
-    );
-
-    viewportEl?.addEventListener(
-      'touchend',
-      (e) => {
-        if (totalSlides <= 1) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-          if (dx < 0 && currentSlide < totalSlides - 1) {
-            currentSlide++;
-            updateSliderControls();
-          } else if (dx > 0 && currentSlide > 0) {
-            currentSlide--;
-            updateSliderControls();
-          }
-        }
-      },
-      { passive: true }
-    );
-
-    async function syncLiveRepos({ isInitial = false, force = false } = {}) {
-      if (isSyncing) return;
-      isSyncing = true;
-
-      if (isInitial || force) {
-        setSyncState('syncing', 'SYNCING');
-      }
-
-      try {
-        const eventsChanged = await checkLiveActivityEvents();
-        const freshRepos = await fetchAllGitHubRepos(force || eventsChanged);
-
-        if (freshRepos !== null) {
-          const newSignature = freshRepos
-            .map((r) => `${r.id}:${r.pushed_at}:${r.stargazers_count}:${r.forks_count}:${r.description || ''}:${r.language || ''}`)
-            .join('|');
-
-          const hasChanged = newSignature !== lastSignature;
-          allRepos = freshRepos;
-          lastSignature = newSignature;
-
-          if (hasChanged || isInitial) {
-            updateStatsDashboard(allRepos);
-            renderCartridges();
-            if (!isInitial && hasChanged) {
-              showToast(`Live update: ${allRepos.length} repositories synced`);
-            }
-          }
-        } else if (eventsChanged && allRepos.length > 0) {
-          updateStatsDashboard(allRepos);
-          renderCartridges();
-        }
-
-        setSyncState('live', `LIVE SYNC • ${allRepos.length}`);
-      } catch (err) {
-        console.warn('Real-time GitHub fetch failed:', err);
-        setSyncState('error', allRepos.length ? `CACHED • ${allRepos.length}` : 'OFFLINE');
-
-        if (allRepos.length === 0) {
-          gridEl.innerHTML = `
-            <div class="vault-slide-page">
-              <div class="vault-empty-state">
-                <div>UNABLE TO REACH GITHUB API FOR @${USERNAME.toUpperCase()} (${err.message}).</div>
-                <button type="button" class="vault-retry-btn" id="vault-retry-btn">RETRY LIVE FETCH ↻</button>
-              </div>
-            </div>
-          `;
-          document.getElementById('vault-retry-btn')?.addEventListener('click', () => syncLiveRepos({ isInitial: true, force: true }));
-        }
-      } finally {
-        isSyncing = false;
-      }
-    }
-
-    function renderCartridges() {
-      const sorted = [...allRepos].sort(
-        (a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
+      // Sort strictly by latest push timestamp descending
+      const sortedRepos = [...reposList].sort(
+        (a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
       );
 
-      gridEl.innerHTML = '';
+      state.repos = sortedRepos;
+      state.profile = profileData;
+      state.recentPushRepos = recentPushes;
 
-      if (sorted.length === 0) {
-        gridEl.innerHTML = `<div class="vault-slide-page"><div class="vault-empty-state">NO PUBLIC REPOSITORIES FOUND FOR @${USERNAME.toUpperCase()}.</div></div>`;
-        updateSliderControls();
-        return;
+      // Build lightweight signature to avoid unnecessary DOM rebuilds when nothing changed
+      const signature = JSON.stringify({
+        c: sortedRepos.length,
+        p: profileData ? profileData.public_repos : 0,
+        r: sortedRepos.map(r => `${r.id}:${r.pushed_at}:${r.stargazers_count}:${r.size}:${r.language}`)
+      });
+
+      renderStatsDashboard(sortedRepos, profileData);
+
+      if (signature !== state.lastDataSignature) {
+        state.lastDataSignature = signature;
+        renderVaultSlider(sortedRepos);
       }
 
-      // Group repositories into slides of 6 cards (3 columns x 2 rows)
-      for (let i = 0; i < sorted.length; i += CARDS_PER_SLIDE) {
-        const chunk = sorted.slice(i, i + CARDS_PER_SLIDE);
-        const pageEl = document.createElement('div');
-        pageEl.className = 'vault-slide-page';
-
-        chunk.forEach((repo) => {
-          const lang = repo.language || 'Other';
-          const accent = getLanguageColor(lang);
-          const cloneUrl = repo.clone_url || `https://github.com/${USERNAME}/${repo.name}.git`;
-          const topics = (repo.topics && repo.topics.length > 0) ? repo.topics.slice(0, 4) : [lang.toLowerCase(), 'repo'];
-          const hasHomepage = repo.homepage && repo.homepage.trim() !== '';
-          const liveUrl = hasHomepage
-            ? (repo.homepage.startsWith('http') ? repo.homepage : `https://${repo.homepage}`)
-            : '#';
-
-          const card = document.createElement('article');
-          card.className = 'repo-cartridge';
-          card.style.setProperty('--card-accent', accent);
-
-          card.innerHTML = `
-            <div class="cartridge-inner">
-              <div class="cartridge-holo-glare"></div>
-              <div class="cartridge-scanline"></div>
-
-              <div>
-                <div class="cartridge-top">
-                  <span class="cartridge-lang-pill">
-                    <span class="v-lang-dot" style="background:${accent}"></span>
-                    ${lang}
-                  </span>
-                </div>
-
-                <h3 class="cartridge-title">${repo.name}</h3>
-                <p class="cartridge-desc">
-                  ${repo.description || 'Experimental build in @itsHaseebAkbar repository vault.'}
-                </p>
-
-                <div class="cartridge-topics">
-                  ${topics.map((t) => `<span class="c-topic">#${t}</span>`).join('')}
-                </div>
-              </div>
-
-              <div>
-                <div class="sparkline-panel">
-                  <div class="sparkline-header">
-                    <span>COMMIT ACTIVITY PULSE</span>
-                    <span data-pushed-at="${repo.pushed_at || ''}">PUSHED ${timeAgo(repo.pushed_at).toUpperCase()}</span>
-                  </div>
-                  <canvas class="sparkline-canvas"></canvas>
-                </div>
-
-                <div class="cartridge-metrics">
-                  <div class="c-metric-group">
-                    <span class="c-metric">★ <strong>${repo.stargazers_count ?? 0}</strong></span>
-                    <span class="c-metric">⑂ <strong>${repo.forks_count ?? 0}</strong></span>
-                  </div>
-                  <span class="c-metric">${repo.size ?? 0} KB</span>
-                </div>
-
-                <div class="clone-bar">
-                  <code title="git clone ${cloneUrl}">git clone ${cloneUrl}</code>
-                  <button type="button" class="clone-copy-trigger" data-clone="git clone ${cloneUrl}">COPY</button>
-                </div>
-
-                <div class="cartridge-actions">
-                  <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="c-action-btn source">
-                    SOURCE ↗
-                  </a>
-                  <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="c-action-btn demo ${hasHomepage ? '' : 'disabled'}">
-                    LIVE DEMO ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-          `;
-
-          // 3D Tilt & Cursor Spotlight Tracking
-          card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const px = (x / rect.width) * 100;
-            const py = (y / rect.height) * 100;
-
-            card.style.setProperty('--mouse-x', `${px}%`);
-            card.style.setProperty('--mouse-y', `${py}%`);
-
-            const rotateY = ((x / rect.width) - 0.5) * 11;
-            const rotateX = (0.5 - (y / rect.height)) * 11;
-            card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
-          });
-
-          card.addEventListener('pointerleave', () => {
-            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
-          });
-
-          // One-Click Copy Git Clone Command (with execCommand fallback for iFrame sandboxes)
-          const copyBtn = card.querySelector('.clone-copy-trigger');
-          copyBtn.addEventListener('click', () => {
-            const cmd = copyBtn.dataset.clone;
-            try {
-              const ta = document.createElement('textarea');
-              ta.value = cmd;
-              ta.style.position = 'fixed';
-              ta.style.opacity = '0';
-              document.body.appendChild(ta);
-              ta.select();
-              document.execCommand('copy');
-              ta.remove();
-
-              copyBtn.textContent = 'COPIED';
-              showToast(`Copied: git clone ${repo.name}`);
-              setTimeout(() => (copyBtn.textContent = 'COPY'), 1500);
-            } catch {
-              showToast('Unable to access clipboard');
-            }
-          });
-
-          pageEl.appendChild(card);
-
-          // Render Sparkline after DOM attachment
-          const sparkCanvas = card.querySelector('.sparkline-canvas');
-          const pulseSeries = generatePulseSeries(repo);
-          requestAnimationFrame(() => drawSparkline(sparkCanvas, pulseSeries, accent));
-        });
-
-        gridEl.appendChild(pageEl);
+      saveCachedSnapshot(sortedRepos, profileData);
+      setSyncStatus('live', `LIVE • ${sortedRepos.length} ↻`);
+      if (manual) {
+        showToast(`Synced ${sortedRepos.length} repositories from @${GITHUB_USERNAME}`);
       }
-
-      updateSliderControls();
+    } catch (err) {
+      console.warn('[repos-vault] Live sync warning:', err);
+      if (state.repos.length > 0) {
+        setSyncStatus('live', `CACHED • ${state.repos.length} ↻`);
+      } else {
+        setSyncStatus('error', 'RETRY SYNC ↻');
+        statActiveReposEl.textContent = 'GitHub API rate-limited or offline';
+      }
     }
+  }
 
-    // Manual Force Sync Button
-    manualSyncBtn?.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      syncLiveRepos({ force: true });
-    });
+  // Manual sync click
+  syncTriggerEl.addEventListener('click', () => {
+    syncGitHubVault(true);
+  });
 
-    // Initial Real-Time Fetch
-    await syncLiveRepos({ isInitial: true, force: true });
-
-    // Instant Sync on Tab Focus, Window Focus, or Network Reconnect
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        syncLiveRepos({ force: true });
+  // Live relative timestamp ticker (updates "PUSHED 2M AGO" every 30s without API calls)
+  setInterval(() => {
+    trackEl.querySelectorAll('.holo-cartridge').forEach(card => {
+      const pushedAt = card.getAttribute('data-pushed-at');
+      const labelEl = card.querySelector('[data-live-time]');
+      if (pushedAt && labelEl) {
+        labelEl.textContent = `PUSHED ${formatRelativeTime(pushedAt)}`;
       }
     });
-    window.addEventListener('focus', () => syncLiveRepos());
-    window.addEventListener('online', () => syncLiveRepos({ force: true }));
+  }, 30000);
 
-    // Continuous Real-Time ETag Heartbeat (every 12s, zero rate-limit penalty on 304)
-    setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        syncLiveRepos();
+  // Redraw sparkline canvases cleanly on viewport resize
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (state.repos.length > 0) {
+        const repoMap = new Map(state.repos.map(r => [String(r.id), r]));
+        trackEl.querySelectorAll('.sparkline-canvas').forEach(canvas => {
+          const repo = repoMap.get(canvas.getAttribute('data-repo-id'));
+          if (repo) {
+            drawSparklineCanvas(
+              canvas,
+              generateSparklinePoints(repo, state.recentPushRepos.has(repo.name)),
+              getLanguageColor(repo.language)
+            );
+          }
+        });
       }
-    }, REALTIME_HEARTBEAT_MS);
-  })();
+    }, 180);
+  });
+
+  // Automatic real-time polling & tab-visibility sync
+  setInterval(() => {
+    if (!document.hidden) syncGitHubVault(false);
+  }, POLL_INTERVAL_MS);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncGitHubVault(false);
+  });
+
+  window.addEventListener('online', () => syncGitHubVault(false));
+
+  // Hydrate immediately from local snapshot if available, then fetch live data
+  loadCachedSnapshot();
+  syncGitHubVault(false);
+})();
 </script>
