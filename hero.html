@@ -1,18 +1,22 @@
 <style>
   /* ==========================================================================
-     SELF-CONTAINED HERO SECTION (hero.html) — Matched to hero inspiration.png
+     SELF-CONTAINED HERO SECTION (hero.html)
      ========================================================================== */
   #hero-wrapper {
     position: relative;
     min-height: calc(100vh - var(--nav-height, 68px));
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
-    background:
-      radial-gradient(circle at 64% 48%, rgba(139, 92, 246, 0.22) 0%, rgba(124, 58, 237, 0.08) 32%, transparent 62%),
-      radial-gradient(circle at 38% 22%, rgba(139, 92, 246, 0.1) 0%, transparent 45%);
+    justify-content: center;
+  }
+
+  /* Main Hero Content Grid */
+  .hero-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    flex: 1;
   }
 
   /* Three.js Atmospheric Nebula & Orbital Ring Layer */
@@ -495,9 +499,6 @@
     .hero-quote-card {
       display: none;
     }
-    .hero-top-hud {
-      font-size: 0.68rem;
-    }
     .hero-portrait-zone {
       min-height: 360px;
     }
@@ -509,30 +510,6 @@
   <canvas id="hero-ambient-canvas"></canvas>
 
   <div class="hero-inner">
-    <!-- Top Terminal Status Bar -->
-    <div class="hero-top-hud">
-      <div class="hero-exe-tag">
-        <span class="hero-exe-arrow">&gt;</span>
-        <span>HASEEB.EXE</span>
-        <span class="hero-exe-cursor">_ &#x231F;</span>
-      </div>
-
-      <div class="hero-location-hud">
-        <span class="hero-online-badge">
-          <span class="hero-online-dot"></span>
-          <span>ONLINE</span>
-        </span>
-        <span class="hero-hud-sep">|</span>
-        <span class="hero-loc-item">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9366f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          <span>PAKISTAN</span>
-        </span>
-      </div>
-    </div>
-
     <!-- Main 2-Column Split Stage -->
     <div class="hero-stage">
       <!-- Left Column: Headline, Pills, CTAs & Specs -->
@@ -662,9 +639,9 @@
       <div class="hero-portrait-zone" id="hero-portrait-zone">
         <div class="hero-portrait-glow"></div>
 
-        <!-- Portrait Image (pic.png in root directory) -->
+        <!-- Portrait Image (pic.png in assets directory) -->
         <img
-          src="pic/pic.png"
+          src="assets/pic.png"
           alt="Haseeb Ali Portrait"
           class="hero-portrait-img"
           onerror="this.style.opacity='0.2'"
