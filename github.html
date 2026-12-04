@@ -250,11 +250,13 @@
   }
 
   /* 3D Holographic Cyber-Reactor Cartridge */
-    .repo-cartridge {
+  .repo-cartridge {
     --lang-color: #a855f7;
+    --mx: 50%;
+    --my: 50%;
     position: relative;
-    isolation: isolate;
-    background: linear-gradient(180deg, rgba(22, 23, 30, 0.94) 0%, rgba(12, 13, 18, 0.96) 100%);
+    background:
+      linear-gradient(180deg, rgba(22, 23, 30, 0.94) 0%, rgba(12, 13, 18, 0.96) 100%);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 15px;
     padding: 1.25rem 1.3rem 1.2rem;
@@ -263,7 +265,9 @@
     justify-content: space-between;
     gap: 0.9rem;
     overflow: hidden;
-    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    transform-style: preserve-3d;
+    transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    backdrop-filter: blur(12px);
   }
 
   /* Top Language Accent Bar */
@@ -277,99 +281,81 @@
     background: linear-gradient(90deg, transparent, var(--lang-color), transparent);
     opacity: 0.85;
     pointer-events: none;
-    z-index: 4;
   }
 
-  /* Clean Ambient Language Glow on Hover */
+  /* Cursor-Tracking Radial Spotlight */
   .repo-cartridge::after {
     content: "";
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      circle at 50% 0%,
-      color-mix(in srgb, var(--lang-color) 15%, transparent),
-      transparent 72%
+      340px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--lang-color) 18%, transparent),
+      transparent 55%
     );
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.28s ease;
     pointer-events: none;
-    z-index: 1;
   }
 
   .repo-cartridge:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--lang-color) 52%, rgba(255, 255, 255, 0.14));
+    border-color: color-mix(in srgb, var(--lang-color) 55%, rgba(255, 255, 255, 0.15));
     box-shadow:
-      0 14px 32px -14px rgba(0, 0, 0, 0.85),
-      0 0 20px -10px color-mix(in srgb, var(--lang-color) 32%, transparent);
+      0 18px 38px -16px rgba(0, 0, 0, 0.85),
+      0 0 24px -10px color-mix(in srgb, var(--lang-color) 40%, transparent);
   }
 
   .repo-cartridge:hover::after {
     opacity: 1;
   }
 
-  /* GPU-Composited Scanline Sweep (Subtle White + Language Tint) */
-  .cartridge-scan-layer {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 0.22s ease;
-  }
-
-  .repo-cartridge:hover .cartridge-scan-layer {
-    opacity: 1;
-  }
-
+  /* Subtle White & Language-Colored Hover Scanlines */
   .cartridge-scan-raster {
     position: absolute;
     inset: 0;
     background: repeating-linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.022) 0px,
-      rgba(255, 255, 255, 0.022) 1px,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
       transparent 1px,
-      transparent 5px
+      transparent 4px
     );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .cartridge-scanline {
     position: absolute;
     left: 0;
     right: 0;
-    top: 0;
-    height: 32px;
+    height: 28px;
+    top: -32px;
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      color-mix(in srgb, var(--lang-color) 24%, rgba(255, 255, 255, 0.12)) 55%,
-      rgba(255, 255, 255, 0.36) 85%,
+      color-mix(in srgb, var(--lang-color) 28%, rgba(255, 255, 255, 0.14)) 55%,
+      rgba(255, 255, 255, 0.42) 82%,
       transparent 100%
     );
-    transform: translate3d(0, -36px, 0);
-    will-change: transform;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .repo-cartridge:hover .cartridge-scan-raster {
+    opacity: 1;
   }
 
   .repo-cartridge:hover .cartridge-scanline {
-    animation: cartridgeScanSweepSmooth 2.4s linear infinite;
+    opacity: 1;
+    animation: cartridgeScanSweep 2.1s linear infinite;
   }
 
-  @keyframes cartridgeScanSweepSmooth {
-    0% {
-      transform: translate3d(0, -36px, 0);
-    }
-    100% {
-      transform: translate3d(0, 320px, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .repo-cartridge:hover .cartridge-scanline {
-      animation: none;
-    }
+  @keyframes cartridgeScanSweep {
+    0% { top: -32px; }
+    100% { top: calc(100% + 12px); }
   }
 
   /* Card Top Rail: Timestamps Left, Language Right */
