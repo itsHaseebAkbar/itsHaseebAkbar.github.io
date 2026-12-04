@@ -1,9 +1,31 @@
 const fs = require("fs");
 const path = require("path");
 
-const INPUT_FILE = path.resolve("github/urls.json");
-const OUTPUT_FILE = path.resolve("github/repos-data.json");
+const GITHUB_DIR = path.resolve("github");
+const OUTPUT_FILE = path.join(GITHUB_DIR, "repos-data.json");
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
+
+function extractUrlsFromGithubFolder() {
+  const urlSet = new Set();
+  if (!fs.existsSync(GITHUB_DIR)) return [];
+
+  const files = fs.readdirSync(GITHUB_DIR);
+  const urlRegex = /https?:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/g;
+
+  for (const file of files) {
+    if (file === "repos-data.json" || file === "sync-repos.js") continue;
+    if (!file.endsWith(".json") && !file.endsWith(".js")) continue;
+
+    const content = fs.readFileSync(path.join(GITHUB_DIR, file), "utf8");
+    const matches = content.match(urlRegex) || [];
+    for (const raw of matches) {
+      const cleaned = raw.replace(/\.git$/i, "").replace(/\/+$/, "");
+      urlSet.add(cleaned);
+    }
+  }
+
+  return Array.from(urlSet);
+}
 
 function parseRepoUrl(rawUrl) {
   const cleaned = rawUrl.trim().replace(/\.git$/i, "").replace(/\/+$/, "");
@@ -72,17 +94,14 @@ async function fetchRepoDetails(rawUrl) {
       size_kb: repoData.size,
       default_branch: repoData.default_branch,
       topics: repoData.topics || [],
-      license: repoData.license ? repoData.license.spdx_id : null,
-      archived: Boolean(repoData.archived),
     },
   };
 }
 
 async function main() {
-  const rawInput = JSON.parse(fs.readFileSync(INPUT_FILE, "utf8"));
-  const urls = Array.isArray(rawInput) ? rawInput : rawInput.urls || [];
-
+  const urls = extractUrlsFromGithubFolder();
   const repositories = [];
+
   for (const url of urls) {
     console.log(`Syncing ${url}...`);
     const details = await fetchRepoDetails(url);
@@ -95,9 +114,9 @@ async function main() {
     repositories,
   };
 
-  fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
+  fs.mkdirSync(GITHUB_DIR, { recursive: true });
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2) + "\n", "utf8");
-  console.log(`Updated ${OUTPUT_FILE} with ${repositories.length} entries.`);
+  console.log(`Updated ${OUTPUT_FILE} with ${repositories.length} repositories.`);
 }
 
 main().catch((err) => {
