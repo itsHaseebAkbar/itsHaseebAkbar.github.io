@@ -1,0 +1,121 @@
+{
+  "synced_at": "2026-12-04T06:43:55.161Z",
+  "total_repositories": 3,
+  "repositories": [
+    {
+      "name": "Android-resoulation-and-dpi-changer",
+      "full_name": "itsHaseebAkbar/Android-resoulation-and-dpi-changer",
+      "description": "Change android phone screen resolution and dpi",
+      "repo_code_url": "https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer",
+      "live_demo_url": "",
+      "primary_language": "Batchfile",
+      "languages": [
+        "Batchfile"
+      ],
+      "languages_breakdown": {
+        "Batchfile": {
+          "bytes": 1301,
+          "percentage": 100
+        }
+      },
+      "last_updated": "2026-03-10T09:37:07Z",
+      "pushed_at": "2026-03-09T18:59:17Z",
+      "created_at": "2023-04-28T16:06:05Z",
+      "git_clone_url": "https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer.git",
+      "git_clone_command": "git clone https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer.git",
+      "stats": {
+        "stars": 3,
+        "forks": 2,
+        "watchers": 3,
+        "open_issues": 0,
+        "size_kb": 40,
+        "default_branch": "main",
+        "topics": [
+          "adb",
+          "adb-commands",
+          "administration",
+          "android",
+          "android-debug-bridge",
+          "debugging",
+          "dpi",
+          "dpi-bypassing",
+          "modification",
+          "modify",
+          "resolution",
+          "screen"
+        ],
+        "license": null,
+        "archived": false
+      }
+    },
+    {
+      "name": "itsHaseebAkbar.github.io",
+      "full_name": "itsHaseebAkbar/itsHaseebAkbar.github.io",
+      "description": "Config files for my GitHub profile.",
+      "repo_code_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io",
+      "live_demo_url": "https://itshaseebakbar.github.io",
+      "primary_language": "HTML",
+      "languages": [
+        "HTML"
+      ],
+      "languages_breakdown": {
+        "HTML": {
+          "bytes": 93033,
+          "percentage": 100
+        }
+      },
+      "last_updated": "2026-12-03T15:45:28Z",
+      "pushed_at": "2026-12-04T06:43:44Z",
+      "created_at": "2023-06-11T02:57:40Z",
+      "git_clone_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
+      "git_clone_command": "git clone https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
+      "stats": {
+        "stars": 0,
+        "forks": 0,
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 1684,
+        "default_branch": "main",
+        "topics": [
+          "config",
+          "github-config"
+        ],
+        "license": null,
+        "archived": false
+      }
+    },
+    {
+      "name": "Internet-Downloader",
+      "full_name": "itsHaseebAkbar/Internet-Downloader",
+      "description": "",
+      "repo_code_url": "https://github.com/itsHaseebAkbar/Internet-Downloader",
+      "live_demo_url": "",
+      "primary_language": "Python",
+      "languages": [
+        "Python"
+      ],
+      "languages_breakdown": {
+        "Python": {
+          "bytes": 17008,
+          "percentage": 100
+        }
+      },
+      "last_updated": "2026-02-10T16:18:20Z",
+      "pushed_at": "2026-02-10T16:18:11Z",
+      "created_at": "2026-02-10T16:13:58Z",
+      "git_clone_url": "https://github.com/itsHaseebAkbar/Internet-Downloader.git",
+      "git_clone_command": "git clone https://github.com/itsHaseebAkbar/Internet-Downloader.git",
+      "stats": {
+        "stars": 0,
+        "forks": 0,
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 6,
+        "default_branch": "main",
+        "topics": [],
+        "license": null,
+        "archived": false
+      }
+    }
+  ]
+}
