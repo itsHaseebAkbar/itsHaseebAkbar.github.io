@@ -6,5 +6,14 @@
   "https://github.com/vitejs/vite",
   "https://github.com/microsoft/playwright",
   "https://github.com/astral-sh/ruff",
-  "https://github.com/hyprwm/Hyprland"
+  "https://github.com/hyprwm/Hyprland",
+  "https://github.com/tiann/KernelSU",
+  "https://github.com/pydantic/pydantic",
+  "https://github.com/aquasecurity/trivy",
+  "https://github.com/sindresorhus/awesome",
+  "https://github.com/google-deepmind/mujoco",
+  "https://github.com/electron/electron",
+  "https://github.com/vuejs/core",
+  "https://github.com/docker/compose"
+  
 ]
