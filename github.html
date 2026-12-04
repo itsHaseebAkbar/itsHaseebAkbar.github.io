@@ -255,6 +255,8 @@
      ========================================================= */
   .repo-cartridge {
     --accent-color: #a855f7;
+    --mx: 50%;
+    --my: 50%;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -270,19 +272,26 @@
     backdrop-filter: blur(12px);
   }
 
-  /* Layer 1: Top-Center Radial Ambient Glow */
+  /* Layer 1: Soft Mouse-Aware Radial & Top-Center Ambient Glow */
   .repo-cartridge::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: radial-gradient(
-      115% 65% at 50% 0%,
-      color-mix(in srgb, var(--accent-color) 18%, transparent) 0%,
-      transparent 72%
-    );
+    background:
+      radial-gradient(
+        280px circle at var(--mx) var(--my),
+        color-mix(in srgb, var(--accent-color) 11%, rgba(255, 255, 255, 0.03)),
+        transparent 68%
+      ),
+      radial-gradient(
+        110% 60% at 50% 0%,
+        color-mix(in srgb, var(--accent-color) 10%, transparent) 0%,
+        transparent 72%
+      );
+    filter: blur(10px);
     opacity: 0;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.3s ease;
     pointer-events: none;
   }
 
@@ -322,54 +331,56 @@
     overflow: hidden;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.32s ease;
   }
 
   .repo-cartridge:hover .cartridge-scan-layer {
     opacity: 1;
   }
 
-  /* Fine Horizontal CRT / Telemetry Raster Lines */
+  /* Subtle Horizontal CRT / Telemetry Raster Lines */
   .cartridge-scan-raster {
     position: absolute;
     inset: 0;
     background: repeating-linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.028) 0px,
-      rgba(255, 255, 255, 0.028) 1px,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
       transparent 1px,
       transparent 4px
     );
   }
 
-  /* GPU-Accelerated Sweeping Beam */
+  /* Soft Blurred Sweeping Beam */
   .cartridge-scanline {
     position: absolute;
-    left: 0;
-    right: 0;
+    left: -10%;
+    right: -10%;
     top: 0;
-    height: 30px;
+    height: 44px;
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      color-mix(in srgb, var(--accent-color) 28%, rgba(255, 255, 255, 0.14)) 55%,
-      rgba(255, 255, 255, 0.45) 85%,
+      color-mix(in srgb, var(--accent-color) 14%, rgba(255, 255, 255, 0.06)) 50%,
+      rgba(255, 255, 255, 0.16) 78%,
       transparent 100%
     );
+    filter: blur(6px);
+    opacity: 0.72;
     will-change: transform;
-    transform: translate3d(0, -34px, 0);
+    transform: translate3d(0, -52px, 0);
   }
 
   .repo-cartridge:hover .cartridge-scanline {
-    animation: cartridgeScanSweep 2.1s linear infinite;
+    animation: cartridgeScanSweep 2.6s linear infinite;
   }
 
   @keyframes cartridgeScanSweep {
     0% {
-      transform: translate3d(0, -34px, 0);
+      transform: translate3d(0, -52px, 0);
     }
     100% {
-      transform: translate3d(0, 320px, 0);
+      transform: translate3d(0, 310px, 0);
     }
   }
 
@@ -1171,6 +1182,12 @@
         if (canvas && repo) {
           drawSparkline(canvas, repo, getLanguageColor(repo.primary_language));
         }
+
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
 
         const copyBtn = card.querySelector(".cartridge-copy-btn");
         if (copyBtn) {
