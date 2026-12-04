@@ -2,8 +2,6 @@ name: Sync Registered GitHub Vault Telemetry
 
 on:
 schedule:
-# GitHub Actions minimum cron interval is every 5 minutes (keeps repos-data.json fresh 24/7)
-# Meanwhile, github.html polls live telemetry every 30 seconds in the browser!
 - cron: '*/5 * * * *'
 push:
 branches:
@@ -23,82 +21,14 @@ steps:
 - name: Checkout repository
 uses: actions/checkout@v4
 
-  - name: Extract registered URLs from github.html and generate repos-data.json
+  - name: Generate repos-data.json from registered URLs
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    run: |
-      node << 'EOF'
-      const fs = require('fs');
+    run: node -e "const fs=require('fs');const html=fs.readFileSync('github.html','utf8');const m=html.match(/const REGISTERED_REPO_URLS\s*=\s*\[([\s\S]*?)\];/);if(!m)throw new Error('Missing REGISTERED_REPO_URLS');const urls=[...new Set([...m[1].matchAll(/['\"](https?:\/\/github\.com\/[^'\"]+)['\"]/g)].map(x=>x[1].replace(/\.git$/i,'').replace(/\/+$/,'')))];(async()=>{const repos=[];for(const u of urls){const p=u.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)/i);if(!p)continue;const r=await fetch('https://api.github.com/repos/'+p[1]+'/'+p[2],{headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','User-Agent':'VaultSync'}});if(!r.ok)throw new Error('HTTP '+r.status+' for '+u);const d=await r.json();repos.push({id:d.id,name:d.name,full_name:d.full_name,html_url:d.html_url,clone_url:d.clone_url,homepage:d.homepage||'',description:d.description||'',language:d.language||'Multi-Tech',stargazers_count:d.stargazers_count||0,forks_count:d.forks_count||0,size:d.size||0,pushed_at:d.pushed_at,updated_at:d.updated_at});}fs.writeFileSync('repos-data.json',JSON.stringify({synced_at:new Date().toISOString(),count:repos.length,repos},null,2)+'\n');console.log('Synced '+repos.length+' repos');})();"
 
-      // Reads REGISTERED_REPO_URLS directly from github.html (single source of truth)
-      const vaultHtml = fs.readFileSync('github.html', 'utf8');
-      const arrayMatch = vaultHtml.match(/const REGISTERED_REPO_URLS\s*=\s*\[([\s\S]*?)\];/);
-      if (!arrayMatch) {
-        throw new Error('Could not find REGISTERED_REPO_URLS in github.html');
-      }
-
-      const urls = [...arrayMatch[1].matchAll(/['"](https?:\/\/github\.com\/[^'"]+)['"]/g)]
-        .map(m => m[1].trim().replace(/\.git$/i, '').replace(/\/+$/, ''));
-
-      const uniqueUrls = [...new Set(urls)];
-      console.log('Syncing registered repositories:', uniqueUrls);
-
-      (async () => {
-        const repos = [];
-        for (const url of uniqueUrls) {
-          const match = url.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)/i);
-          if (!match) continue;
-          const [, owner, repo] = match;
-
-          const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-            headers: {
-              'Authorization': `Bearer ${process.env.GH_TOKEN}`,
-              'Accept': 'application/vnd.github+json',
-              'User-Agent': 'itsHaseebAkbar-Vault-Sync'
-            }
-          });
-
-          if (!res.ok) {
-            throw new Error(`Failed to fetch ${owner}/${repo}: HTTP ${res.status}`);
-          }
-
-          const data = await res.json();
-          repos.push({
-            id: data.id,
-            name: data.name,
-            full_name: data.full_name,
-            html_url: data.html_url,
-            clone_url: data.clone_url,
-            homepage: data.homepage || '',
-            description: data.description || '',
-            language: data.language || 'Multi-Tech',
-            stargazers_count: data.stargazers_count || 0,
-            forks_count: data.forks_count || 0,
-            size: data.size || 0,
-            pushed_at: data.pushed_at,
-            updated_at: data.updated_at
-          });
-        }
-
-        const payload = {
-          synced_at: new Date().toISOString(),
-          count: repos.length,
-          repos
-        };
-
-        fs.writeFileSync('repos-data.json', JSON.stringify(payload, null, 2) + '\n');
-        console.log(`Successfully wrote repos-data.json (${repos.length} repos).`);
-      })();
-      EOF
-
-  - name: Commit and push updated repos-data.json
+  - name: Commit and push repos-data.json
     run: |
       git config user.name "github-actions[bot]"
       git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       git add repos-data.json
-      if ! git diff --staged --quiet; then
-        git commit -m "chore(vault): auto-sync registered repository telemetry"
-        git push
-      else
-        echo "No changes in repository telemetry."
-      fi
+      git diff --staged --quiet || (git commit -m "chore(vault): auto-sync repository telemetry" && git push)
