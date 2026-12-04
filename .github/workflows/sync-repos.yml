@@ -1,34 +1,46 @@
-name: Sync Registered GitHub Vault Telemetry
+name: Sync GitHub Folder Data
 
 on:
-schedule:
-- cron: '*/5 * * * *'
-push:
-branches:
-- main
-paths:
-- 'github.html'
-- '.github/workflows/sync-repos.yml'
-workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "github/urls.json"
+      - "github/sync-repos.js"
+      - ".github/workflows/sync-repos.yml"
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-sync-repos-json:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repository
-uses: actions/checkout@v4
+  sync-repos:
+    runs-on: ubuntu-latest
 
-  - name: Generate repos-data.json from registered URLs
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    run: node -e "const fs=require('fs');const html=fs.readFileSync('github.html','utf8');const m=html.match(/const REGISTERED_REPO_URLS\s*=\s*\[([\s\S]*?)\];/);if(!m)throw new Error('Missing REGISTERED_REPO_URLS');const urls=[...new Set([...m[1].matchAll(/['\"](https?:\/\/github\.com\/[^'\"]+)['\"]/g)].map(x=>x[1].replace(/\.git$/i,'').replace(/\/+$/,'')))];(async()=>{const repos=[];for(const u of urls){const p=u.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)/i);if(!p)continue;const r=await fetch('https://api.github.com/repos/'+p[1]+'/'+p[2],{headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','User-Agent':'VaultSync'}});if(!r.ok)throw new Error('HTTP '+r.status+' for '+u);const d=await r.json();repos.push({id:d.id,name:d.name,full_name:d.full_name,html_url:d.html_url,clone_url:d.clone_url,homepage:d.homepage||'',description:d.description||'',language:d.language||'Multi-Tech',stargazers_count:d.stargazers_count||0,forks_count:d.forks_count||0,size:d.size||0,pushed_at:d.pushed_at,updated_at:d.updated_at});}fs.writeFileSync('repos-data.json',JSON.stringify({synced_at:new Date().toISOString(),count:repos.length,repos},null,2)+'\n');console.log('Synced '+repos.length+' repos');})();"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Commit and push repos-data.json
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      git add repos-data.json
-      git diff --staged --quiet || (git commit -m "chore(vault): auto-sync repository telemetry" && git push)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run sync script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node github/sync-repos.js
+
+      - name: Commit updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github/repos-data.json
+          if git diff --staged --quiet; then
+            echo "No changes in github/repos-data.json."
+          else
+            git commit -m "chore: update github/repos-data.json"
+            git push
+          fi
