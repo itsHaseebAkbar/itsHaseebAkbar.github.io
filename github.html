@@ -290,7 +290,7 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
     gap: 1.25rem;
     padding: 0 2px;
   }
@@ -649,7 +649,6 @@
   @media (max-width: 1024px) {
     .vault-slide-page {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -659,7 +658,6 @@
     }
     .vault-slide-page {
       grid-template-columns: 1fr;
-      grid-template-rows: auto;
     }
   }
 </style>
@@ -673,16 +671,16 @@
       </h2>
     </header>
 
-    <!-- Overall Real-Time Stats Dashboard -->
+    <!-- Overall Real-Time Stats Dashboard (Calculated Strictly from Registered URLs) -->
     <div class="vault-stats-dashboard">
       <div class="vault-stats-grid">
         <div class="vault-stat-card">
           <div class="vault-stat-label">
-            <span>Public Repositories</span>
-            <span>@itshaseebakbar</span>
+            <span>Registered Repositories</span>
+            <span>@itsHaseebAkbar</span>
           </div>
           <div class="vault-stat-value purple" id="stat-total-repos">—</div>
-          <div class="vault-stat-sub" id="stat-active-repos">Connecting to GitHub API...</div>
+          <div class="vault-stat-sub" id="stat-active-repos">Syncing registered repositories...</div>
         </div>
 
         <div class="vault-stat-card">
@@ -716,7 +714,7 @@
             type="button"
             class="vault-sync-pill syncing"
             id="vault-sync-trigger"
-            title="Click to sync live data from @itshaseebakbar"
+            title="Click to sync live data for registered repositories"
           >
             <span class="vault-sync-led"></span>
             <span id="vault-sync-label">SYNCING...</span>
@@ -730,14 +728,11 @@
       <div class="vault-dots" id="vault-dots" role="tablist" aria-label="Repository pages"></div>
     </div>
 
-    <!-- 2-Row Horizontal Slider (6 Cards per Slide) -->
+    <!-- 2-Row Horizontal Slider (Up to 6 Cards per Slide) -->
     <div class="vault-slider-viewport" id="vault-slider-viewport">
       <div class="vault-slider-track" id="vault-slider-track">
         <!-- Initial Skeleton Slide -->
         <div class="vault-slide-page">
-          <div class="vault-skeleton"></div>
-          <div class="vault-skeleton"></div>
-          <div class="vault-skeleton"></div>
           <div class="vault-skeleton"></div>
           <div class="vault-skeleton"></div>
           <div class="vault-skeleton"></div>
@@ -753,12 +748,18 @@
 <script>
 (() => {
   // =========================================================================
-  // 1. CONFIGURATION & FUTURE-PROOF 75+ LANGUAGE COLOR REGISTRY
+  // 1. REGISTERED REPOSITORY URLS (EDIT THIS LIST TO SHOWCASE REPOSITORIES)
+  //    Stats & cards are calculated strictly from these registered links.
   // =========================================================================
-  const GITHUB_USERNAME = 'itshaseebakbar';
+  const REGISTERED_REPO_URLS = [
+    'https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer',
+    'https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io',
+    'https://github.com/itsHaseebAkbar/Internet-Downloader'
+  ];
+
   const CARDS_PER_SLIDE = 6; // 3 columns x 2 rows
   const POLL_INTERVAL_MS = 20000; // Real-time 20-second background sync
-  const CACHE_KEY = `gh_vault_cache_${GITHUB_USERNAME.toLowerCase()}`;
+  const CACHE_KEY = 'gh_registered_vault_cache_v2';
 
   // Official GitHub Linguist color palette (75+ languages)
   const GITHUB_LANGUAGE_COLORS = {
@@ -846,6 +847,21 @@
   };
 
   /**
+   * Parses a GitHub repository URL into { owner, repo, url }.
+   */
+  function parseGitHubRepoUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return null;
+    const cleaned = rawUrl.trim().replace(/\.git$/i, '').replace(/\/+$/, '');
+    const match = cleaned.match(/^https?:\/\/(?:www\.)?github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
+    if (!match) return null;
+    return {
+      owner: match[1],
+      repo: match[2],
+      url: `https://github.com/${match[1]}/${match[2]}`
+    };
+  }
+
+  /**
    * Future-proof language color resolver:
    * Returns exact Linguist hex if known, otherwise deterministically generates
    * a vibrant, high-contrast HSL color for any future or custom language.
@@ -854,7 +870,6 @@
     if (!lang || lang === 'Unknown' || lang === 'Multi-Tech') return '#a855f7';
     if (GITHUB_LANGUAGE_COLORS[lang]) return GITHUB_LANGUAGE_COLORS[lang];
 
-    // Case-insensitive lookup
     const lower = lang.toLowerCase();
     for (const [key, hex] of Object.entries(GITHUB_LANGUAGE_COLORS)) {
       if (key.toLowerCase() === lower) return hex;
@@ -908,8 +923,6 @@
 
   let state = {
     repos: [],
-    profile: null,
-    recentPushRepos: new Set(),
     currentSlide: 0,
     totalSlides: 1,
     isHoveringCards: false,
@@ -972,13 +985,10 @@
   }
 
   // =========================================================================
-  // 4. OVERALL STATS DASHBOARD RENDERER
+  // 4. OVERALL STATS DASHBOARD (COMPUTED STRICTLY FROM REGISTERED URLS)
   // =========================================================================
-  function renderStatsDashboard(repos, profile) {
-    const publicCount = profile && typeof profile.public_repos === 'number'
-      ? Math.max(profile.public_repos, repos.length)
-      : repos.length;
-
+  function renderStatsDashboard(repos) {
+    const count = repos.length;
     const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
     const activeLast30d = repos.filter(r => new Date(r.pushed_at).getTime() >= thirtyDaysAgo).length;
 
@@ -987,22 +997,25 @@
     const topRepo = sortedByStars[0];
 
     const totalKb = repos.reduce((sum, r) => sum + (r.size || 0), 0);
-    const latestPushedRepo = repos[0]; // Already sorted by pushed_at desc
+    const sortedByPush = [...repos].sort(
+      (a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
+    );
+    const latestPushedRepo = sortedByPush[0];
 
-    statTotalReposEl.textContent = String(publicCount).padStart(2, '0');
+    statTotalReposEl.textContent = String(count).padStart(2, '0');
     statActiveReposEl.textContent = `${activeLast30d} updated in last 30 days`;
 
     statTotalStarsEl.textContent = String(totalStars).padStart(2, '0');
     statTopStarredEl.textContent = topRepo && topRepo.stargazers_count > 0
       ? `Top: ${topRepo.name} (${topRepo.stargazers_count}★)`
-      : `Across ${repos.length} public repositories`;
+      : `Across ${count} registered repositories`;
 
     statCodeWeightEl.textContent = formatCodeWeight(totalKb);
     statLatestPushEl.textContent = latestPushedRepo
       ? `Latest push: ${latestPushedRepo.name} (${formatRelativeTime(latestPushedRepo.pushed_at)})`
       : 'No recent push events';
 
-    // Aggregate Language Distribution
+    // Aggregate Language Distribution across registered repositories only
     const langCounts = {};
     let classifiedTotal = 0;
     repos.forEach(repo => {
@@ -1020,14 +1033,14 @@
       return;
     }
 
-    langBarEl.innerHTML = sortedLangs.map(([lang, count]) => {
-      const pct = ((count / classifiedTotal) * 100).toFixed(1);
+    langBarEl.innerHTML = sortedLangs.map(([lang, langCount]) => {
+      const pct = ((langCount / classifiedTotal) * 100).toFixed(1);
       const color = getLanguageColor(lang);
       return `<div class="vault-lang-segment" style="width:${pct}%;background:${color};" title="${escapeHtml(lang)}: ${pct}%"></div>`;
     }).join('');
 
-    langLegendEl.innerHTML = sortedLangs.slice(0, 6).map(([lang, count]) => {
-      const pct = Math.round((count / classifiedTotal) * 100);
+    langLegendEl.innerHTML = sortedLangs.slice(0, 6).map(([lang, langCount]) => {
+      const pct = Math.round((langCount / classifiedTotal) * 100);
       const color = getLanguageColor(lang);
       return `
         <span class="vault-legend-item">
@@ -1042,8 +1055,7 @@
   // =========================================================================
   // 5. LIVE COMMIT ACTIVITY SPARKLINE GENERATOR (HTML5 CANVAS 2D)
   // =========================================================================
-  function generateSparklinePoints(repo, hasRecentPush) {
-    // Deterministic seed from repo id + pushed_at timestamp
+  function generateSparklinePoints(repo) {
     let seed = (repo.id || 1) + Math.floor(new Date(repo.pushed_at || Date.now()).getTime() / 60000);
     const rand = () => {
       seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -1058,7 +1070,7 @@
     for (let i = 0; i < totalPoints; i++) {
       const progress = i / (totalPoints - 1);
       let val = rand() * 0.55 + activityBias * progress;
-      if (i > totalPoints - 5 && (hasRecentPush || recencyHours < 72)) {
+      if (i > totalPoints - 5 && recencyHours < 72) {
         val = Math.min(1, val + 0.35);
       }
       points.push(Math.max(0.12, Math.min(0.98, val)));
@@ -1089,7 +1101,6 @@
       y: padY + drawH * (1 - p)
     }));
 
-    // Gradient fill beneath waveform
     const grad = ctx.createLinearGradient(0, 0, 0, height);
     grad.addColorStop(0, hexToRgba(color, 0.35));
     grad.addColorStop(1, hexToRgba(color, 0.0));
@@ -1112,7 +1123,6 @@
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Glowing stroke line
     ctx.beginPath();
     coords.forEach((pt, i) => {
       if (i === 0) {
@@ -1128,7 +1138,6 @@
     ctx.lineWidth = 1.65;
     ctx.stroke();
 
-    // Live terminal pulse dot at latest commit point
     ctx.beginPath();
     ctx.arc(last.x - 2, last.y, 2.6, 0, Math.PI * 2);
     ctx.fillStyle = '#ffffff';
@@ -1142,10 +1151,10 @@
     const lang = repo.language || 'Multi-Tech';
     const langColor = getLanguageColor(lang);
     const langGlow = hexToRgba(langColor, 0.32);
-    const cloneUrl = repo.clone_url || `https://github.com/${GITHUB_USERNAME}/${repo.name}.git`;
+    const cloneUrl = repo.clone_url || `${repo.html_url}.git`;
     const desc = repo.description
       ? escapeHtml(repo.description)
-      : 'Experimental codebase & architecture module engineered by @itshaseebakbar.';
+      : 'Experimental codebase & architecture module engineered by @itsHaseebAkbar.';
     const hasHomepage = repo.homepage && repo.homepage.trim().length > 0;
     const sizeLabel = formatCodeWeight(repo.size || 0);
 
@@ -1236,8 +1245,8 @@
       trackEl.innerHTML = `
         <div class="vault-slide-page">
           <div class="vault-stat-card" style="grid-column: 1 / -1; text-align:center; padding:2.5rem;">
-            <div class="vault-stat-value" style="font-size:1.25rem;">No public repositories found on @${GITHUB_USERNAME}</div>
-            <div class="vault-stat-sub">Push a public repository to GitHub and it will appear here automatically.</div>
+            <div class="vault-stat-value" style="font-size:1.25rem;">No registered repositories loaded</div>
+            <div class="vault-stat-sub">Add GitHub repository links to REGISTERED_REPO_URLS in repos-vault.html.</div>
           </div>
         </div>
       `;
@@ -1247,7 +1256,7 @@
       return;
     }
 
-    // Chunk repositories into slides of 6 cards (3 columns x 2 rows)
+    // Chunk registered repositories into slides of up to 6 cards (3 columns x 2 rows)
     const slides = [];
     for (let i = 0; i < repos.length; i += CARDS_PER_SLIDE) {
       slides.push(repos.slice(i, i + CARDS_PER_SLIDE));
@@ -1264,7 +1273,6 @@
       </div>
     `).join('');
 
-    // Render pagination indicator dots
     if (slides.length > 1) {
       dotsEl.innerHTML = slides.map((_, idx) => `
         <button
@@ -1280,7 +1288,6 @@
 
     goToSlide(state.currentSlide, false);
 
-    // Draw all commit sparklines & bind 3D holographic tilt physics
     requestAnimationFrame(() => {
       const repoMap = new Map(repos.map(r => [String(r.id), r]));
       trackEl.querySelectorAll('.sparkline-canvas').forEach(canvas => {
@@ -1288,8 +1295,7 @@
         const repo = repoMap.get(repoId);
         if (repo) {
           const color = getLanguageColor(repo.language);
-          const hasRecentPush = state.recentPushRepos.has(repo.name);
-          const pts = generateSparklinePoints(repo, hasRecentPush);
+          const pts = generateSparklinePoints(repo);
           drawSparklineCanvas(canvas, pts, color);
         }
       });
@@ -1315,7 +1321,6 @@
   // 7. INTERACTIONS: 3D TILT, SPOTLIGHT BORDER, COPY & CURSOR WHEEL SLIDER
   // =========================================================================
   function bindCartridgeInteractions() {
-    // 3D Holographic Tilt & Cursor Spotlight
     trackEl.querySelectorAll('.holo-cartridge').forEach(card => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -1339,7 +1344,6 @@
       });
     });
 
-    // One-Click Git Clone Copy Buttons
     trackEl.querySelectorAll('.clone-copy-btn').forEach(btn => {
       btn.addEventListener('click', async (e) => {
         e.stopPropagation();
@@ -1372,7 +1376,6 @@
     });
   }
 
-  // Pagination dot clicks
   dotsEl.addEventListener('click', (e) => {
     const dot = e.target.closest('.vault-dot');
     if (!dot) return;
@@ -1380,7 +1383,6 @@
     if (!Number.isNaN(idx)) goToSlide(idx, true);
   });
 
-  // Track whether mouse cursor is inside the repository cards area
   viewportEl.addEventListener('mouseenter', () => {
     state.isHoveringCards = true;
   });
@@ -1388,9 +1390,6 @@
     state.isHoveringCards = false;
   });
 
-  // Cursor-aware wheel sliding:
-  // When cursor is over repo cards, wheel slides horizontally between pages;
-  // at the first/last edge or when cursor is outside cards, normal page scroll continues.
   viewportEl.addEventListener('wheel', (e) => {
     if (!state.isHoveringCards || state.totalSlides <= 1) return;
 
@@ -1400,7 +1399,6 @@
     const goingNext = delta > 0;
     const goingPrev = delta < 0;
 
-    // Allow natural page scroll if user is already at boundary slide
     if ((goingNext && state.currentSlide >= state.totalSlides - 1) ||
         (goingPrev && state.currentSlide <= 0)) {
       return;
@@ -1421,7 +1419,6 @@
     }, 420);
   }, { passive: false });
 
-  // Touch swipe support for mobile/tablets
   let touchStartX = 0;
   let touchStartY = 0;
   viewportEl.addEventListener('touchstart', (e) => {
@@ -1445,129 +1442,115 @@
   }, { passive: true });
 
   // =========================================================================
-  // 8. REAL-TIME GITHUB API FETCHING (CORS-SAFE SIMPLE GET + LOCAL CACHE)
+  // 8. REAL-TIME TELEMETRY FETCHER FOR REGISTERED URLS ONLY
   // =========================================================================
-  function loadCachedSnapshot() {
+  function getUniqueRegisteredEntries() {
+    const seen = new Set();
+    const entries = [];
+    for (const rawUrl of REGISTERED_REPO_URLS) {
+      const parsed = parseGitHubRepoUrl(rawUrl);
+      if (!parsed) continue;
+      const key = `${parsed.owner.toLowerCase()}/${parsed.repo.toLowerCase()}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        entries.push(parsed);
+      }
+    }
+    return entries;
+  }
+
+  function loadCachedSnapshot(expectedKeys) {
     try {
       const raw = localStorage.getItem(CACHE_KEY);
       if (!raw) return false;
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.repos) && parsed.repos.length > 0) {
-        state.repos = parsed.repos;
-        state.profile = parsed.profile || null;
-        renderStatsDashboard(state.repos, state.profile);
-        renderVaultSlider(state.repos);
-        return true;
+        const cachedKeys = parsed.repos.map(r => r.full_name.toLowerCase());
+        const isExactMatch =
+          cachedKeys.length === expectedKeys.length &&
+          expectedKeys.every(k => cachedKeys.includes(k));
+
+        if (isExactMatch) {
+          state.repos = parsed.repos;
+          renderStatsDashboard(state.repos);
+          renderVaultSlider(state.repos);
+          return true;
+        }
       }
     } catch {
-      // Ignore storage restrictions
+      // Ignore storage errors
     }
     return false;
   }
 
-  function saveCachedSnapshot(repos, profile) {
+  function saveCachedSnapshot(repos) {
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify({
         timestamp: Date.now(),
-        repos,
-        profile
+        repos
       }));
     } catch {
       // Ignore quota/storage errors
     }
   }
 
-  async function fetchAllUserRepos(username, bust) {
-    let page = 1;
-    let collected = [];
-    while (page <= 5) {
-      const url = `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&page=${page}&sort=pushed&direction=desc&_t=${bust}`;
-      const res = await fetch(url);
-      if (!res.ok) {
-        throw new Error(`GitHub Repos API HTTP ${res.status}`);
-      }
-      const batch = await res.json();
-      if (!Array.isArray(batch) || batch.length === 0) break;
-      collected = collected.concat(batch);
-      if (batch.length < 100) break;
-      page++;
-    }
-    return collected;
-  }
-
-  async function syncGitHubVault(manual = false) {
+  async function syncRegisteredVault(manual = false) {
+    const entries = getUniqueRegisteredEntries();
     setSyncStatus('syncing', manual ? 'SYNCING...' : 'LIVE SYNC');
     const bust = Date.now();
 
     try {
-      // Simple CORS GET requests (no custom headers -> zero preflight block)
-      const [profileRes, reposList, eventsRes] = await Promise.all([
-        fetch(`https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}?_t=${bust}`),
-        fetchAllUserRepos(GITHUB_USERNAME, bust),
-        fetch(`https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/events/public?per_page=30&_t=${bust}`).catch(() => null)
-      ]);
-
-      const profileData = profileRes && profileRes.ok ? await profileRes.json() : state.profile;
-
-      // Track recent push events to boost live commit sparklines
-      const recentPushes = new Set();
-      if (eventsRes && eventsRes.ok) {
-        const events = await eventsRes.json();
-        if (Array.isArray(events)) {
-          events.forEach(ev => {
-            if (ev.type === 'PushEvent' && ev.repo && ev.repo.name) {
-              const shortName = ev.repo.name.split('/').pop();
-              if (shortName) recentPushes.add(shortName);
-            }
-          });
-        }
-      }
-
-      // Sort strictly by latest push timestamp descending
-      const sortedRepos = [...reposList].sort(
-        (a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime()
+      // Fetch live metadata strictly for the URLs registered in REGISTERED_REPO_URLS
+      const results = await Promise.all(
+        entries.map(async ({ owner, repo, url }) => {
+          const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}?_t=${bust}`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status} for ${owner}/${repo}`);
+          }
+          const data = await res.json();
+          return {
+            ...data,
+            html_url: data.html_url || url,
+            clone_url: data.clone_url || `${url}.git`
+          };
+        })
       );
 
-      state.repos = sortedRepos;
-      state.profile = profileData;
-      state.recentPushRepos = recentPushes;
+      state.repos = results;
 
-      // Build lightweight signature to avoid unnecessary DOM rebuilds when nothing changed
-      const signature = JSON.stringify({
-        c: sortedRepos.length,
-        p: profileData ? profileData.public_repos : 0,
-        r: sortedRepos.map(r => `${r.id}:${r.pushed_at}:${r.stargazers_count}:${r.size}:${r.language}`)
-      });
+      const signature = JSON.stringify(
+        results.map(r => `${r.id}:${r.pushed_at}:${r.stargazers_count}:${r.size}:${r.language}:${r.description}`)
+      );
 
-      renderStatsDashboard(sortedRepos, profileData);
+      renderStatsDashboard(results);
 
       if (signature !== state.lastDataSignature) {
         state.lastDataSignature = signature;
-        renderVaultSlider(sortedRepos);
+        renderVaultSlider(results);
       }
 
-      saveCachedSnapshot(sortedRepos, profileData);
-      setSyncStatus('live', `LIVE • ${sortedRepos.length} ↻`);
+      saveCachedSnapshot(results);
+      setSyncStatus('live', `LIVE • ${results.length} ↻`);
       if (manual) {
-        showToast(`Synced ${sortedRepos.length} repositories from @${GITHUB_USERNAME}`);
+        showToast(`Synced ${results.length} registered repositories`);
       }
     } catch (err) {
-      console.warn('[repos-vault] Live sync warning:', err);
+      console.warn('[repos-vault] Registered sync warning:', err);
       if (state.repos.length > 0) {
         setSyncStatus('live', `CACHED • ${state.repos.length} ↻`);
       } else {
         setSyncStatus('error', 'RETRY SYNC ↻');
-        statActiveReposEl.textContent = 'GitHub API rate-limited or offline';
+        statActiveReposEl.textContent = 'Unable to reach GitHub API';
       }
     }
   }
 
-  // Manual sync click
   syncTriggerEl.addEventListener('click', () => {
-    syncGitHubVault(true);
+    syncRegisteredVault(true);
   });
 
-  // Live relative timestamp ticker (updates "PUSHED 2M AGO" every 30s without API calls)
+  // Live relative timestamp ticker (updates "PUSHED 2M AGO" every 30s)
   setInterval(() => {
     trackEl.querySelectorAll('.holo-cartridge').forEach(card => {
       const pushedAt = card.getAttribute('data-pushed-at');
@@ -1590,7 +1573,7 @@
           if (repo) {
             drawSparklineCanvas(
               canvas,
-              generateSparklinePoints(repo, state.recentPushRepos.has(repo.name)),
+              generateSparklinePoints(repo),
               getLanguageColor(repo.language)
             );
           }
@@ -1601,17 +1584,18 @@
 
   // Automatic real-time polling & tab-visibility sync
   setInterval(() => {
-    if (!document.hidden) syncGitHubVault(false);
+    if (!document.hidden) syncRegisteredVault(false);
   }, POLL_INTERVAL_MS);
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) syncGitHubVault(false);
+    if (!document.hidden) syncRegisteredVault(false);
   });
 
-  window.addEventListener('online', () => syncGitHubVault(false));
+  window.addEventListener('online', () => syncRegisteredVault(false));
 
-  // Hydrate immediately from local snapshot if available, then fetch live data
-  loadCachedSnapshot();
-  syncGitHubVault(false);
+  // Hydrate immediately from cache if matching registered URLs, then fetch live telemetry
+  const initialKeys = getUniqueRegisteredEntries().map(e => `${e.owner.toLowerCase()}/${e.repo.toLowerCase()}`);
+  loadCachedSnapshot(initialKeys);
+  syncRegisteredVault(false);
 })();
 </script>
