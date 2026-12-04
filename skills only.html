@@ -1,0 +1,966 @@
+<!-- =========================================================
+     SECTION: SKILLS & COMPETENCIES // KNOWLEDGE GRAPH
+     File: skills_competencies.html (Self-Contained Root Module)
+     Architecture: Interactive Relational Knowledge Graph
+     ========================================================= -->
+<style>
+  #section-skill-constellation {
+    position: relative;
+    width: 100%;
+    padding: 6.5rem 1.5rem 7.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #f4f4f8;
+    font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+    overflow: hidden;
+  }
+
+  /* Ambient Obsidian Backdrop Glow */
+  #section-skill-constellation::before {
+    content: "";
+    position: absolute;
+    top: -130px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    height: 400px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(56, 189, 248, 0.075),
+      rgba(192, 132, 252, 0.05) 45%,
+      transparent 75%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sc-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  /* Section Title */
+  .sc-header {
+    margin-bottom: 1.6rem;
+  }
+
+  .sc-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: clamp(2rem, 4.1vw, 3rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #f4f4f8;
+    margin: 0;
+  }
+
+  .sc-title span {
+    background: linear-gradient(135deg, #f4f4f8 20%, #38bdf8 55%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Knowledge Graph Stage Card */
+  .sc-card {
+    --accent-color: #38bdf8;
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(16, 17, 23, 0.94) 0%, rgba(8, 9, 13, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.88);
+  }
+
+  /* Top Edge Accent Bar */
+  .sc-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    opacity: 0.82;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  /* Soft Mouse-Aware Radial Spotlight */
+  .sc-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      360px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--accent-color) 11%, transparent),
+      transparent 65%
+    );
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sc-card:hover {
+    border-color: color-mix(in srgb, var(--accent-color) 36%, rgba(255, 255, 255, 0.12));
+  }
+
+  .sc-card:hover::after {
+    opacity: 1;
+  }
+
+  /* Knowledge Graph Canvas Wrapper */
+  .sc-canvas-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 680px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(19, 22, 34, 0.58), rgba(6, 7, 11, 0.98) 84%);
+    overflow: hidden;
+  }
+
+  #sc-constellation-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: default;
+  }
+
+  /* Glassmorphic Skill Dossier Card */
+  .sc-hover-card {
+    position: absolute;
+    pointer-events: none;
+    z-index: 6;
+    width: 350px;
+    max-width: calc(100% - 28px);
+    background: rgba(12, 14, 22, 0.56);
+    border: 1px solid color-mix(in srgb, var(--tip-color, #38bdf8) 58%, rgba(255, 255, 255, 0.2));
+    border-radius: 14px;
+    padding: 0.95rem 1.15rem;
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 26px -6px color-mix(in srgb, var(--tip-color, #38bdf8) 48%, transparent);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  .sc-hover-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .sc-hover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sc-hover-pill {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.52rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pill-color, #38bdf8) 14%, rgba(255, 255, 255, 0.03));
+    border: 1px solid color-mix(in srgb, var(--pill-color, #38bdf8) 45%, transparent);
+    color: #f4f4f8;
+  }
+
+  .sc-hover-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #ffffff;
+    margin-bottom: 0.38rem;
+  }
+
+  .sc-hover-desc {
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: #f4f4f8;
+  }
+
+  @media (max-width: 900px) {
+    .sc-canvas-wrapper {
+      height: 567px;
+    }
+  }
+</style>
+
+<section id="section-skill-constellation" aria-label="Skills & Competencies">
+  <div class="sc-container">
+    <div class="sc-header">
+      <h2 class="sc-title">Skills &amp; <span>Competencies</span></h2>
+    </div>
+
+    <div class="sc-card" id="sc-sky-card" style="--accent-color: #38bdf8">
+      <div class="sc-canvas-wrapper">
+        <canvas id="sc-constellation-canvas" aria-label="Interactive Skills and Competencies Knowledge Graph"></canvas>
+        <div class="sc-hover-card" id="sc-hover-card" role="tooltip">
+          <div class="sc-hover-pills" id="sc-hover-pills"></div>
+          <div class="sc-hover-title" id="sc-hover-title">Skill Name</div>
+          <div class="sc-hover-desc" id="sc-hover-desc">Description</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function initSkillsKnowledgeGraph() {
+    // 7 Categories arranged as a balanced outer hex-ring around a central core
+    const CATEGORIES = [
+      {
+        id: "ai",
+        name: "AI & Intelligent Workflows",
+        color: "#34d399",
+        ax: 0.16,
+        ay: 0.20
+      },
+      {
+        id: "research",
+        name: "Research & Intelligence",
+        color: "#38bdf8",
+        ax: 0.50,
+        ay: 0.13
+      },
+      {
+        id: "academic",
+        name: "Academic Writing & Documentation",
+        color: "#fbbf24",
+        ax: 0.84,
+        ay: 0.20
+      },
+      {
+        id: "productivity",
+        name: "Digital Productivity & Data Management",
+        color: "#2dd4bf",
+        ax: 0.84,
+        ay: 0.62
+      },
+      {
+        id: "management",
+        name: "Project Management & Economics",
+        color: "#fb923c",
+        ax: 0.50,
+        ay: 0.88
+      },
+      {
+        id: "creative",
+        name: "Creative Development & Storytelling",
+        color: "#f472b6",
+        ax: 0.16,
+        ay: 0.62
+      },
+      {
+        id: "critical",
+        name: "Critical & Strategic Thinking",
+        color: "#c084fc",
+        ax: 0.50,
+        ay: 0.50
+      }
+    ];
+
+    // All 28 Skills mapped to their categories
+    const SKILLS = [
+      // 1. AI & Intelligent Workflows
+      {
+        id: "prompt-design",
+        name: "Prompt & Instruction Design",
+        home: "ai",
+        categories: ["ai"],
+        ox: -0.08, oy: -0.09,
+        desc: "Designing clear, structured prompts and instructions to guide AI systems toward accurate, relevant, and useful outputs."
+      },
+      {
+        id: "ai-dev",
+        name: "AI-Assisted Development",
+        home: "ai",
+        categories: ["ai"],
+        ox: 0.10, oy: -0.09,
+        desc: "Using AI tools to plan, build, improve, and troubleshoot digital projects and applications."
+      },
+      {
+        id: "ai-problem",
+        name: "AI-Guided Problem Solving",
+        home: "ai",
+        categories: ["ai"],
+        ox: -0.08, oy: 0.08,
+        desc: "Using AI to explore problems, evaluate possible solutions, and develop practical approaches."
+      },
+      {
+        id: "human-ai",
+        name: "Human-AI Collaboration",
+        home: "ai",
+        categories: ["ai"],
+        ox: 0.09, oy: 0.08,
+        desc: "Combining human judgment, creativity, and decision-making with AI capabilities to complete complex tasks."
+      },
+
+      // 2. Research & Intelligence
+      {
+        id: "web-research",
+        name: "Web & Advanced Search Research",
+        home: "research",
+        categories: ["research"],
+        ox: -0.15, oy: -0.05,
+        desc: "Finding relevant information through targeted searches, research techniques, and online resources."
+      },
+      {
+        id: "data-collection",
+        name: "Data Collection",
+        home: "research",
+        categories: ["research"],
+        ox: 0.00, oy: -0.06,
+        desc: "Gathering structured information from websites, public sources, documents, and digital platforms."
+      },
+      {
+        id: "source-verify",
+        name: "Source Comparison & Verification",
+        home: "research",
+        categories: ["research"],
+        ox: 0.15, oy: -0.05,
+        desc: "Comparing multiple sources to assess information accuracy, consistency, and reliability."
+      },
+      {
+        id: "research-org",
+        name: "Research Data Organization",
+        home: "research",
+        categories: ["research"],
+        ox: -0.10, oy: 0.08,
+        desc: "Structuring research findings into organized, accessible, and usable datasets."
+      },
+      {
+        id: "research-analysis",
+        name: "Research-Based Analysis",
+        home: "research",
+        categories: ["research", "management", "critical"],
+        crossLabel: "Research-Based Analysis ↔ Economics & Analytical Thinking",
+        ox: 0.10, oy: 0.08,
+        desc: "Examining collected information to identify patterns, relationships, insights, and meaningful conclusions."
+      },
+
+      // 3. Academic Writing & Documentation
+      {
+        id: "academic-writing",
+        name: "Academic Writing & Editing",
+        home: "academic",
+        categories: ["academic"],
+        ox: -0.14, oy: -0.09,
+        desc: "Developing and refining academic content for clarity, coherence, structure, and formal writing standards."
+      },
+      {
+        id: "paraphrasing",
+        name: "Plagiarism Reduction & Paraphrasing",
+        home: "academic",
+        categories: ["academic"],
+        ox: -0.05, oy: 0.08,
+        desc: "Rewriting and refining source-based content while preserving meaning, improving originality, and maintaining appropriate attribution."
+      },
+      {
+        id: "research-docs",
+        name: "Research Documentation",
+        home: "academic",
+        categories: ["academic"],
+        ox: -0.15, oy: 0.06,
+        desc: "Preparing structured research documents with appropriate formatting, references, citations, and supporting material."
+      },
+
+      // 4. Digital Productivity & Data Management
+      {
+        id: "google-workspace",
+        name: "Google Workspace",
+        home: "productivity",
+        categories: ["productivity"],
+        ox: -0.06, oy: 0.09,
+        desc: "Using Google Docs, Sheets, Slides, Drive, and related tools to create, manage, and collaborate on digital work."
+      },
+      {
+        id: "data-organization",
+        name: "Data Organization",
+        home: "productivity",
+        categories: ["productivity", "research"],
+        crossLabel: "Data Organization ↔ Research & Intelligence",
+        ox: -0.13, oy: -0.09,
+        desc: "Arranging information systematically so it is easier to access, understand, maintain, and use."
+      },
+
+      // 5. Creative Development & Storytelling
+      {
+        id: "scriptwriting",
+        name: "Scriptwriting",
+        home: "creative",
+        categories: ["creative"],
+        ox: -0.08, oy: -0.09,
+        desc: "Developing structured scripts for videos and other content, combining research, dialogue, pacing, and presentation."
+      },
+      {
+        id: "storytelling",
+        name: "Storytelling",
+        home: "creative",
+        categories: ["creative"],
+        ox: -0.08, oy: 0.09,
+        desc: "Communicating ideas through compelling narratives that create interest, emotion, and understanding."
+      },
+      {
+        id: "narrative-dev",
+        name: "Narrative Development",
+        home: "creative",
+        categories: ["creative"],
+        crossLabel: "Narrative Development ↔ Scriptwriting & Storytelling",
+        ox: 0.07, oy: 0.10,
+        desc: "Building a coherent flow of ideas, events, and information that gives content direction and impact."
+      },
+      {
+        id: "creative-concept",
+        name: "Creative Concept Development",
+        home: "creative",
+        categories: ["creative", "critical"],
+        crossLabel: "Creative Concept Development ↔ Strategic Thinking",
+        ox: 0.09, oy: -0.08,
+        desc: "Turning original ideas into clear concepts, creative directions, and practical content or project plans."
+      },
+
+      // 6. Critical & Strategic Thinking
+      {
+        id: "critical-thinking",
+        name: "Critical Thinking",
+        home: "critical",
+        categories: ["critical"],
+        ox: 0.00, oy: -0.11,
+        desc: "Evaluating information, arguments, and situations logically instead of accepting assumptions at face value."
+      },
+      {
+        id: "strategic-thinking",
+        name: "Strategic Thinking",
+        home: "critical",
+        categories: ["critical"],
+        ox: 0.13, oy: -0.07,
+        desc: "Understanding broader objectives, anticipating challenges, and choosing approaches that support long-term goals."
+      },
+      {
+        id: "creative-thinking",
+        name: "Creative Thinking",
+        home: "critical",
+        categories: ["critical"],
+        ox: 0.15, oy: 0.03,
+        desc: "Generating original ideas and exploring unconventional approaches to challenges and opportunities."
+      },
+      {
+        id: "analytical-thinking",
+        name: "Analytical Thinking",
+        home: "critical",
+        categories: ["critical"],
+        ox: 0.10, oy: 0.11,
+        desc: "Breaking complex information into smaller parts to understand relationships, patterns, and underlying causes."
+      },
+      {
+        id: "question-assumptions",
+        name: "Questioning Assumptions",
+        home: "critical",
+        categories: ["critical"],
+        crossLabel: "Questioning Assumptions ↔ Critical Thinking",
+        ox: -0.05, oy: 0.12,
+        desc: "Challenging accepted ideas and examining the reasoning or evidence behind them."
+      },
+      {
+        id: "connecting-ideas",
+        name: "Connecting Disparate Ideas",
+        home: "critical",
+        categories: ["critical", "creative"],
+        crossLabel: "Connecting Disparate Ideas ↔ Creative & Analytical Thinking",
+        ox: -0.15, oy: 0.04,
+        desc: "Recognizing relationships between seemingly unrelated concepts to develop new perspectives and insights."
+      },
+      {
+        id: "problem-solving",
+        name: "Problem-Solving",
+        home: "critical",
+        categories: ["critical", "ai"],
+        crossLabel: "Problem-Solving ↔ AI & Intelligent Workflows",
+        ox: -0.13, oy: -0.07,
+        desc: "Identifying the root of a problem, evaluating possible solutions, and selecting an effective course of action."
+      },
+
+      // 7. Project Management & Economics
+      {
+        id: "project-mgmt",
+        name: "Project Management",
+        home: "management",
+        categories: ["management"],
+        ox: -0.16, oy: -0.02,
+        desc: "Planning tasks, coordinating resources, managing progress, and taking projects from initial ideas to completion."
+      },
+      {
+        id: "econ-research",
+        name: "Economic Research",
+        home: "management",
+        categories: ["management", "research"],
+        crossLabel: "Economic Research ↔ Research & Intelligence",
+        ox: 0.00, oy: -0.09,
+        desc: "Investigating economic issues, theories, trends, and real-world developments through research and evidence."
+      },
+      {
+        id: "econ-data",
+        name: "Economic Data Exploration",
+        home: "management",
+        categories: ["management", "research", "critical"],
+        crossLabel: "Economic Data Exploration ↔ Research & Intelligence; Analytical Thinking",
+        ox: 0.16, oy: -0.02,
+        desc: "Exploring economic datasets to understand trends, distributions, relationships, and potential insights."
+      }
+    ];
+
+    function bootGraph() {
+      const canvas = document.getElementById("sc-constellation-canvas");
+      const hoverCard = document.getElementById("sc-hover-card");
+      const skyCard = document.getElementById("sc-sky-card");
+
+      if (!canvas || !hoverCard || !skyCard) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let selectedNode = null;
+      let hoveredNode = null;
+      let skillNodes = [];
+      let ambientParticles = [];
+      let clock = 0;
+      let lastFrameTime = performance.now();
+
+      // Soft pointer spotlight on card container
+      skyCard.addEventListener("pointermove", (e) => {
+        const rect = skyCard.getBoundingClientRect();
+        skyCard.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        skyCard.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+
+      function initParticles() {
+        ambientParticles = Array.from({ length: 70 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 1.15 + 0.35,
+          alpha: Math.random() * 0.28 + 0.08
+        }));
+      }
+
+      function initGraphNodes() {
+        skillNodes = [];
+        const catLookup = {};
+        CATEGORIES.forEach((cat) => {
+          catLookup[cat.id] = cat;
+        });
+
+        SKILLS.forEach((skill, idx) => {
+          const homeCat = catLookup[skill.home] || CATEGORIES[0];
+          const bx = Math.max(0.06, Math.min(0.80, homeCat.ax + skill.ox));
+          const by = Math.max(0.08, Math.min(0.92, homeCat.ay + skill.oy));
+          const angle = (idx * 2.39996) % (Math.PI * 2);
+          const roamSpeed = (52 + (idx % 5) * 9) * 0.2625;
+
+          skillNodes.push({
+            type: "skill",
+            id: skill.id,
+            label: skill.name,
+            crossLabel: skill.crossLabel || skill.name,
+            desc: skill.desc,
+            home: skill.home,
+            categories: skill.categories,
+            color: homeCat.color,
+            baseNx: bx,
+            baseNy: by,
+            nx: bx,
+            ny: by,
+            x: null,
+            y: null,
+            vx: Math.cos(angle) * roamSpeed,
+            vy: Math.sin(angle) * roamSpeed,
+            roamSpeed,
+            speed: (0.55 + (idx % 4) * 0.12) * 0.2625,
+            phase: idx * 0.85,
+            phase2: idx * 1.37 + 0.4
+          });
+        });
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getSkillMaxX(node, w) {
+        ctx.font = "600 11.2px 'JetBrains Mono', monospace";
+        const textW = ctx.measureText(node.label).width;
+        return Math.max(80, w - textW - 26);
+      }
+
+      // Frosted glass card shown strictly when a skill is clicked
+      function showDossierCard(node, anchorX, anchorY) {
+        if (!node || node.type !== "skill") {
+          hoverCard.classList.remove("visible");
+          return;
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        hoverCard.style.setProperty("--tip-color", node.color);
+        const pillsEl = document.getElementById("sc-hover-pills");
+
+        pillsEl.innerHTML = node.categories
+          .map((cid) => {
+            const cat = CATEGORIES.find((c) => c.id === cid);
+            if (!cat) return "";
+            return `<span class="sc-hover-pill" style="--pill-color:${cat.color};">${cat.name}</span>`;
+          })
+          .join("");
+        document.getElementById("sc-hover-title").textContent = node.crossLabel;
+        document.getElementById("sc-hover-desc").textContent = node.desc;
+
+        const placeLeft = anchorX > rect.width * 0.56;
+        const tipX = placeLeft
+          ? Math.max(16, anchorX - 372)
+          : Math.min(rect.width - 366, Math.max(16, anchorX + 22));
+        const tipY = Math.min(rect.height - 175, Math.max(16, anchorY - 28));
+
+        hoverCard.style.left = `${tipX}px`;
+        hoverCard.style.top = `${tipY}px`;
+        hoverCard.classList.add("visible");
+      }
+
+      function selectNode(node) {
+        selectedNode = node;
+        if (!node) {
+          skyCard.style.setProperty("--accent-color", "#38bdf8");
+          showDossierCard(null);
+          return;
+        }
+        skyCard.style.setProperty("--accent-color", node.color);
+        if (node.type === "skill") {
+          showDossierCard(node, node.x, node.y);
+        } else {
+          showDossierCard(null);
+        }
+      }
+
+      // Crisp pill badge behind text labels
+      function drawLabelPill(text, x, y, options) {
+        const {
+          font,
+          textColor,
+          bgColor,
+          borderColor,
+          paddingX = 9,
+          paddingY = 4,
+          radius = 7,
+          align = "center"
+        } = options;
+
+        ctx.save();
+        ctx.font = font;
+        const metrics = ctx.measureText(text);
+        const boxW = metrics.width + paddingX * 2;
+        const boxH = 14 + paddingY * 2;
+        const rx = align === "left" ? x : x - boxW / 2;
+        const ry = y - boxH / 2;
+
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, boxW, boxH, radius);
+        ctx.fillStyle = bgColor;
+        ctx.fill();
+
+        if (borderColor) {
+          ctx.strokeStyle = borderColor;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = textColor;
+        ctx.textAlign = align === "left" ? "left" : "center";
+        ctx.textBaseline = "middle";
+        const textX = align === "left" ? rx + paddingX : x;
+        ctx.fillText(text, textX, y + 0.5);
+        ctx.restore();
+      }
+
+      function renderGraph(now) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+        lastFrameTime = now;
+        clock += dt;
+
+        // Subtle background starlight particles
+        ambientParticles.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(244, 244, 248, ${p.alpha})`;
+          ctx.fill();
+        });
+
+        // Update full-box roaming coordinates for skills
+        ctx.font = "600 11.2px 'JetBrains Mono', monospace";
+        const skillMetrics = new Map();
+
+        skillNodes.forEach((node) => {
+          const isFrozen =
+            (selectedNode && selectedNode.id === node.id) ||
+            (hoveredNode && hoveredNode.id === node.id);
+
+          const minX = 28;
+          const maxX = getSkillMaxX(node, w);
+          const minY = 36;
+          const maxY = h - 28;
+
+          if (node.x === null || node.y === null) {
+            node.x = Math.max(minX, Math.min(maxX, node.baseNx * w));
+            node.y = Math.max(minY, Math.min(maxY, node.baseNy * h));
+          }
+
+          if (!isFrozen) {
+            // Smooth organic curve steering so skills roam all over the box
+            const steer = Math.sin(clock * node.speed + node.phase) * 0.85 * dt;
+            const cosS = Math.cos(steer);
+            const sinS = Math.sin(steer);
+            const nvx = node.vx * cosS - node.vy * sinS;
+            const nvy = node.vx * sinS + node.vy * cosS;
+
+            const mag = Math.hypot(nvx, nvy) || 1;
+            node.vx = (nvx / mag) * node.roamSpeed;
+            node.vy = (nvy / mag) * node.roamSpeed;
+
+            node.x += node.vx * dt;
+            node.y += node.vy * dt;
+
+            if (node.x <= minX) {
+              node.x = minX;
+              node.vx = Math.abs(node.vx);
+            } else if (node.x >= maxX) {
+              node.x = maxX;
+              node.vx = -Math.abs(node.vx);
+            }
+
+            if (node.y <= minY) {
+              node.y = minY;
+              node.vy = Math.abs(node.vy);
+            } else if (node.y >= maxY) {
+              node.y = maxY;
+              node.vy = -Math.abs(node.vy);
+            }
+          } else {
+            node.x = Math.max(minX, Math.min(maxX, node.x));
+            node.y = Math.max(minY, Math.min(maxY, node.y));
+          }
+
+          const labelW = ctx.measureText(node.label).width + 26;
+          skillMetrics.set(node.id, {
+            halfW: labelW * 0.52,
+            halfH: 22,
+            cx: node.x + labelW * 0.44,
+            cy: node.y
+          });
+        });
+
+        // Distance-aware steering across skills using actual label & node spacing
+        for (let i = 0; i < skillNodes.length; i++) {
+          const a = skillNodes[i];
+          const aFrozen =
+            (selectedNode && selectedNode.id === a.id) ||
+            (hoveredNode && hoveredNode.id === a.id);
+          const mA = skillMetrics.get(a.id);
+          if (!mA || aFrozen) continue;
+
+          let steerX = 0;
+          let steerY = 0;
+
+          // Distance check against other skills
+          for (let j = 0; j < skillNodes.length; j++) {
+            if (i === j) continue;
+            const b = skillNodes[j];
+            const mB = skillMetrics.get(b.id);
+            if (!mB) continue;
+
+            const safeDistX = (mA.halfW + mB.halfW + 18) * 1.4;
+            const safeDistY = (mA.halfH + mB.halfH + 14) * 1.4;
+            const dx = mA.cx - mB.cx;
+            const dy = mA.cy - mB.cy;
+
+            const normDist = Math.hypot(dx / safeDistX, dy / safeDistY);
+            if (normDist < 1) {
+              const urgency = Math.pow(1 - normDist, 1.35);
+              const invLen = Math.hypot(dx, dy) || 1;
+              steerX += (dx / invLen) * urgency * 76 * 1.4 * dt;
+              steerY += (dy / invLen) * urgency * 92 * 1.4 * dt;
+            }
+          }
+
+          if (steerX !== 0 || steerY !== 0) {
+            a.vx += steerX;
+            a.vy += steerY;
+            const magA = Math.hypot(a.vx, a.vy) || 1;
+            a.vx = (a.vx / magA) * a.roamSpeed;
+            a.vy = (a.vy / magA) * a.roamSpeed;
+          }
+        }
+
+        if (selectedNode && selectedNode.type === "skill") {
+          showDossierCard(selectedNode, selectedNode.x, selectedNode.y);
+        }
+
+        const focusNode = hoveredNode || selectedNode;
+
+        // Sort skill nodes so active/hovered nodes render crisply on top
+        const orderedNodes = [...skillNodes].sort((a, b) => {
+          const score = (n) => {
+            if (hoveredNode && hoveredNode.id === n.id) return 5;
+            if (selectedNode && selectedNode.id === n.id) return 4;
+            return 0;
+          };
+          return score(a) - score(b);
+        });
+
+        // Draw all Skills
+        orderedNodes.forEach((node) => {
+          const isSelected = selectedNode && selectedNode.id === node.id;
+          const isHovered = hoveredNode && hoveredNode.id === node.id;
+          const isHighlighted = isSelected || isHovered;
+
+          ctx.save();
+          ctx.globalAlpha = focusNode ? (isHighlighted ? 1 : 0.42) : 1;
+
+          if (isHighlighted) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, 13.5, 0, Math.PI * 2);
+            ctx.fillStyle = `${node.color}38`;
+            ctx.shadowColor = node.color;
+            ctx.shadowBlur = 18;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, isHighlighted ? 6.2 : 4.6, 0, Math.PI * 2);
+          ctx.fillStyle = isHighlighted ? "#ffffff" : "#f4f4f8";
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = node.color;
+          ctx.stroke();
+
+          // Skill label positioned to the right side of the node dot
+          if (isHighlighted) {
+            drawLabelPill(node.label, node.x + 12, node.y, {
+              font: "600 11.2px 'JetBrains Mono', monospace",
+              textColor: "#ffffff",
+              bgColor: "rgba(9, 10, 15, 0.95)",
+              borderColor: node.color,
+              paddingX: 9,
+              paddingY: 3.5,
+              radius: 6,
+              align: "left"
+            });
+          } else {
+            ctx.font = "500 11px 'JetBrains Mono', monospace";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "#f4f4f8";
+            ctx.fillText(node.label, node.x + 11, node.y + 0.5);
+          }
+
+          ctx.restore();
+        });
+
+        requestAnimationFrame(renderGraph);
+      }
+
+      // Hit-test both the skill node circle and its label area
+      function getHitNode(mx, my) {
+        let best = null;
+        let bestScore = Infinity;
+
+        skillNodes.forEach((node) => {
+          const distToNode = Math.hypot(mx - node.x, my - node.y);
+          if (distToNode < 22 && distToNode < bestScore) {
+            bestScore = distToNode;
+            best = node;
+          }
+
+          ctx.font = "600 11.2px 'JetBrains Mono', monospace";
+          const textW = ctx.measureText(node.label).width;
+          if (mx >= node.x - 8 && mx <= node.x + 18 + textW && Math.abs(my - node.y) <= 13) {
+            const d = Math.abs(my - node.y) + 8;
+            if (d < bestScore) {
+              bestScore = d;
+              best = node;
+            }
+          }
+        });
+
+        return best;
+      }
+
+      // Pointer hover stops movement of any skill and highlights it
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const hit = getHitNode(mx, my);
+
+        if (hit) {
+          hoveredNode = hit;
+          canvas.style.cursor = "pointer";
+        } else {
+          hoveredNode = null;
+          canvas.style.cursor = "default";
+        }
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        hoveredNode = null;
+        canvas.style.cursor = "default";
+      });
+
+      // Clicking a skill opens the frosted glass detail card
+      canvas.addEventListener("click", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const hit = getHitNode(e.clientX - rect.left, e.clientY - rect.top);
+        if (hit && selectedNode && hit.id === selectedNode.id) {
+          selectNode(null);
+        } else {
+          selectNode(hit || null);
+        }
+      });
+
+      initParticles();
+      initGraphNodes();
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      lastFrameTime = performance.now();
+      requestAnimationFrame(renderGraph);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootGraph);
+    } else {
+      bootGraph();
+    }
+  })();
+</script>
