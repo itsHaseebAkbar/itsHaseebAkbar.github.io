@@ -5,8 +5,9 @@ on:
     branches:
       - main
     paths:
-      - "github/urls.json"
-      - "github/sync-repos.js"
+      - "github/*.json"
+      - "github/*.js"
+      - "!github/repos-data.json"
       - ".github/workflows/sync-repos.yml"
   schedule:
     - cron: "*/5 * * * *"
