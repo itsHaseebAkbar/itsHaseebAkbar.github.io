@@ -1,6 +1,6 @@
 {
-  "synced_at": "2026-12-04T11:13:35.414Z",
-  "total_repositories": 3,
+  "synced_at": "2026-12-04T11:19:11.625Z",
+  "total_repositories": 4,
   "repositories": [
     {
       "name": "Android-resoulation-and-dpi-changer",
@@ -68,7 +68,7 @@
         }
       },
       "last_updated": "2026-12-04T07:11:57Z",
-      "pushed_at": "2026-12-04T11:13:22Z",
+      "pushed_at": "2026-12-04T11:18:52Z",
       "created_at": "2023-06-11T02:57:40Z",
       "git_clone_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
       "git_clone_command": "git clone https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
@@ -115,6 +115,93 @@
         "size_kb": 6,
         "default_branch": "main",
         "topics": []
+      }
+    },
+    {
+      "name": "coolify",
+      "full_name": "coollabsio/coolify",
+      "description": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.",
+      "repo_code_url": "https://github.com/coollabsio/coolify",
+      "live_demo_url": "https://coolify.io",
+      "primary_language": "PHP",
+      "languages": [
+        "PHP",
+        "Blade",
+        "JavaScript",
+        "Shell",
+        "CSS",
+        "Svelte",
+        "Dockerfile",
+        "Go Template"
+      ],
+      "languages_breakdown": {
+        "PHP": {
+          "bytes": 24007757,
+          "percentage": 83.95
+        },
+        "Blade": {
+          "bytes": 3398395,
+          "percentage": 11.88
+        },
+        "JavaScript": {
+          "bytes": 485186,
+          "percentage": 1.7
+        },
+        "Shell": {
+          "bytes": 299889,
+          "percentage": 1.05
+        },
+        "CSS": {
+          "bytes": 252513,
+          "percentage": 0.88
+        },
+        "Svelte": {
+          "bytes": 126742,
+          "percentage": 0.44
+        },
+        "Dockerfile": {
+          "bytes": 25294,
+          "percentage": 0.09
+        },
+        "Go Template": {
+          "bytes": 2059,
+          "percentage": 0.01
+        }
+      },
+      "last_updated": "2026-12-04T10:57:01Z",
+      "pushed_at": "2026-12-03T21:44:20Z",
+      "created_at": "2021-01-25T20:54:01Z",
+      "git_clone_url": "https://github.com/coollabsio/coolify.git",
+      "git_clone_command": "git clone https://github.com/coollabsio/coolify.git",
+      "stats": {
+        "stars": 67672,
+        "forks": 6207,
+        "watchers": 67672,
+        "open_issues": 53,
+        "size_kb": 125743,
+        "default_branch": "main",
+        "topics": [
+          "coolify",
+          "databases",
+          "deployment",
+          "docker",
+          "docker-compose",
+          "inertiajs",
+          "laravel",
+          "mariadb",
+          "mysql",
+          "nextjs",
+          "nodejs",
+          "php",
+          "postgres",
+          "redis",
+          "self-hosted",
+          "self-hosting",
+          "server",
+          "static-site",
+          "svelte",
+          "svelte5"
+        ]
       }
     }
   ]
