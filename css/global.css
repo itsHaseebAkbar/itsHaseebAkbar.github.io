@@ -1,1 +1,200 @@
+:root {
+      color-scheme: dark;
 
+      /* Core Obsidian Surfaces */
+      --bg-primary: #09090b;
+      --bg-secondary: #0d0d11;
+      --bg-elevated: #121218;
+      --bg-card: #111116;
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.05);
+
+      /* Uniform Architectural Grid Lines */
+      --grid-line: rgba(255, 255, 255, 0.045);
+      --grid-size: 32px;
+
+      /* Typography Colors */
+      --text-primary: #f4f4f6;
+      --text-secondary: #8e909e;
+      --text-muted: #525461;
+
+      /* Telemetry & UI Accents (Amber, Emerald & Crisp White) */
+      --accent-primary: #ffffff;
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.08);
+      --accent-amber-border: rgba(245, 158, 11, 0.25);
+      --accent-emerald: #10b981;
+      --accent-glow: #f59e0b;
+
+      /* Font Families */
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Layout Metrics */
+      --nav-height: 68px;
+      --section-padding: 3.5rem 2rem;
+      --max-width: 1200px;
+    }
+
+    /* ==========================================================================
+       RESET & OBSIDIAN ARCHITECTURAL BACKGROUND
+       ========================================================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-width: 1280px;
+      min-height: 100vh;
+      overflow-x: auto;
+      line-height: 1.6;
+      background-color: var(--bg-primary);
+
+      /* Uniform Horizontal & Vertical Obsidian Architectural Grid */
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: var(--grid-size) var(--grid-size);
+      background-position: center top;
+      background-attachment: fixed;
+    }
+
+    /* Subtle top radial lighting */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.025) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ==========================================================================
+       SHARED UTILITY CLASSES FOR ALL SECTION FILES
+       ========================================================================== */
+    main {
+      padding-top: var(--nav-height);
+    }
+
+    .section-container {
+      width: var(--max-width);
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--section-padding);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .obsidian-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .obsidian-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background-color: var(--bg-elevated);
+    }
+
+    .telemetry-amber {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+    }
+
+    .telemetry-emerald {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+    }
+
+    /* Universal Scroll-Reveal Transition Class */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       INITIAL LOADER OVERLAY
+       ========================================================================== */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      z-index: 9999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--border-glass);
+      border-top-color: var(--accent-glow);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .loader-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }

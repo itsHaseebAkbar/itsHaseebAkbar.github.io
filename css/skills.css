@@ -1,0 +1,189 @@
+#section-skill-constellation {
+    position: relative;
+    width: 100%;
+    padding: var(--section-padding, 3.5rem 2rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #f4f4f8;
+    font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+    overflow: hidden;
+}
+
+/* Ambient Backdrop Glow */
+#section-skill-constellation::before {
+    content: "";
+    position: absolute;
+    bottom: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 780px;
+    height: 240px;
+    background: radial-gradient(ellipse at center,
+            rgba(56, 189, 248, 0.08),
+            rgba(192, 132, 252, 0.05) 45%,
+            transparent 74%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sc-container {
+    position: relative;
+    z-index: 1;
+    width: var(--max-width, 1200px);
+    max-width: var(--max-width, 1200px);
+    padding: 0 2rem;
+    margin: 0 auto;
+}
+
+/* Section Title */
+.sc-header {
+    margin-bottom: 1.6rem;
+}
+
+.sc-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #f4f4f8;
+    margin: 0;
+}
+
+.sc-title span {
+    background: linear-gradient(135deg, #f4f4f8 20%, #38bdf8 55%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Knowledge Graph Stage Card */
+.sc-card {
+    --accent-color: #38bdf8;
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(16, 17, 23, 0.94) 0%, rgba(8, 9, 13, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.88);
+}
+
+/* Top Edge Accent Bar */
+.sc-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+    opacity: 0.82;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* Soft Mouse-Aware Radial Spotlight */
+.sc-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(360px circle at var(--mx) var(--my),
+            color-mix(in srgb, var(--accent-color) 11%, transparent),
+            transparent 65%);
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sc-card:hover {
+    border-color: color-mix(in srgb, var(--accent-color) 36%, rgba(255, 255, 255, 0.12));
+}
+
+.sc-card:hover::after {
+    opacity: 1;
+}
+
+/* Knowledge Graph Canvas Wrapper */
+.sc-canvas-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 578px;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(19, 22, 34, 0.58), rgba(6, 7, 11, 0.98) 84%);
+    overflow: hidden;
+}
+
+#sc-constellation-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: default;
+}
+
+/* Glassmorphic Skill Dossier Card */
+.sc-hover-card {
+    position: absolute;
+    pointer-events: none;
+    z-index: 6;
+    width: 350px;
+    max-width: calc(100% - 28px);
+    background: rgba(12, 14, 22, 0.56);
+    border: 1px solid color-mix(in srgb, var(--tip-color, #38bdf8) 58%, rgba(255, 255, 255, 0.2));
+    border-radius: 14px;
+    padding: 0.95rem 1.15rem;
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 0 26px -6px color-mix(in srgb, var(--tip-color, #38bdf8) 48%, transparent);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.sc-hover-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sc-hover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+}
+
+.sc-hover-pill {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.52rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pill-color, #38bdf8) 14%, rgba(255, 255, 255, 0.03));
+    border: 1px solid color-mix(in srgb, var(--pill-color, #38bdf8) 45%, transparent);
+    color: #f4f4f8;
+}
+
+.sc-hover-title {
+    font-family: var(--font-display, 'Space Grotesk', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #ffffff;
+    margin-bottom: 0.38rem;
+}
+
+.sc-hover-desc {
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: #f4f4f8;
+}
