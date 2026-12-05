@@ -1,9 +1,3 @@
-/* ==========================================================================
-MODULE: GLASSMORPHIC SECTION DECK NAVIGATION (CSS)
-File: page-scroll.css (Root Module)
-Clean button-only section switching without transition or snap animations
-========================================================================== */
-
 /* Lock outer document scroll so each active section scrolls independently */
 html.section-deck-locked,
 body.section-deck-locked {
