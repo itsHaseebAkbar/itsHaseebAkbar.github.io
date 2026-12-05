@@ -59,8 +59,8 @@
 
       /* Layout Metrics */
       --nav-height: 68px;
-      --section-padding: 5.5rem 1.5rem;
-      --max-width: 1140px;
+      --section-padding: 6rem 2rem;
+      --max-width: 1200px;
     }
 
     /* ==========================================================================
@@ -82,8 +82,9 @@
     }
 
     body {
+      min-width: 1280px;
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: auto;
       line-height: 1.6;
       background-color: var(--bg-primary);
 
@@ -114,6 +115,7 @@
     }
 
     .section-container {
+      width: var(--max-width);
       max-width: var(--max-width);
       margin: 0 auto;
       padding: var(--section-padding);
@@ -131,7 +133,7 @@
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-size: 2.35rem;
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.02em;
@@ -231,6 +233,7 @@
       top: 0;
       left: 0;
       right: 0;
+      min-width: 1280px;
       z-index: 1000;
       height: var(--nav-height);
       background: rgba(9, 9, 11, 0.85);
@@ -240,10 +243,11 @@
     }
 
     .obsidian-nav-inner {
+      width: var(--max-width);
       max-width: var(--max-width);
       height: 100%;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -310,19 +314,6 @@
       border-radius: 999px;
       letter-spacing: 0.06em;
       user-select: none;
-    }
-
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-      }
-      .nav-brand {
-        font-size: 0.78rem;
-      }
-      .nav-clock {
-        font-size: 0.72rem;
-        padding: 0.3rem 0.7rem;
-      }
     }
   </style>
 </head>
