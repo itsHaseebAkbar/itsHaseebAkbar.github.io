@@ -1,0 +1,27 @@
+/* ==========================================================================
+   FULL-PAGE SECTION SNAP & PAGE-FOLD TRANSITIONS
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--nav-height, 68px);
+}
+
+/* Every populated section snaps cleanly as a full page */
+main > div:not(:empty) {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: calc(100vh - var(--nav-height, 68px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform-origin: center top;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Optional subtle page-fold tilt while jumping */
+main > div.is-folding-out {
+  transform: perspective(1400px) rotateX(4deg) scale(0.985);
+  opacity: 0.72;
+}
