@@ -1,10 +1,10 @@
 /* ==========================================================================
-MODULE: 32PX ARCHITECTURAL GRID // 3D FLIP-TILE ASSEMBLY ENGINE (CSS)
+MODULE: GLASSMORPHIC SECTION DECK NAVIGATION (CSS)
 File: page-scroll.css (Root Module)
-Matches --grid-size: 32px from index.html
+Clean button-only section switching without transition or snap animations
 ========================================================================== */
 
-/* Lock outer document scroll so navigation happens strictly via glass buttons */
+/* Lock outer document scroll so each active section scrolls independently */
 html.section-deck-locked,
 body.section-deck-locked {
 overflow: hidden !important;
@@ -20,7 +20,7 @@ margin-top: var(--nav-height, 68px);
 overflow: hidden;
 }
 
-/* Each section becomes an independent scrollable viewport panel */
+/* Each section acts as an independent scrollable viewport panel */
 body.section-deck-locked main > div[id^="section-"] {
 display: none;
 width: 100%;
@@ -77,12 +77,6 @@ display: inline-flex;
 align-items: center;
 justify-content: center;
 cursor: pointer;
-transition:
-transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-border-color 0.24s ease,
-background 0.24s ease,
-box-shadow 0.24s ease,
-opacity 0.24s ease;
 }
 
 .deck-glass-nav-btn.prev {
@@ -99,7 +93,6 @@ height: 22px;
 stroke: currentColor;
 stroke-width: 2;
 fill: none;
-transition: transform 0.22s ease;
 }
 
 .deck-glass-nav-btn:hover:not(:disabled) {
@@ -116,167 +109,8 @@ inset 0 1px 0 rgba(255, 255, 255, 0.32);
 color: #ffffff;
 }
 
-.deck-glass-nav-btn.prev:hover:not(:disabled) {
-transform: translateY(-50%) translateX(-3px);
-}
-
-.deck-glass-nav-btn.next:hover:not(:disabled) {
-transform: translateY(-50%) translateX(3px);
-}
-
-.deck-glass-nav-btn:active:not(:disabled) {
-transform: translateY(-50%) scale(0.95);
-}
-
 .deck-glass-nav-btn:disabled {
 opacity: 0.24;
 cursor: not-allowed;
 pointer-events: none;
-}
-
-/* Fullscreen 32px 3D Tile Matrix Overlay */
-#dimensional-jump-overlay {
-position: fixed;
-inset: 0;
-z-index: 9990;
-pointer-events: none;
-opacity: 0;
-visibility: hidden;
-perspective: 1200px;
-overflow: hidden;
-transition: opacity 0.14s ease, visibility 0.14s ease;
-}
-
-#dimensional-jump-overlay.is-active {
-opacity: 1;
-visibility: visible;
-}
-
-/* Deep Obsidian Backdrop Behind Flipping 32px Tiles */
-.jump-backdrop-veil {
-position: absolute;
-inset: 0;
-background: radial-gradient(
-circle at var(--origin-x, 50%) var(--origin-y, 50%),
-rgba(9, 9, 11, 0.55) 0%,
-rgba(9, 9, 11, 0.92) 70%,
-rgba(5, 5, 8, 0.97) 100%
-);
-opacity: 0;
-transition: opacity 0.22s ease;
-}
-
-#dimensional-jump-overlay.is-active .jump-backdrop-veil {
-opacity: 1;
-}
-
-/* Exact 32px x 32px Grid Matrix */
-#jump-tile-matrix {
-position: absolute;
-inset: 0;
-display: grid;
-grid-template-columns: repeat(auto-fill, 32px);
-grid-auto-rows: 32px;
-transform-style: preserve-3d;
-}
-
-/* Individual 32px Architectural Grid Box */
-.jump-grid-box {
-width: 32px;
-height: 32px;
-box-sizing: border-box;
-border-right: 1px solid rgba(255, 255, 255, 0.06);
-border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-background: rgba(11, 11, 15, 0.92);
-transform-style: preserve-3d;
-backface-visibility: visible;
-opacity: 0;
-transform: perspective(650px) rotateY(-95deg) rotateX(20deg) scale(0.68);
-will-change: transform, opacity, box-shadow, background-color, border-color;
-}
-
-/* Phase 1: Every 32px Box Ignites with Glow & Flips Into Place */
-#dimensional-jump-overlay.is-assembling .jump-grid-box {
-animation: boxFlipAssemble 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms) forwards;
-}
-
-/* Phase 2: Every 32px Box Flips 180deg Open to Reveal the Newly Built Section */
-#dimensional-jump-overlay.is-revealing .jump-grid-box {
-animation: boxFlipReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms) forwards;
-}
-
-@keyframes boxFlipAssemble {
-0% {
-opacity: 0;
-transform: perspective(650px) rotateY(-100deg) rotateX(24deg) scale(0.65);
-background-color: rgba(11, 11, 15, 0.4);
-box-shadow: none;
-}
-52% {
-opacity: 1;
-transform: perspective(650px) rotateY(12deg) rotateX(-6deg) scale(1.05);
-background-color: var(--tile-glow-bg, rgba(139, 92, 246, 0.28));
-border-color: var(--tile-glow-border, rgba(139, 92, 246, 0.9));
-box-shadow:
-0 0 18px var(--tile-glow-shadow, rgba(139, 92, 246, 0.65)),
-inset 0 0 10px rgba(255, 255, 255, 0.28);
-}
-100% {
-opacity: 0.97;
-transform: perspective(650px) rotateY(0deg) rotateX(0deg) scale(1);
-background-color: rgba(11, 12, 16, 0.96);
-border-color: rgba(255, 255, 255, 0.14);
-box-shadow: inset 0 0 6px var(--tile-glow-shadow, rgba(139, 92, 246, 0.2));
-}
-}
-
-@keyframes boxFlipReveal {
-0% {
-opacity: 0.97;
-transform: perspective(650px) rotateY(0deg) rotateX(0deg) scale(1);
-background-color: rgba(11, 12, 16, 0.96);
-border-color: rgba(255, 255, 255, 0.16);
-}
-48% {
-opacity: 0.94;
-transform: perspective(650px) rotateY(90deg) rotateX(-14deg) scale(0.95);
-background-color: var(--tile-glow-bg, rgba(16, 185, 129, 0.26));
-border-color: var(--tile-glow-border, rgba(56, 189, 248, 0.85));
-box-shadow:
-0 0 16px var(--tile-glow-shadow, rgba(56, 189, 248, 0.55)),
-inset 0 0 8px rgba(255, 255, 255, 0.2);
-}
-100% {
-opacity: 0;
-transform: perspective(650px) rotateY(180deg) rotateX(0deg) scale(0.82);
-background-color: transparent;
-border-color: transparent;
-box-shadow: none;
-}
-}
-
-/* Section Materialization Effect as Boxes Settle */
-.is-section-building {
-animation: sectionTileBuild 0.56s cubic-bezier(0.22, 1, 0.36, 1);
-will-change: transform, opacity, filter;
-}
-
-@keyframes sectionTileBuild {
-0% {
-opacity: 0.25;
-transform: scale(0.988) translateY(12px);
-filter: brightness(1.22);
-}
-100% {
-opacity: 1;
-transform: scale(1) translateY(0);
-filter: brightness(1);
-}
-}
-
-@media (prefers-reduced-motion: reduce) {
-.jump-grid-box,
-.is-section-building {
-animation: none !important;
-}
 }
