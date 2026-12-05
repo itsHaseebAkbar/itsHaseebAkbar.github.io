@@ -1,157 +1,152 @@
 /* ==========================================================================
-   FULL-PAGE SECTION SNAP + ARCHITECTURAL GRID-LINE LASER WIPE
-   ========================================================================== */
-html {
-  scroll-behavior: auto; /* Instant mid-wipe teleportation handled by page-scroll.js */
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: var(--nav-height, 68px);
-}
+MODULE: 32PX ARCHITECTURAL GRID // 3D FLIP-TILE ASSEMBLY ENGINE (CSS)
+File: page-scroll.css (Root Module)
+Matches --grid-size: 32px from index.html
+========================================================================== */
 
-main > div:not(:empty) {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  min-height: calc(100vh - var(--nav-height, 68px));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* Fullscreen Laser Wipe Overlay (Non-Blocking Pointer Events) */
+/* Fullscreen 32px 3D Tile Matrix Overlay */
 #dimensional-jump-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9990;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
-  overflow: hidden;
+position: fixed;
+inset: 0;
+z-index: 9990;
+pointer-events: none;
+opacity: 0;
+visibility: hidden;
+perspective: 1200px;
+overflow: hidden;
+transition: opacity 0.14s ease, visibility 0.14s ease;
 }
 
 #dimensional-jump-overlay.is-active {
-  opacity: 1;
-  visibility: visible;
+opacity: 1;
+visibility: visible;
 }
 
-.jump-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(9, 9, 11, 0.76) 0%,
-    rgba(9, 9, 11, 0.92) 72%,
-    rgba(5, 5, 8, 0.97) 100%
-  );
+/* Deep Obsidian Backdrop Behind Flipping 32px Tiles */
+.jump-backdrop-veil {
+position: absolute;
+inset: 0;
+background: radial-gradient(
+circle at var(--origin-x, 50%) var(--origin-y, 50%),
+rgba(9, 9, 11, 0.55) 0%,
+rgba(9, 9, 11, 0.92) 70%,
+rgba(5, 5, 8, 0.97) 100%
+);
+opacity: 0;
+transition: opacity 0.22s ease;
 }
 
-#jump-warp-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+#dimensional-jump-overlay.is-active .jump-backdrop-veil {
+opacity: 1;
 }
 
-/* Corner CAD Calibration Reticles */
-.jump-cad-corner {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  border-color: rgba(56, 189, 248, 0.72);
-  border-style: solid;
-  opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+/* Exact 32px x 32px Grid Matrix */
+#jump-tile-matrix {
+position: absolute;
+inset: 0;
+display: grid;
+grid-template-columns: repeat(auto-fill, 32px);
+grid-auto-rows: 32px;
+transform-style: preserve-3d;
 }
 
-#dimensional-jump-overlay.is-active .jump-cad-corner {
-  opacity: 1;
-  transform: scale(1);
+/* Individual 32px Architectural Grid Box */
+.jump-grid-box {
+width: 32px;
+height: 32px;
+box-sizing: border-box;
+border-right: 1px solid rgba(255, 255, 255, 0.06);
+border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+background: rgba(11, 11, 15, 0.92);
+transform-style: preserve-3d;
+backface-visibility: visible;
+opacity: 0;
+transform: perspective(650px) rotateY(-95deg) rotateX(20deg) scale(0.68);
+will-change: transform, opacity, box-shadow, background-color, border-color;
 }
 
-.jump-cad-corner.tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
-.jump-cad-corner.tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
-.jump-cad-corner.bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
-.jump-cad-corner.br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
-
-/* Center Telemetry Lock-On HUD */
-.jump-hud-reticle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.9rem 1.5rem;
-  border-radius: 12px;
-  background: rgba(11, 12, 16, 0.88);
-  border: 1px solid rgba(56, 189, 248, 0.42);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.88), 0 0 26px rgba(56, 189, 248, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* Phase 1: Every 32px Box Ignites with Glow & Flips Into Place */
+#dimensional-jump-overlay.is-assembling .jump-grid-box {
+animation: boxFlipAssemble 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms) forwards;
 }
 
-.jump-hud-kicker {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #38bdf8;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+/* Phase 2: Every 32px Box Flips 180deg Open to Reveal the Newly Built Section */
+#dimensional-jump-overlay.is-revealing .jump-grid-box {
+animation: boxFlipReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms) forwards;
 }
 
-.jump-hud-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #f59e0b;
-  box-shadow: 0 0 8px #f59e0b;
+@keyframes boxFlipAssemble {
+0% {
+opacity: 0;
+transform: perspective(650px) rotateY(-100deg) rotateX(24deg) scale(0.65);
+background-color: rgba(11, 11, 15, 0.4);
+box-shadow: none;
+}
+52% {
+opacity: 1;
+transform: perspective(650px) rotateY(12deg) rotateX(-6deg) scale(1.05);
+background-color: var(--tile-glow-bg, rgba(139, 92, 246, 0.28));
+border-color: var(--tile-glow-border, rgba(139, 92, 246, 0.9));
+box-shadow:
+0 0 18px var(--tile-glow-shadow, rgba(139, 92, 246, 0.65)),
+inset 0 0 10px rgba(255, 255, 255, 0.28);
+}
+100% {
+opacity: 0.97;
+transform: perspective(650px) rotateY(0deg) rotateX(0deg) scale(1);
+background-color: rgba(11, 12, 16, 0.96);
+border-color: rgba(255, 255, 255, 0.14);
+box-shadow: inset 0 0 6px var(--tile-glow-shadow, rgba(139, 92, 246, 0.2));
+}
 }
 
-.jump-hud-target {
-  font-family: var(--font-display, 'Space Grotesk', sans-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #f4f4f8;
+@keyframes boxFlipReveal {
+0% {
+opacity: 0.97;
+transform: perspective(650px) rotateY(0deg) rotateX(0deg) scale(1);
+background-color: rgba(11, 12, 16, 0.96);
+border-color: rgba(255, 255, 255, 0.16);
+}
+48% {
+opacity: 0.94;
+transform: perspective(650px) rotateY(90deg) rotateX(-14deg) scale(0.95);
+background-color: var(--tile-glow-bg, rgba(16, 185, 129, 0.26));
+border-color: var(--tile-glow-border, rgba(56, 189, 248, 0.85));
+box-shadow:
+0 0 16px var(--tile-glow-shadow, rgba(56, 189, 248, 0.55)),
+inset 0 0 8px rgba(255, 255, 255, 0.2);
+}
+100% {
+opacity: 0;
+transform: perspective(650px) rotateY(180deg) rotateX(0deg) scale(0.82);
+background-color: transparent;
+border-color: transparent;
+box-shadow: none;
+}
 }
 
-.jump-hud-progress-track {
-  width: 200px;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+/* Section Materialization Effect as Boxes Settle */
+.is-section-building {
+animation: sectionTileBuild 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+will-change: transform, opacity, filter;
 }
 
-.jump-hud-progress-fill {
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, #38bdf8, #f59e0b, #10b981);
-  transition: width 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes sectionTileBuild {
+0% {
+opacity: 0.25;
+transform: scale(0.988) translateY(12px);
+filter: brightness(1.22);
 }
-
-#dimensional-jump-overlay.is-active .jump-hud-progress-fill {
-  width: 100%;
+100% {
+opacity: 1;
+transform: scale(1) translateY(0);
+filter: brightness(1);
 }
-
-main.is-dimensional-jumping {
-  animation: pageLaserShift 0.64s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
-}
-
-@keyframes pageLaserShift {
-  0%   { transform: translateY(0); opacity: 1; }
-  32%  { transform: translateY(var(--jump-shift, -10px)); opacity: 0.72; }
-  65%  { transform: translateY(calc(var(--jump-shift, -10px) * -0.25)); opacity: 0.9; }
-  100% { transform: translateY(0); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main.is-dimensional-jumping { animation: none !important; }
+.jump-grid-box,
+.is-section-building {
+animation: none !important;
+}
 }
