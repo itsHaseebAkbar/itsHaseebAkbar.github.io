@@ -7,7 +7,7 @@
   #section-skill-constellation {
     position: relative;
     width: 100%;
-    padding: 6.5rem 1.5rem 7.5rem;
+    padding: var(--section-padding, 6rem 2rem);
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     color: #f4f4f8;
     font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
@@ -36,7 +36,9 @@
   .sc-container {
     position: relative;
     z-index: 1;
+    width: var(--max-width, 1200px);
     max-width: var(--max-width, 1200px);
+    padding: 0 2rem;
     margin: 0 auto;
   }
 
@@ -47,7 +49,7 @@
 
   .sc-title {
     font-family: var(--font-display, 'Space Grotesk', sans-serif);
-    font-size: clamp(2rem, 4.1vw, 3rem);
+    font-size: 2.75rem;
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.025em;
@@ -194,12 +196,6 @@
     font-size: 0.83rem;
     line-height: 1.55;
     color: #f4f4f8;
-  }
-
-  @media (max-width: 900px) {
-    .sc-canvas-wrapper {
-      height: 482px;
-    }
   }
 </style>
 
