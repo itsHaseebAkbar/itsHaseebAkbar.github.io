@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MODULE: 32PX ARCHITECTURAL GRID // 3D FLIP-TILE ASSEMBLY ENGINE (JS)
+   MODULE: 32PX ARCHITECTURAL GRID // 3D FLIP-TILE DECK ENGINE (JS)
    File: page-scroll.js (Root Module)
    Synchronized to --grid-size: 32px in index.html
    ========================================================================== */
@@ -12,8 +12,10 @@
   let tileItems = [];
   let isTransitioning = false;
   let lastPointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.45 };
-  let activeSectionId = "section-hero";
-  let lastScrollTime = 0;
+  let activeIndex = 0;
+  let sectionList = [];
+  let prevBtn = null;
+  let nextBtn = null;
 
   // Theme-matched Obsidian Glow Palettes (Purple, Cyan, Emerald, Amber)
   const GLOW_PALETTES = [
@@ -39,8 +41,14 @@
     }
   ];
 
-  // Ensure the fullscreen 32px overlay exists in the DOM
-  function ensureOverlayDOM() {
+  // Lock full-page scrolling so users only scroll inside the active section
+  function enableDeckLock() {
+    document.documentElement.classList.add("section-deck-locked");
+    document.body.classList.add("section-deck-locked");
+  }
+
+  // Ensure the fullscreen 32px overlay & Left/Right Glass Buttons exist in the DOM
+  function ensureDeckUI() {
     let overlay = document.getElementById("dimensional-jump-overlay");
     if (!overlay) {
       overlay = document.createElement("div");
@@ -52,13 +60,74 @@
       `;
       document.body.appendChild(overlay);
     }
+
+    prevBtn = document.getElementById("deck-prev-section-btn");
+    if (!prevBtn) {
+      prevBtn = document.createElement("button");
+      prevBtn.id = "deck-prev-section-btn";
+      prevBtn.type = "button";
+      prevBtn.className = "deck-glass-nav-btn prev";
+      prevBtn.setAttribute("aria-label", "Previous Section");
+      prevBtn.title = "Previous Section";
+      prevBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      `;
+      document.body.appendChild(prevBtn);
+    }
+
+    nextBtn = document.getElementById("deck-next-section-btn");
+    if (!nextBtn) {
+      nextBtn = document.createElement("button");
+      nextBtn.id = "deck-next-section-btn";
+      nextBtn.type = "button";
+      nextBtn.className = "deck-glass-nav-btn next";
+      nextBtn.setAttribute("aria-label", "Next Section");
+      nextBtn.title = "Next Section";
+      nextBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      `;
+      document.body.appendChild(nextBtn);
+    }
+
     return {
       overlay,
       matrixEl: document.getElementById("jump-tile-matrix")
     };
   }
 
-  const { overlay, matrixEl } = ensureOverlayDOM();
+  enableDeckLock();
+  const { overlay, matrixEl } = ensureDeckUI();
+
+  /**
+   * Collects all loaded/populated sections inside <main>
+   */
+  function refreshAvailableSections() {
+    const candidates = Array.from(document.querySelectorAll('main > div[id^="section-"]'));
+    const populated = candidates.filter((el) => el.children.length > 0);
+    sectionList = populated.length ? populated : candidates;
+
+    if (!sectionList.length) return;
+    activeIndex = Math.max(0, Math.min(activeIndex, sectionList.length - 1));
+
+    sectionList.forEach((sec, idx) => {
+      sec.classList.toggle("is-deck-active", idx === activeIndex);
+    });
+
+    updateGlassButtons();
+  }
+
+  function updateGlassButtons() {
+    if (prevBtn) {
+      prevBtn.disabled = activeIndex <= 0 || sectionList.length <= 1;
+    }
+    if (nextBtn) {
+      nextBtn.disabled = activeIndex >= sectionList.length - 1 || sectionList.length <= 1;
+    }
+  }
 
   /**
    * Aligns the 32px x 32px tile matrix to the exact center-top grid origin of body
@@ -71,7 +140,6 @@
     const cols = Math.ceil(vw / TILE_SIZE) + 2;
     const rows = Math.ceil(vh / TILE_SIZE) + 1;
 
-    // Align tile grid lines with body's `background-position: center top; background-size: 32px 32px`
     const centerRemainder = (vw / 2) % TILE_SIZE;
     const offsetX = centerRemainder === 0 ? 0 : centerRemainder - TILE_SIZE;
 
@@ -121,19 +189,32 @@
   }
 
   /**
-   * Plays the 32px box glow + 3D flip assembly animation to construct/reveal a section
+   * Plays the 32px box glow + 3D flip assembly animation to switch & construct a section
    */
   window.triggerTileSectionBuild = function (options = {}) {
     if (isTransitioning || !overlay) return;
-    isTransitioning = true;
+    refreshAvailableSections();
 
     const {
       targetEl = null,
-      scrollToTarget = false,
+      targetIndex = null,
       originX = lastPointer.x,
       originY = lastPointer.y,
       revealOnly = false
     } = options;
+
+    let nextIdx = activeIndex;
+    if (typeof targetIndex === "number") {
+      nextIdx = targetIndex;
+    } else if (targetEl) {
+      const foundIdx = sectionList.indexOf(targetEl);
+      if (foundIdx !== -1) nextIdx = foundIdx;
+    }
+
+    nextIdx = Math.max(0, Math.min(nextIdx, sectionList.length - 1));
+    if (!revealOnly && nextIdx === activeIndex) return;
+
+    isTransitioning = true;
 
     overlay.style.setProperty("--origin-x", `${originX}px`);
     overlay.style.setProperty("--origin-y", `${originY}px`);
@@ -141,28 +222,31 @@
     overlay.classList.remove("is-revealing", "is-assembling", "is-active");
     void overlay.offsetWidth;
 
-    const materializeTarget = () => {
-      if (targetEl) {
-        if (scrollToTarget) {
-          const navOffset = 68;
-          const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - navOffset);
-          window.scrollTo({ top, behavior: "instant" });
+    const activateSectionPanel = (idx) => {
+      activeIndex = idx;
+      sectionList.forEach((sec, i) => {
+        const isCurrent = i === activeIndex;
+        sec.classList.toggle("is-deck-active", isCurrent);
+        if (isCurrent) {
+          sec.scrollTop = 0;
+          sec.classList.remove("is-section-building");
+          void sec.offsetWidth;
+          sec.classList.add("is-section-building");
         }
-        targetEl.classList.remove("is-section-building");
-        void targetEl.offsetWidth;
-        targetEl.classList.add("is-section-building");
-      }
+      });
+      updateGlassButtons();
+      window.dispatchEvent(new Event("resize"));
     };
 
     if (revealOnly) {
-      // Initial boot sequence: tiles are already covering screen and flip open to build the first section
+      activateSectionPanel(nextIdx);
       applyWaveDelays(originX, originY, 260);
       overlay.classList.add("is-active", "is-revealing");
-      materializeTarget();
 
       setTimeout(() => {
         overlay.classList.remove("is-active", "is-revealing");
-        if (targetEl) targetEl.classList.remove("is-section-building");
+        const activeSec = sectionList[activeIndex];
+        if (activeSec) activeSec.classList.remove("is-section-building");
         isTransitioning = false;
       }, 720);
       return;
@@ -172,9 +256,9 @@
     applyWaveDelays(originX, originY, 210);
     overlay.classList.add("is-active", "is-assembling");
 
-    // Phase 2: Jump to target section and flip all 32px boxes open to assemble the section
+    // Phase 2: Switch active section panel and flip all 32px boxes open to assemble it
     setTimeout(() => {
-      materializeTarget();
+      activateSectionPanel(nextIdx);
       applyWaveDelays(window.innerWidth * 0.5, window.innerHeight * 0.5, 200);
 
       overlay.classList.remove("is-assembling");
@@ -185,91 +269,99 @@
     // Phase 3: Clean up overlay after final tile finishes flipping
     setTimeout(() => {
       overlay.classList.remove("is-active", "is-revealing");
-      if (targetEl) targetEl.classList.remove("is-section-building");
+      const activeSec = sectionList[activeIndex];
+      if (activeSec) activeSec.classList.remove("is-section-building");
       isTransitioning = false;
     }, 1060);
   };
+
+  // Left & Right Glass Button Click Handlers
+  prevBtn.addEventListener("click", (e) => {
+    if (activeIndex <= 0) return;
+    window.triggerTileSectionBuild({
+      targetIndex: activeIndex - 1,
+      originX: e.clientX,
+      originY: e.clientY
+    });
+  });
+
+  nextBtn.addEventListener("click", (e) => {
+    if (activeIndex >= sectionList.length - 1) return;
+    window.triggerTileSectionBuild({
+      targetIndex: activeIndex + 1,
+      originX: e.clientX,
+      originY: e.clientY
+    });
+  });
 
   // Track pointer position for interactive click-origin waves
   window.addEventListener("pointerdown", (e) => {
     lastPointer = { x: e.clientX, y: e.clientY };
   });
 
-  // 1. Intercept all navbar & internal anchor links (<a href="#section-...">)
+  // Intercept all navbar & internal anchor links (<a href="#section-...">)
   document.addEventListener("click", (e) => {
     const anchor = e.target.closest('a[href^="#"]');
     if (!anchor) return;
     const href = anchor.getAttribute("href");
-    if (!href || href === "#") return;
+    if (!href) return;
+
+    if (href === "#") {
+      e.preventDefault();
+      window.triggerTileSectionBuild({
+        targetIndex: 0,
+        originX: e.clientX,
+        originY: e.clientY
+      });
+      return;
+    }
 
     const targetEl = document.querySelector(href);
     if (targetEl) {
       e.preventDefault();
-      activeSectionId = targetEl.id || activeSectionId;
+      const parentSection = targetEl.closest('main > div[id^="section-"]') || targetEl;
       window.triggerTileSectionBuild({
-        targetEl,
-        scrollToTarget: true,
+        targetEl: parentSection,
         originX: e.clientX,
         originY: e.clientY
       });
     }
   });
 
-  // 2. Detect natural page scroll between sections and assemble each entering section with 32px flips
-  function setupSectionScrollObserver() {
-    const sectionIds = [
-      "section-hero",
-      "section-github",
-      "section-about",
-      "section-skills",
-      "section-projects",
-      "section-experience",
-      "section-contact"
-    ];
+  // Optional Left/Right Keyboard Arrow Support when not typing in an input
+  window.addEventListener("keydown", (e) => {
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    if (e.key === "ArrowRight" && activeIndex < sectionList.length - 1) {
+      window.triggerTileSectionBuild({
+        targetIndex: activeIndex + 1,
+        originX: window.innerWidth - 48,
+        originY: window.innerHeight * 0.5
+      });
+    } else if (e.key === "ArrowLeft" && activeIndex > 0) {
+      window.triggerTileSectionBuild({
+        targetIndex: activeIndex - 1,
+        originX: 48,
+        originY: window.innerHeight * 0.5
+      });
+    }
+  });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          if (!id || id === activeSectionId) return;
+  // Build matrix immediately and watch <main> for dynamically injected section files
+  buildTileMatrix();
+  refreshAvailableSections();
 
-          const now = Date.now();
-          activeSectionId = id;
-
-          // Throttle rapid scroll triggers while still firing cleanly on section entry
-          if (!isTransitioning && now - lastScrollTime > 1250) {
-            lastScrollTime = now;
-            const rect = entry.target.getBoundingClientRect();
-            const originY = rect.top < 0 ? 40 : window.innerHeight - 60;
-
-            window.triggerTileSectionBuild({
-              targetEl: entry.target,
-              scrollToTarget: false,
-              originX: window.innerWidth * 0.5,
-              originY
-            });
-          }
-        });
-      },
-      { threshold: 0.22 }
-    );
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+  const mainEl = document.querySelector("main");
+  if (mainEl) {
+    const mutationObserver = new MutationObserver(() => {
+      refreshAvailableSections();
     });
+    mutationObserver.observe(mainEl, { childList: true, subtree: true });
   }
 
-  // Build matrix immediately and trigger initial 32px tile-flip reveal for the Hero section
-  buildTileMatrix();
-
   window.addEventListener("load", () => {
-    setupSectionScrollObserver();
-    const heroEl = document.getElementById("section-hero");
+    refreshAvailableSections();
     window.triggerTileSectionBuild({
-      targetEl: heroEl,
-      scrollToTarget: false,
+      targetIndex: 0,
       originX: window.innerWidth * 0.5,
       originY: window.innerHeight * 0.42,
       revealOnly: true
