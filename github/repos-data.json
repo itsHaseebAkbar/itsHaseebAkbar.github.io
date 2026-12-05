@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-05T08:34:56.362Z",
+  "synced_at": "2026-12-05T12:41:01.100Z",
   "total_repositories": 3,
   "repositories": [
     {
@@ -52,23 +52,28 @@
       "description": "Portfolio Project...",
       "repo_code_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io",
       "live_demo_url": "https://itshaseebakbar.github.io/",
-      "primary_language": "HTML",
+      "primary_language": "JavaScript",
       "languages": [
-        "HTML",
-        "JavaScript"
+        "JavaScript",
+        "CSS",
+        "HTML"
       ],
       "languages_breakdown": {
-        "HTML": {
-          "bytes": 123121,
-          "percentage": 96.98
-        },
         "JavaScript": {
-          "bytes": 3831,
-          "percentage": 3.02
+          "bytes": 82622,
+          "percentage": 61.38
+        },
+        "CSS": {
+          "bytes": 38129,
+          "percentage": 28.33
+        },
+        "HTML": {
+          "bytes": 13859,
+          "percentage": 10.3
         }
       },
-      "last_updated": "2026-12-04T07:11:57Z",
-      "pushed_at": "2026-12-05T08:34:48Z",
+      "last_updated": "2026-12-05T09:19:58Z",
+      "pushed_at": "2026-12-05T11:47:26Z",
       "created_at": "2023-06-11T02:57:40Z",
       "git_clone_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
       "git_clone_command": "git clone https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
@@ -77,7 +82,7 @@
         "forks": 0,
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 2027,
+        "size_kb": 2077,
         "default_branch": "main",
         "topics": [
           "portfolio",
