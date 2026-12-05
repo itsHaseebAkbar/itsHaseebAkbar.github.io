@@ -4,7 +4,8 @@
      ========================================================================== */
   #hero-wrapper {
     position: relative;
-    min-height: calc(100vh - var(--nav-height, 68px));
+    width: 100%;
+    height: 760px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -32,11 +33,11 @@
   .hero-inner {
     position: relative;
     z-index: 3;
-    max-width: 1320px;
-    width: 100%;
-    min-height: calc(100vh - var(--nav-height, 68px));
+    width: var(--max-width, 1200px);
+    max-width: var(--max-width, 1200px);
+    height: 100%;
     margin: 0 auto;
-    padding: 1.75rem 2.5rem 2.25rem;
+    padding: 2rem 2rem 6rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -151,7 +152,7 @@
 
   .hero-main-title {
     font-family: var(--font-display, 'Space Grotesk', sans-serif);
-    font-size: clamp(2.85rem, 5.2vw, 4.65rem);
+    font-size: 4.25rem;
     font-weight: 700;
     line-height: 1.04;
     letter-spacing: -0.03em;
@@ -349,8 +350,8 @@
   .hero-portrait-img {
     position: relative;
     z-index: 2;
-    width: min(100%, 620px);
-    max-height: 78vh;
+    width: 560px;
+    height: 640px;
     object-fit: contain;
     object-position: bottom center;
     margin-bottom: 0;
@@ -366,7 +367,7 @@
   .hero-focus-card {
     position: absolute;
     top: 4%;
-    right: -0.5rem;
+    right: 0;
     z-index: 5;
     width: 225px;
     padding: 1rem 1.1rem;
@@ -438,7 +439,7 @@
   .hero-quote-card {
     position: absolute;
     top: 39%;
-    right: -0.5rem;
+    right: 0;
     z-index: 5;
     width: 148px;
     padding: 0.95rem 1rem;
@@ -471,38 +472,6 @@
     width: 14px;
     height: 1px;
     background: rgba(255, 255, 255, 0.25);
-  }
-
-  /* Responsive Adjustments */
-  @media (max-width: 1080px) {
-    .hero-inner {
-      padding: 1.5rem 1.5rem 2rem;
-    }
-    .hero-stage {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-    .hero-portrait-zone {
-      min-height: 440px;
-    }
-    .hero-focus-card {
-      right: 0.5rem;
-      top: 0;
-    }
-    .hero-quote-card {
-      right: 0.5rem;
-      top: 42%;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .hero-focus-card,
-    .hero-quote-card {
-      display: none;
-    }
-    .hero-portrait-zone {
-      min-height: 360px;
-    }
   }
 </style>
 
