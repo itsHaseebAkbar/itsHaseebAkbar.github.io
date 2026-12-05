@@ -1,13 +1,12 @@
 /* ==========================================================================
-   FULL-PAGE SECTION SNAP & PAGE-FOLD TRANSITIONS
+   FULL-PAGE SECTION SNAP + ARCHITECTURAL GRID-LINE LASER WIPE
    ========================================================================== */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto; /* Instant mid-wipe teleportation handled by page-scroll.js */
   scroll-snap-type: y mandatory;
   scroll-padding-top: var(--nav-height, 68px);
 }
 
-/* Every populated section snaps cleanly as a full page */
 main > div:not(:empty) {
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -15,13 +14,144 @@ main > div:not(:empty) {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  transform-origin: center top;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Optional subtle page-fold tilt while jumping */
-main > div.is-folding-out {
-  transform: perspective(1400px) rotateX(4deg) scale(0.985);
-  opacity: 0.72;
+/* Fullscreen Laser Wipe Overlay (Non-Blocking Pointer Events) */
+#dimensional-jump-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+  overflow: hidden;
+}
+
+#dimensional-jump-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.jump-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(9, 9, 11, 0.76) 0%,
+    rgba(9, 9, 11, 0.92) 72%,
+    rgba(5, 5, 8, 0.97) 100%
+  );
+}
+
+#jump-warp-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Corner CAD Calibration Reticles */
+.jump-cad-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(56, 189, 248, 0.72);
+  border-style: solid;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#dimensional-jump-overlay.is-active .jump-cad-corner {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.jump-cad-corner.tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.jump-cad-corner.tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.jump-cad-corner.bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.jump-cad-corner.br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+/* Center Telemetry Lock-On HUD */
+.jump-hud-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(11, 12, 16, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.88), 0 0 26px rgba(56, 189, 248, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.jump-hud-kicker {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.jump-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.jump-hud-target {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f4f4f8;
+}
+
+.jump-hud-progress-track {
+  width: 200px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.jump-hud-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #f59e0b, #10b981);
+  transition: width 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#dimensional-jump-overlay.is-active .jump-hud-progress-fill {
+  width: 100%;
+}
+
+main.is-dimensional-jumping {
+  animation: pageLaserShift 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@keyframes pageLaserShift {
+  0%   { transform: translateY(0); opacity: 1; }
+  32%  { transform: translateY(var(--jump-shift, -10px)); opacity: 0.72; }
+  65%  { transform: translateY(calc(var(--jump-shift, -10px) * -0.25)); opacity: 0.9; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.is-dimensional-jumping { animation: none !important; }
 }
