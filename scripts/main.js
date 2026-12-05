@@ -92,7 +92,8 @@ async function loadSection({ id, file, css, js, module }) {
 async function initPortfolio() {
     await Promise.all(PORTFOLIO_SECTIONS.map(loadSection));
     window.initScrollReveals();
-
+    if (window.initPageScroll) window.initPageScroll();
+    
     const loader = document.getElementById("page-loader");
     if (loader) {
         requestAnimationFrame(() => loader.classList.add("hidden"));
