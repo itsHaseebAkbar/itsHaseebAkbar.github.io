@@ -1,4 +1,3 @@
-type = "module"
 import * as THREE from 'three';
 
 const wrapper = document.getElementById('hero-wrapper');
