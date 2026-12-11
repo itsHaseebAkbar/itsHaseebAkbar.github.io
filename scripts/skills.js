@@ -299,11 +299,32 @@
         let hoveredNode = null;
         let graphNodes = [];
         const palette = window.portfolioPalette;
-        const labelColors = new Map();
-        function labelColor(label, fallback) {
-            if (!palette) return fallback;
-            if (!labelColors.has(label)) labelColors.set(label, palette.colorFor("skill:" + label));
-            return labelColors.get(label);
+        const wordRuns = new Map();
+
+        function fillLabel(text, x, y, fallback) {
+            if (!palette) {
+                ctx.fillStyle = fallback;
+                ctx.fillText(text, x, y);
+                return;
+            }
+            const key = ctx.font + "|" + text;
+            if (!wordRuns.has(key)) {
+                const matches = [...text.matchAll(/\S+/gu)];
+                wordRuns.set(key, matches.map((match, index) => ({
+                    word: match[0],
+                    prefix: text.slice(0, match.index),
+                    color: palette.wordColor("skill:" + text, index)
+                })));
+            }
+
+            ctx.save();
+            const start = ctx.textAlign === "center" ? x - ctx.measureText(text).width / 2 : x;
+            ctx.textAlign = "left";
+            for (const part of wordRuns.get(key)) {
+                ctx.fillStyle = part.color;
+                ctx.fillText(part.word, start + ctx.measureText(part.prefix).width, y);
+            }
+            ctx.restore();
         }
         let ambientParticles = [];
         let clock = 0;
@@ -504,11 +525,10 @@
                 ctx.stroke();
             }
 
-            ctx.fillStyle = labelColor(text, textColor);
             ctx.textAlign = align === "left" ? "left" : "center";
             ctx.textBaseline = "middle";
             const textX = align === "left" ? rx + paddingX : x;
-            ctx.fillText(text, textX, y + 0.5);
+            fillLabel(text, textX, y + 0.5, textColor);
             ctx.restore();
         }
 
@@ -810,8 +830,7 @@
                         ctx.font = "500 11px 'JetBrains Mono', monospace";
                         ctx.textAlign = "left";
                         ctx.textBaseline = "middle";
-                        ctx.fillStyle = labelColor(node.label, "#f4f4f8");
-                        ctx.fillText(node.label, node.x + 11, node.y + 0.5);
+                        fillLabel(node.label, node.x + 11, node.y + 0.5, "#f4f4f8");
                     }
                 }
 
