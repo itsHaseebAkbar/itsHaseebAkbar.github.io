@@ -521,11 +521,6 @@
 
         return `
         <article class="repo-cartridge" style="--lang-color: ${color};">
-          <div class="cartridge-scan-layer">
-            <div class="cartridge-scan-raster"></div>
-            <div class="cartridge-scanline"></div>
-          </div>
-
           <div class="cartridge-top-rail">
             <div class="cartridge-timestamps" data-pushed="${escapeHtml(repo.pushed_at)}" data-updated="${escapeHtml(repo.last_updated)}">
               <span>Pushed ${escapeHtml(pushedText)}</span>

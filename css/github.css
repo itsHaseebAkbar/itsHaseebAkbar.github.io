@@ -317,62 +317,6 @@
     opacity: 1;
 }
 
-/* GPU-Accelerated Scanline Overlay (Consistent Across Regular & Incognito Tabs) */
-.cartridge-scan-layer {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    transform: translateZ(0);
-}
-
-.repo-cartridge:hover .cartridge-scan-layer {
-    opacity: 1;
-}
-
-.cartridge-scan-raster {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(to bottom,
-            rgba(255, 255, 255, 0.03) 0px,
-            rgba(255, 255, 255, 0.03) 1px,
-            transparent 1px,
-            transparent 4px);
-}
-
-.cartridge-scanline {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 36px;
-    background: linear-gradient(to bottom,
-            transparent 0%,
-            color-mix(in srgb, var(--lang-color) 32%, rgba(255, 255, 255, 0.16)) 55%,
-            rgba(255, 255, 255, 0.48) 82%,
-            transparent 100%);
-    will-change: transform;
-    transform: translate3d(0, -40px, 0);
-}
-
-.repo-cartridge:hover .cartridge-scanline {
-    animation: cartridgeScanSweepGPU 2s linear infinite;
-}
-
-@keyframes cartridgeScanSweepGPU {
-    0% {
-        transform: translate3d(0, -40px, 0);
-    }
-
-    100% {
-        transform: translate3d(0, 340px, 0);
-    }
-}
-
 /* Card Top Rail: Timestamps Left, Language Right */
 .cartridge-top-rail {
     position: relative;
