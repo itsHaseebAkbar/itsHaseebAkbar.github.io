@@ -71,7 +71,6 @@
         run.dataset.paletteRun = "";
         run.style.all = "unset";
 
-        const primaryButton = element.closest(".hero-btn-purple");
         const key = "text:" + owners.get(element) + ":" + runIndex;
         let wordIndex = 0;
         for (const token of value.match(/\s+|\S+/gu) ?? []) {
@@ -86,7 +85,6 @@
             word.style.all = "unset";
             word.style.color = wordColor(key, wordIndex++);
             word.style.setProperty("-webkit-text-fill-color", "currentColor");
-            if (primaryButton) word.style.textShadow = "0 1px 2px #130921, 0 0 2px #130921";
             run.append(word);
         }
         if (wordIndex) text.replaceWith(run);
