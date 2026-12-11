@@ -486,3 +486,41 @@
     height: 1px;
     background: rgba(255, 255, 255, 0.25);
 }
+/* One-shot hero entrance, coordinated with the page loader. */
+@media (prefers-reduced-motion: no-preference) {
+    #hero-wrapper.hero-enter :is(
+        .hero-eyebrow-row, .hero-main-title, .hero-description, .hero-topic-pill,
+        .hero-cta-group > a, .hero-specs-strip, .hero-portrait-img,
+        .hero-portrait-glow, .hero-focus-card, .hero-quote-card
+    ) {
+        animation: hero-arrive var(--hero-duration, 560ms) cubic-bezier(0.22, 1, 0.36, 1)
+            var(--hero-delay, 100ms) backwards;
+    }
+
+    #hero-wrapper.hero-enter .hero-main-title { --hero-delay: 160ms; --hero-distance: 18px; --hero-duration: 680ms; }
+    #hero-wrapper.hero-enter .hero-description { --hero-delay: 260ms; }
+    #hero-wrapper.hero-enter .hero-topic-pill { --hero-delay: 320ms; --hero-distance: 7px; --hero-duration: 440ms; }
+    #hero-wrapper.hero-enter .hero-topic-pill:nth-child(2) { --hero-delay: 355ms; }
+    #hero-wrapper.hero-enter .hero-topic-pill:nth-child(3) { --hero-delay: 390ms; }
+    #hero-wrapper.hero-enter .hero-topic-pill:nth-child(4) { --hero-delay: 425ms; }
+    #hero-wrapper.hero-enter .hero-topic-pill:nth-child(5) { --hero-delay: 460ms; }
+    #hero-wrapper.hero-enter .hero-cta-group > a { --hero-delay: 465ms; }
+    #hero-wrapper.hero-enter .hero-cta-group > a + a { --hero-delay: 515ms; }
+    #hero-wrapper.hero-enter .hero-specs-strip { --hero-delay: 555ms; --hero-distance: 7px; }
+
+    #hero-wrapper.hero-enter .hero-portrait-glow { --hero-delay: 100ms; --hero-distance: 0px; --hero-duration: 850ms; }
+    #hero-wrapper.hero-enter .hero-portrait-img { --hero-delay: 170ms; --hero-distance: 16px; --hero-duration: 780ms; }
+    #hero-wrapper.hero-enter .hero-focus-card { --hero-delay: 330ms; --hero-distance: 9px; }
+    #hero-wrapper.hero-enter .hero-quote-card { --hero-delay: 430ms; --hero-distance: 9px; }
+
+    #hero-wrapper.hero-enter .hero-cta-group:focus-within > a { animation: none; }
+
+    @keyframes hero-arrive {
+        from { opacity: 0; translate: 0 var(--hero-distance, 12px); }
+        to { opacity: 1; translate: 0 0; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hero-wrapper .hero-typing-bar { animation: none; }
+}

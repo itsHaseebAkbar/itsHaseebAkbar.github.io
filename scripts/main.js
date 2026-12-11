@@ -94,9 +94,10 @@ async function initPortfolio() {
     window.initScrollReveals();
     
     const loader = document.getElementById("page-loader");
-    if (loader) {
-        requestAnimationFrame(() => loader.classList.add("hidden"));
-    }
+    requestAnimationFrame(() => {
+        loader?.classList.add("hidden");
+        document.getElementById("hero-wrapper")?.classList.add("hero-enter");
+    });
 }
 
 // Track the viewport, not an individual section or animation canvas.
