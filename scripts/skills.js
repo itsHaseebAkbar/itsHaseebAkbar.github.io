@@ -298,6 +298,13 @@
         let selectedNode = null;
         let hoveredNode = null;
         let graphNodes = [];
+        const palette = window.portfolioPalette;
+        const labelColors = new Map();
+        function labelColor(label, fallback) {
+            if (!palette) return fallback;
+            if (!labelColors.has(label)) labelColors.set(label, palette.colorFor("skill:" + label));
+            return labelColors.get(label);
+        }
         let ambientParticles = [];
         let clock = 0;
         let lastFrameTime = performance.now();
@@ -310,7 +317,8 @@
         });
 
         function initParticles() {
-            ambientParticles = Array.from({ length: 70 }, () => ({
+            ambientParticles = Array.from({ length: 70 }, (_, i) => ({
+                color: palette?.particle(i + 3) ?? "#f4f4f8",
                 x: Math.random(),
                 y: Math.random(),
                 r: Math.random() * 1.15 + 0.35,
@@ -496,7 +504,7 @@
                 ctx.stroke();
             }
 
-            ctx.fillStyle = textColor;
+            ctx.fillStyle = labelColor(text, textColor);
             ctx.textAlign = align === "left" ? "left" : "center";
             ctx.textBaseline = "middle";
             const textX = align === "left" ? rx + paddingX : x;
@@ -548,8 +556,11 @@
             ambientParticles.forEach((p) => {
                 ctx.beginPath();
                 ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(244, 244, 248, ${p.alpha})`;
+                ctx.save();
+                ctx.globalAlpha *= p.alpha;
+                ctx.fillStyle = p.color;
                 ctx.fill();
+                ctx.restore();
             });
 
             // Update full-box roaming coordinates for skills & drifting anchors for categories
@@ -799,7 +810,7 @@
                         ctx.font = "500 11px 'JetBrains Mono', monospace";
                         ctx.textAlign = "left";
                         ctx.textBaseline = "middle";
-                        ctx.fillStyle = "#f4f4f8";
+                        ctx.fillStyle = labelColor(node.label, "#f4f4f8");
                         ctx.fillText(node.label, node.x + 11, node.y + 0.5);
                     }
                 }

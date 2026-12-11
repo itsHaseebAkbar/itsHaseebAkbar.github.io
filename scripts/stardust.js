@@ -7,6 +7,7 @@
     const field = Array.from({ length: 154 }, () => ({
         x: Math.random(), y: Math.random(), depth: Math.random(), phase: Math.random() * Math.PI * 2
     }));
+    const colors = field.map((_, i) => window.portfolioPalette?.particle(i) ?? "#a78bfa");
     let width = 0, height = 0, count = 0, frame = 0, last = 0, time = 0;
     let offsetX = 0, offsetY = 0, targetX = 0, targetY = 0;
 
@@ -19,6 +20,7 @@
             const y = p.y * height + offsetY * depth + Math.sin(time * 0.16 + p.phase) * 10 * depth;
             const radius = 0.55 + depth * 0.8;
             ctx.globalAlpha = (0.13 + depth * 0.39) * (0.87 + Math.sin(time * 0.75 + p.phase) * 0.13);
+            ctx.fillStyle = colors[i];
             ctx.beginPath();
             ctx.arc(x, y, radius, 0, Math.PI * 2);
             ctx.fill();
@@ -35,7 +37,6 @@
         canvas.width = Math.max(1, Math.round(width * dpr));
         canvas.height = Math.max(1, Math.round(height * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.fillStyle = "#a78bfa";
         paint();
     }
 
