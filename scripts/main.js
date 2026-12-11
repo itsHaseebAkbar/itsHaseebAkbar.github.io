@@ -99,4 +99,43 @@ async function initPortfolio() {
     }
 }
 
+// Track the viewport, not an individual section or animation canvas.
+function initPageGridGlow() {
+    const page = document.body;
+    const enabled = window.matchMedia(
+        "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+
+    function hide() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        page.classList.remove("has-pointer-glow");
+    }
+
+    window.addEventListener("pointermove", (event) => {
+        if (!enabled.matches || event.pointerType !== "mouse") return;
+        x = event.clientX;
+        y = event.clientY;
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            page.style.setProperty("--grid-pointer-x", x + "px");
+            page.style.setProperty("--grid-pointer-y", y + "px");
+            page.classList.add("has-pointer-glow");
+        });
+    }, { capture: true, passive: true });
+
+    document.documentElement.addEventListener("pointerleave", hide);
+    window.addEventListener("pointercancel", hide);
+    window.addEventListener("blur", hide);
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) hide();
+    });
+    enabled.addEventListener("change", hide);
+}
+
 window.addEventListener("DOMContentLoaded", initPortfolio);
+window.addEventListener("DOMContentLoaded", initPageGridGlow);
