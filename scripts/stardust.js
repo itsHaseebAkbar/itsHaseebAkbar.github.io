@@ -7,7 +7,7 @@
     const field = Array.from({ length: 260 }, () => ({
         x: Math.random(), y: Math.random(), depth: Math.random(), phase: Math.random() * Math.PI * 2
     }));
-    const colors = field.map((_, i) => window.portfolioPalette?.particle(i) ?? "#a78bfa");
+    const colors = field.map((_, i) => window.portfolioPalette?.particle(i) ?? "#e6f1ff");
     let width = 0, height = 0, count = 0, frame = 0, last = 0, time = 0;
     let offsetX = 0, offsetY = 0, targetX = 0, targetY = 0;
 

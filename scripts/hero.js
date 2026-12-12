@@ -30,7 +30,7 @@ if (wrapper && canvas) {
     // Subtle Tilted Orbital Ring around portrait (matches inspiration ring)
     const orbitGeo = new THREE.RingGeometry(2.35, 2.375, 128);
     const orbitMat = new THREE.MeshBasicMaterial({
-        color: 0x8b5cf6,
+        color: getComputedStyle(wrapper).getPropertyValue("--accent-frost").trim() || "#e6f1ff",
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.28

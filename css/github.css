@@ -31,14 +31,14 @@
 }
 
 .vault-title span {
-    background: linear-gradient(135deg, #f4f4f8 25%, #c084fc 68%, #34d399 100%);
+    background: linear-gradient(135deg, #f4f4f8 25%, var(--accent-frost) 68%, #34d399 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 /* Overall Real-Time Stats Dashboard */
 .vault-stats-dashboard {
-    background: rgba(15, 16, 21, 0.92);
+    background: rgb(var(--bg-secondary-rgb) / 0.92);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     padding: 1.35rem 1.5rem;
@@ -55,7 +55,7 @@
 }
 
 .vault-stat-card {
-    background: rgba(9, 9, 11, 0.72);
+    background: rgb(var(--bg-primary-rgb) / 0.72);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 12px;
     padding: 0.95rem 1.1rem;
@@ -82,8 +82,8 @@
     margin-bottom: 0.35rem;
 }
 
-.vault-stat-value.purple {
-    color: #c084fc;
+.vault-stat-value.frost {
+    color: var(--accent-frost);
 }
 
 .vault-stat-value.amber {
@@ -230,7 +230,7 @@
 
 .vault-dot.active {
     width: 38px;
-    background: #c084fc;
+    background: var(--accent-frost);
 }
 
 /* 2-Row Horizontal Slider (Up to 6 Cards per Slide) */
@@ -557,7 +557,7 @@
     text-align: center;
     padding: 2.5rem 1.5rem;
     border-radius: 14px;
-    background: rgba(15, 16, 21, 0.78);
+    background: rgb(var(--bg-secondary-rgb) / 0.78);
     border: 1px dashed rgba(255, 255, 255, 0.12);
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 0.8rem;

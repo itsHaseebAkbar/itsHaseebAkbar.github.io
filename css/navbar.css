@@ -6,7 +6,7 @@
   min-width: 1280px;
   z-index: 1000;
   height: var(--nav-height);
-  background: rgba(9, 9, 11, 0.85);
+  background: rgb(var(--bg-primary-rgb) / 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);

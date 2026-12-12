@@ -29,7 +29,7 @@
             {
                 id: "critical",
                 name: "Critical & Strategic Thinking",
-                color: "#c084fc",
+                color: getComputedStyle(document.documentElement).getPropertyValue("--accent-frost").trim() || "#e6f1ff",
                 ax: cx,
                 ay: cy
             }

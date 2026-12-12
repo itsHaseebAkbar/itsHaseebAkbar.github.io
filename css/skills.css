@@ -19,7 +19,7 @@
     height: 240px;
     background: radial-gradient(ellipse at center,
             rgba(56, 189, 248, 0.08),
-            rgba(192, 132, 252, 0.05) 45%,
+            rgb(var(--accent-frost-rgb) / 0.05) 45%,
             transparent 74%);
     pointer-events: none;
     z-index: 0;
@@ -50,7 +50,7 @@
 }
 
 .sc-title span {
-    background: linear-gradient(135deg, #f4f4f8 20%, #38bdf8 55%, #c084fc 100%);
+    background: linear-gradient(135deg, #f4f4f8 20%, #38bdf8 55%, var(--accent-frost) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -63,7 +63,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(16, 17, 23, 0.94) 0%, rgba(8, 9, 13, 0.98) 100%);
+    background: linear-gradient(180deg, rgb(var(--bg-elevated-rgb) / 0.94) 0%, rgb(var(--bg-primary-rgb) / 0.98) 100%);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 18px;
     transition: border-color 0.28s ease, box-shadow 0.28s ease;
@@ -115,7 +115,7 @@
     width: 100%;
     height: 578px;
     background:
-        radial-gradient(circle at 50% 50%, rgba(19, 22, 34, 0.58), rgba(6, 7, 11, 0.98) 84%);
+        radial-gradient(circle at 50% 50%, rgb(var(--bg-elevated-rgb) / 0.58), rgb(var(--bg-primary-rgb) / 0.98) 84%);
     overflow: hidden;
 }
 
@@ -133,7 +133,7 @@
     z-index: 6;
     width: 350px;
     max-width: calc(100% - 28px);
-    background: rgba(12, 14, 22, 0.56);
+    background: rgb(var(--bg-secondary-rgb) / 0.68);
     border: 1px solid color-mix(in srgb, var(--tip-color, #38bdf8) 58%, rgba(255, 255, 255, 0.2));
     border-radius: 14px;
     padding: 0.95rem 1.15rem;
