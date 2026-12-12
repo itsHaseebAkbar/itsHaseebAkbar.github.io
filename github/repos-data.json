@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-12T07:51:41.111Z",
+  "synced_at": "2026-12-12T23:25:49.634Z",
   "total_repositories": 3,
   "repositories": [
     {
@@ -60,20 +60,20 @@
       ],
       "languages_breakdown": {
         "JavaScript": {
-          "bytes": 94858,
-          "percentage": 61.56
+          "bytes": 101471,
+          "percentage": 60.31
         },
         "CSS": {
-          "bytes": 45096,
-          "percentage": 29.27
+          "bytes": 45668,
+          "percentage": 27.14
         },
         "HTML": {
-          "bytes": 14125,
-          "percentage": 9.17
+          "bytes": 21123,
+          "percentage": 12.55
         }
       },
       "last_updated": "2026-12-06T05:00:59Z",
-      "pushed_at": "2026-12-12T07:40:33Z",
+      "pushed_at": "2026-12-12T10:08:07Z",
       "created_at": "2023-06-11T02:57:40Z",
       "git_clone_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
       "git_clone_command": "git clone https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
@@ -82,7 +82,7 @@
         "forks": 0,
         "watchers": 1,
         "open_issues": 0,
-        "size_kb": 2207,
+        "size_kb": 2241,
         "default_branch": "main",
         "topics": [
           "portfolio",
