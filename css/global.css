@@ -15,8 +15,7 @@
       --border-glass: rgba(255, 255, 255, 0.08);
       --border-subtle: rgba(255, 255, 255, 0.05);
 
-      /* Uniform Architectural Grid Lines */
-      --grid-line: rgba(255, 255, 255, 0.045);
+      /* Cursor-revealed architectural grid */
       --grid-size: 32px;
 
       /* Typography Colors */
@@ -73,14 +72,6 @@
       overflow-x: auto;
       line-height: 1.6;
       background-color: var(--bg-primary);
-
-      /* Uniform Horizontal & Vertical Obsidian Architectural Grid */
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: var(--grid-size) var(--grid-size);
-      background-position: center top;
-      background-attachment: fixed;
     }
 
     /* One stardust canvas for the whole viewport, below the content. */
@@ -93,7 +84,7 @@
       pointer-events: none;
     }
 
-    /* Viewport-wide cursor light: behind content and aligned to the fixed grid. */
+    /* Reveal the background grid only inside the viewport-wide cursor light. */
     @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
       body::after {
         content: "";

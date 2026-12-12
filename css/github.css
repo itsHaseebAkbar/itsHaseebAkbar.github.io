@@ -2,7 +2,6 @@
     position: relative;
     width: 100%;
     padding: var(--section-padding, 3.5rem 2rem);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
     color: #f4f4f8;
     font-family: var(--font-sans, 'Inter', sans-serif);
     overflow: hidden;

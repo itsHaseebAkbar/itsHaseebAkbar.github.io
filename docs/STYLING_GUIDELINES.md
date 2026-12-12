@@ -1,6 +1,6 @@
 # Portfolio styling guidelines
 
-Use this guide when adding a section or changing the layout. The reference is the existing navy, grid-backed portfolio: keep its visual identity, keep desktop alignment, and let the layout reflow on smaller screens.
+Use this guide when adding a section or changing the layout. The reference is the existing navy portfolio: keep its visual identity, keep desktop alignment, and let the layout reflow on smaller screens.
 
 ## Color, type, and components
 
@@ -12,7 +12,7 @@ Use this guide when adding a section or changing the layout. The reference is th
 
 ## Section layout
 
-- Keep the grid, cursor glow, and stardust at page level so they continue between sections. The orbital ring belongs to the hero. Layer content above these effects and keep decorative canvases from intercepting input.
+- Use whitespace to separate sections. Keep the cursor glow and stardust continuous across those transitions without adding horizontal divider lines. Reveal the background grid only within the mouse glow; keep it hidden on touch-only screens and in reduced-motion mode. The orbital ring belongs to the hero. Layer content above these effects and keep decorative canvases from intercepting input.
 - Use the shared `--max-width` (`1200px`) for centered desktop content. Keep the navbar, hero, and section headings on the same horizontal rails.
 - Below `1280px`, use a fluid inner wrapper and `--viewport-gutter` (`clamp(1rem, 4vw, 2rem)`). Apply the side gutter once; don't stack padding on both a full-width section and its inner wrapper. Avoid fixed minimum widths in narrow layouts and fix overflow at its source.
 - Use `--section-padding` (`3.5rem 2rem`) as the baseline for regular sections. Vault and Skills use `3.5rem` above and below their content. The hero has its own vertical composition; don't force it to use the same padding or give every section a fixed viewport height.
