@@ -52,6 +52,7 @@ Use this guide when adding a section or changing the layout. The reference is th
 | Navigation and clock layout | [`css/navbar.css`](../css/navbar.css) |
 | Hero layout and orbit | [`css/hero.css`](../css/hero.css), [`scripts/hero.js`](../scripts/hero.js) |
 | Vault cards and dashboard | [`css/github.css`](../css/github.css) |
+| Profile links: fixed left rail at desktop, inline below the hero on narrower screens | [Social link setup](SOCIAL_LINKS.md), [`css/social-rail.css`](../css/social-rail.css) |
 | Skills graph and details panel | [`css/skills.css`](../css/skills.css), [`scripts/skills.js`](../scripts/skills.js) |
 | Cursor-revealed grid | [`scripts/grid-reveal.js`](../scripts/grid-reveal.js), [`css/global.css`](../css/global.css) |
 | Word and background particle colors | [`scripts/palette.js`](../scripts/palette.js), [`scripts/stardust.js`](../scripts/stardust.js) |

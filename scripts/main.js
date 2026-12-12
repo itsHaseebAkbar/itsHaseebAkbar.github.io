@@ -2,6 +2,7 @@
 const PORTFOLIO_SECTIONS = [
     { id: "section-navbar", file: "navbar.html", css: "css/navbar.css", js: "scripts/navbar.js", module: false },
     { id: "section-hero", file: "hero.html", css: "css/hero.css", js: "scripts/hero.js", module: true },
+    { id: "section-socials", file: "social-rail.html", css: "css/social-rail.css", js: "scripts/social-rail.js", module: true },
     { id: "section-github", file: "github.html", css: "css/github.css", js: "scripts/github.js", module: false },
     { id: "section-about", file: "about.html", css: "css/about.css", js: "scripts/about.js", module: false },
     { id: "section-skills", file: "skills.html", css: "css/skills.css", js: "scripts/skills.js", module: false },
@@ -57,11 +58,12 @@ function attachStylesheet(href) {
 }
 
 function attachScript(src, isModule = false) {
+  if (!src) return Promise.resolve();
+  // A module can await its data before its section is ready for anchor alignment.
+  if (isModule) return import(new URL(src, window.location.href).href);
   return new Promise((resolve) => {
-    if (!src) return resolve();
     const script = document.createElement("script");
     script.src = src;
-    if (isModule) script.type = "module";
     script.onload = resolve;
     script.onerror = resolve; // Fails safely if optional JS is not created yet
     document.body.appendChild(script);
