@@ -15,6 +15,8 @@
       --border-glass: rgba(255, 255, 255, 0.08);
       --border-subtle: rgba(255, 255, 255, 0.05);
 
+      --grid-cell: 32px;
+
       /* Typography Colors */
       --text-primary: #f4f4f6;
       --text-secondary: #8e909e;
@@ -81,13 +83,13 @@
       pointer-events: none;
     }
 
-    /* The alternate sky stays behind the page; its small preview cannot intercept input. */
-    #parallel-sky, #parallel-scenes {
+    /* The circular grid reveal stays behind the page and cannot intercept input. */
+    #grid-reveal {
       display: none;
     }
 
     @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
-      #parallel-sky, #parallel-scenes {
+      #grid-reveal {
         display: block;
         position: fixed;
         inset: 0;
@@ -98,10 +100,8 @@
         transition: opacity 160ms ease-out;
       }
 
-      #parallel-sky { z-index: -1; }
-      #parallel-scenes { z-index: 20; }
-
-      #parallel-sky.is-revealed, #parallel-scenes.is-revealed { opacity: 1; }
+      #grid-reveal { z-index: -1; }
+      #grid-reveal.is-revealed { opacity: 1; }
     }
 
     /* Subtle top radial lighting */

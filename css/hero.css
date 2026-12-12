@@ -252,28 +252,6 @@
     outline-offset: 4px;
 }
 
-.hero-btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.88rem 1.6rem;
-    border-radius: 10px;
-    background: rgb(var(--bg-secondary-rgb) / 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #f4f4f6;
-    font-family: var(--font-sans, 'Inter', sans-serif);
-    font-size: 0.92rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
-}
-
-.hero-btn-outline:hover {
-    border-color: rgb(var(--accent-frost-rgb) / 0.44);
-    background: rgb(var(--bg-elevated-rgb) / 0.85);
-    transform: translateY(-2px);
-}
-
 /* Bottom Telemetry Specs (BUILD v∞.0 | STATUS Evolving | CPU Overthinking) */
 .hero-specs-strip {
     display: flex;
@@ -592,6 +570,6 @@
 
 @media (width < 420px) {
     .hero-main-title { font-size: clamp(2.125rem, 10vw, 2.5rem); }
-    .hero-btn-primary, .hero-btn-outline { padding-inline: 0.85rem; }
+    .hero-btn-primary { padding-inline: 0.85rem; }
     .focus-list, .focus-card-header { overflow-wrap: anywhere; }
 }

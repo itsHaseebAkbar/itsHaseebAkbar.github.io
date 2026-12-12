@@ -6,13 +6,13 @@ Use this guide when adding a section or changing the layout. The reference is th
 
 - Start with the shared tokens in [`css/global.css`](../css/global.css). Use `--bg-primary` (`#0a192f`) for the page, `--bg-secondary` or `--bg-elevated` for panels, and `--accent-frost` (`#e6f1ff`) for neutral outlines and highlights. If you change a color with an `-rgb` companion, update both values.
 - Use Inter (`--font-sans`) for reading, Space Grotesk (`--font-display`) for headings, and JetBrains Mono (`--font-mono`) for compact labels, stats, and telemetry.
-- Keep decorative borders and glow subtle. Keep the hero's **Explore My World** button transparent with a neutral outline. Avoid hardcoded purple fills and edge glows in shared UI.
+- Keep decorative borders and glow subtle. Keep both hero buttons (**Explore My World** and **View Projects**) transparent with the same neutral outline. Avoid hardcoded purple fills and edge glows in shared UI.
 - [`scripts/palette.js`](../scripts/palette.js) generates 36 swatches on each page load. Eligible words and the global particles use that palette and keep their colors until refresh. Keep GitHub `.repo-cartridge` content excluded so repo and language colors stay intact; don't put the scan lines back on those cards.
 - Make important text readable across palette refreshes. Keep focus indicators visible, give icon-only controls accessible names, and don't use color alone to communicate a state.
 
 ## Section layout
 
-- Use whitespace to separate sections. Keep stardust continuous across sections. The soft, circular Parallel Worlds spotlight is centered on the mouse and reveals an alternate sky and eight scenes in each chapter: Hero, Vault, and Skills. Keep the effect hidden on touch-only screens and in reduced-motion mode. The orbital ring belongs to the hero. Layer content above these effects and keep decorative canvases from intercepting input.
+- Use whitespace to separate sections. Keep stardust continuous across sections. The soft, circular mouse glow reveals a 32 px grid without pulses or markers. Keep the grid hidden until the mouse moves, and on touch-only screens and in reduced-motion mode. The orbital ring belongs to the hero. Layer content above these effects and keep decorative canvases from intercepting input.
 - Use the shared `--max-width` (`1200px`) for centered desktop content. Keep the navbar, hero, and section headings on the same horizontal rails.
 - Below `1280px`, use a fluid inner wrapper and `--viewport-gutter` (`clamp(1rem, 4vw, 2rem)`). Apply the side gutter once; don't stack padding on both a full-width section and its inner wrapper. Avoid fixed minimum widths in narrow layouts and fix overflow at its source.
 - Use `--section-padding` (`3.5rem 2rem`) as the baseline for regular sections. Vault and Skills use `3.5rem` above and below their content. The hero has its own vertical composition; don't force it to use the same padding or give every section a fixed viewport height.
@@ -42,7 +42,7 @@ Use this guide when adding a section or changing the layout. The reference is th
 - Check `1440px` and `1280px` for unchanged desktop rails, `1100px` for hero card fit, `768px` for the stacked hero, and `390px` and `320px` for horizontal overflow. Check the full page, not just the first screen.
 - Click **Projects** and **Competencies**. Then open their `#section-github` and `#section-skills` URLs directly. At both desktop and phone widths, the section should start at the navbar's bottom, with its original padding inside it.
 - Tap skills on the graph and check the details stay inside the panel. Check buttons and links with both touch and keyboard, and refresh a few times to spot poor color contrast.
-- Check reduced-motion mode. The hero entrance, Parallel Worlds effect, and global particles already account for this preference. Keep new effects optional and don't make motion necessary to read or use the page.
+- Check reduced-motion mode. The hero entrance, grid reveal, and global particles already account for this preference. Keep new effects optional and don't make motion necessary to read or use the page.
 
 ### Style source map
 
@@ -53,5 +53,5 @@ Use this guide when adding a section or changing the layout. The reference is th
 | Hero layout and orbit | [`css/hero.css`](../css/hero.css), [`scripts/hero.js`](../scripts/hero.js) |
 | Vault cards and dashboard | [`css/github.css`](../css/github.css) |
 | Skills graph and details panel | [`css/skills.css`](../css/skills.css), [`scripts/skills.js`](../scripts/skills.js) |
-| Parallel Worlds and the 24 illustrations | [`scripts/parallel-worlds.js`](../scripts/parallel-worlds.js), [`scripts/world-scenes.js`](../scripts/world-scenes.js), [`css/global.css`](../css/global.css) |
+| Cursor-revealed grid | [`scripts/grid-reveal.js`](../scripts/grid-reveal.js), [`css/global.css`](../css/global.css) |
 | Word and background particle colors | [`scripts/palette.js`](../scripts/palette.js), [`scripts/stardust.js`](../scripts/stardust.js) |
