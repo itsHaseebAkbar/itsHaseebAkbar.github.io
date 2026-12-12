@@ -406,6 +406,11 @@
             canvas.width = rect.width * dpr;
             canvas.height = rect.height * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (selectedNode?.type === "skill") {
+                selectedNode.x = Math.max(28, Math.min(getSkillMaxX(selectedNode, rect.width), selectedNode.x));
+                selectedNode.y = Math.max(36, Math.min(rect.height - 28, selectedNode.y));
+                showDossierCard(selectedNode, selectedNode.x, selectedNode.y);
+            }
         }
 
         function getSkillMaxX(node, w) {
@@ -468,10 +473,21 @@
             document.getElementById("sc-hover-desc").textContent = node.desc;
 
             const placeLeft = anchorX > rect.width * 0.56;
-            const tipX = placeLeft
+            let tipX = placeLeft
                 ? Math.max(16, anchorX - 372)
                 : Math.min(rect.width - 366, Math.max(16, anchorX + 22));
-            const tipY = Math.min(rect.height - 175, Math.max(16, anchorY - 28));
+            let tipY = Math.min(rect.height - 175, Math.max(16, anchorY - 28));
+            if (rect.width < 600) {
+                const inset = 12;
+                const tipWidth = hoverCard.offsetWidth;
+                const tipHeight = hoverCard.offsetHeight;
+                const preferredX = placeLeft ? anchorX - tipWidth - 22 : anchorX + 22;
+                const preferredY = anchorY + tipHeight + 22 < rect.height
+                    ? anchorY + 12
+                    : anchorY - tipHeight - 12;
+                tipX = Math.max(inset, Math.min(rect.width - tipWidth - inset, preferredX));
+                tipY = Math.max(inset, Math.min(rect.height - tipHeight - inset, preferredY));
+            }
 
             hoverCard.style.left = `${tipX}px`;
             hoverCard.style.top = `${tipY}px`;

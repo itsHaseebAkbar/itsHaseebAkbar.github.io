@@ -95,6 +95,8 @@ async function initPortfolio() {
     
     const loader = document.getElementById("page-loader");
     requestAnimationFrame(() => {
+        // Shared links may be resolved by the browser before the fragments have loaded.
+        document.querySelector("main > :target:not(:empty)")?.scrollIntoView({ behavior: "instant" });
         loader?.classList.add("hidden");
         document.getElementById("hero-wrapper")?.classList.add("hero-enter");
     });

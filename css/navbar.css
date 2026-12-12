@@ -85,3 +85,40 @@
   letter-spacing: 0.06em;
   user-select: none;
 }
+
+@media (width < 1280px) {
+  .obsidian-nav { min-width: 0; }
+  .obsidian-nav-inner {
+    width: 100%;
+    padding-inline: var(--viewport-gutter);
+  }
+}
+
+@media (width < 560px) {
+  .obsidian-nav-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr;
+    padding-block: 0.2rem;
+  }
+
+  .nav-clock {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0.1rem 0.55rem;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    letter-spacing: 0.06em;
+  }
+}

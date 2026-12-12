@@ -187,3 +187,16 @@
     line-height: 1.55;
     color: #f4f4f8;
 }
+
+@media (width < 1280px) {
+    #section-skill-constellation { padding-inline: 0; }
+    .sc-container {
+        width: 100%;
+        padding-inline: var(--viewport-gutter);
+    }
+}
+
+@media (width < 650px) {
+    .sc-title { font-size: clamp(1.85rem, 7vw, 2.75rem); }
+    .sc-canvas-wrapper { height: 640px; }
+}

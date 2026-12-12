@@ -58,6 +58,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
       background-color: var(--bg-primary);
       color: var(--text-primary);
       font-family: var(--font-sans);
@@ -134,6 +135,11 @@
        ========================================================================== */
     main {
       padding-top: var(--nav-height);
+    }
+
+    /* Give an anchored final section enough scroll range without changing its padding. */
+    main > :target:not(:empty):not(:has(~ :not(:empty))) {
+      min-height: calc(100dvh - var(--nav-height));
     }
 
     .section-container {
@@ -246,3 +252,13 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+
+/* Shared horizontal alignment below the desktop layout. */
+@media (width < 1280px) {
+  :root { --viewport-gutter: clamp(1rem, 4vw, 2rem); }
+  body { min-width: 0; }
+  .section-container {
+    width: 100%;
+    padding-inline: var(--viewport-gutter);
+  }
+}

@@ -563,3 +563,36 @@
     font-size: 0.8rem;
     color: #a1a1aa;
 }
+
+@media (width < 1280px) {
+    #gh-vault-section { padding-inline: 0; }
+    .vault-container {
+        width: 100%;
+        padding-inline: var(--viewport-gutter);
+    }
+}
+
+@media (width < 1050px) {
+    .vault-slide-page {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+    }
+}
+
+@media (width < 650px) {
+    .vault-title { font-size: clamp(1.85rem, 7vw, 2.75rem); }
+    .vault-stats-dashboard { padding: 1rem; }
+    .vault-stats-grid {
+        gap: 0.65rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .vault-stat-card { padding-inline: 0.7rem; }
+    .vault-stat-label {
+        align-items: flex-start;
+        flex-direction: column;
+        overflow-wrap: anywhere;
+    }
+    .vault-slide-page { grid-template-columns: minmax(0, 1fr); }
+    .repo-cartridge { padding-inline: 0.95rem; }
+    .cartridge-metric-cell { padding-inline: 0.4rem; }
+}

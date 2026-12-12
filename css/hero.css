@@ -529,3 +529,69 @@
 @media (prefers-reduced-motion: reduce) {
     #hero-wrapper .hero-typing-bar { animation: none; }
 }
+
+@media (width < 1280px) {
+    .hero-inner {
+        width: 100%;
+        padding-inline: var(--viewport-gutter);
+    }
+
+    .hero-stage { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+    .hero-main-title { font-size: clamp(2.5rem, 5.3vw, 4.25rem); }
+    .hero-portrait-glow { max-width: 88%; }
+    .hero-portrait-img { max-width: 100%; }
+}
+
+@media (width < 850px) {
+    #hero-wrapper { height: auto; }
+    .hero-inner { height: auto; }
+    .hero-stage {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .hero-main-title { font-size: clamp(2.5rem, 8vw, 4.25rem); }
+    .hero-eyebrow-line { flex: 1; max-width: 110px; }
+    .hero-pills-row, .hero-cta-group { gap: 0.65rem; margin-bottom: 1.5rem; }
+    .hero-specs-strip { gap: 0.75rem; }
+    .hero-spec-divider { display: none; }
+
+    .hero-portrait-zone {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: stretch;
+        gap: 0.75rem;
+        height: auto;
+        min-height: 0;
+    }
+
+    .hero-portrait-img {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 460px);
+        height: clamp(280px, 80vw, 460px);
+        transform: none;
+    }
+
+    .hero-portrait-glow { left: 50%; height: min(65vw, 430px); }
+
+    .hero-focus-card, .hero-quote-card {
+        position: relative;
+        inset: auto;
+        width: auto;
+        padding: 0.78rem;
+    }
+
+    .focus-bars { display: none; }
+
+    #hero-ambient-canvas {
+        inset: auto 0 3.5rem;
+        height: clamp(430px, 95vw, 610px);
+    }
+}
+
+@media (width < 420px) {
+    .hero-main-title { font-size: clamp(2.125rem, 10vw, 2.5rem); }
+    .hero-btn-primary, .hero-btn-outline { padding-inline: 0.85rem; }
+    .focus-list, .focus-card-header { overflow-wrap: anywhere; }
+}

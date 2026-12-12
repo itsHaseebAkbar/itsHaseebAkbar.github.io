@@ -8,7 +8,7 @@ if (wrapper && canvas) {
 
     const camera = new THREE.PerspectiveCamera(
         45,
-        wrapper.clientWidth / wrapper.clientHeight,
+        canvas.clientWidth / canvas.clientHeight,
         0.1,
         100
     );
@@ -19,7 +19,7 @@ if (wrapper && canvas) {
         alpha: true,
         antialias: true
     });
-    renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     // Group positioned behind the portrait on the right
@@ -50,13 +50,30 @@ if (wrapper && canvas) {
         targetY = -ny * 0.12;
     });
 
+    const portraitZone = wrapper.querySelector('.hero-portrait-zone');
+    const portrait = wrapper.querySelector('.hero-portrait-img');
+    const stackedLayout = window.matchMedia('(width < 850px)');
     const resizeObserver = new ResizeObserver(() => {
-        if (!wrapper.clientWidth || !wrapper.clientHeight) return;
-        camera.aspect = wrapper.clientWidth / wrapper.clientHeight;
+        const { clientWidth: width, clientHeight: height } = canvas;
+        if (!width || !height) return;
+        camera.aspect = width / height;
         camera.updateProjectionMatrix();
-        renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+        renderer.setSize(width, height, false);
+
+        if (stackedLayout.matches && portrait) {
+            const canvasRect = canvas.getBoundingClientRect();
+            const portraitRect = portrait.getBoundingClientRect();
+            const worldHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+            const centerY = portraitRect.top + portraitRect.height * 0.54 - canvasRect.top;
+            cosmicGroup.position.set(0, (0.5 - centerY / height) * worldHeight, 0);
+            cosmicGroup.scale.setScalar(Math.min(1, width * 0.88 / height * worldHeight / 4.75));
+        } else {
+            cosmicGroup.position.set(1.15, -0.1, 0);
+            cosmicGroup.scale.setScalar(1);
+        }
     });
     resizeObserver.observe(wrapper);
+    if (portraitZone) resizeObserver.observe(portraitZone);
 
     let isVisible = true;
     if (window.observeSectionVisibility) {
