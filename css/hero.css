@@ -201,12 +201,6 @@
     transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
-.hero-topic-pill:hover {
-    border-color: var(--control-border);
-    background: var(--surface-hover);
-    transform: translateY(-1px);
-}
-
 .hero-topic-pill svg {
     width: 14px;
     height: 14px;
@@ -237,12 +231,6 @@
     text-decoration: none;
     box-shadow: inset 0 0 0 1px var(--action-secondary-border);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.hero-btn-primary:hover {
-    transform: translateY(-2px);
-    background-color: var(--action-secondary-hover-bg);
-    box-shadow: inset 0 0 0 1px var(--text-secondary);
 }
 
 .hero-btn-primary:focus-visible {
@@ -326,20 +314,46 @@
     z-index: 1;
 }
 
-.hero-portrait-img {
+.hero-portrait-toggle {
     position: relative;
     z-index: 2;
     width: 560px;
     height: 640px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    transform: translateY(-2.5rem);
+    cursor: pointer;
+    touch-action: manipulation;
+    --portrait-gray: 1;
+}
+
+.hero-portrait-toggle[aria-pressed="true"] { --portrait-gray: 0; }
+.hero-portrait-toggle:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
+}
+
+.hero-portrait-img {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     object-position: bottom center;
-    margin-bottom: 0;
-    transform: translateY(-2.5rem);
-    filter: contrast(1.04) brightness(0.96) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.75));
+    filter: grayscale(var(--portrait-gray)) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.75));
     -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
     user-select: none;
     pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hero-portrait-toggle[data-color-preview] { --portrait-gray: 0.5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-portrait-img { transition: filter 260ms ease-out; }
 }
 
 /* Floating Card 1: CURRENT FOCUS */
@@ -471,7 +485,7 @@
 @media (prefers-reduced-motion: no-preference) {
     #hero-wrapper.hero-enter :is(
         .hero-eyebrow-row, .hero-main-title, .hero-description, .hero-topic-pill,
-        .hero-cta-group > a, .hero-specs-strip, .hero-portrait-img,
+        .hero-cta-group > a, .hero-specs-strip, .hero-portrait-toggle,
         .hero-portrait-glow, .hero-focus-card, .hero-quote-card
     ) {
         animation: hero-arrive var(--hero-duration, 560ms) cubic-bezier(0.22, 1, 0.36, 1)
@@ -490,7 +504,7 @@
     #hero-wrapper.hero-enter .hero-specs-strip { --hero-delay: 555ms; --hero-distance: 7px; }
 
     #hero-wrapper.hero-enter .hero-portrait-glow { --hero-delay: 100ms; --hero-distance: 0px; --hero-duration: 850ms; }
-    #hero-wrapper.hero-enter .hero-portrait-img { --hero-delay: 170ms; --hero-distance: 16px; --hero-duration: 780ms; }
+    #hero-wrapper.hero-enter .hero-portrait-toggle { --hero-delay: 170ms; --hero-distance: 16px; --hero-duration: 780ms; }
     #hero-wrapper.hero-enter .hero-focus-card { --hero-delay: 330ms; --hero-distance: 9px; }
     #hero-wrapper.hero-enter .hero-quote-card { --hero-delay: 430ms; --hero-distance: 9px; }
 
@@ -515,7 +529,7 @@
     .hero-stage { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
     .hero-main-title { font-size: clamp(2.5rem, 5.3vw, 4.25rem); }
     .hero-portrait-glow { max-width: 88%; }
-    .hero-portrait-img { max-width: 100%; }
+    .hero-portrait-toggle { max-width: 100%; }
 }
 
 @media (width < 850px) {
@@ -541,7 +555,7 @@
         min-height: 0;
     }
 
-    .hero-portrait-img {
+    .hero-portrait-toggle {
         grid-column: 1 / -1;
         justify-self: center;
         width: min(100%, 460px);
@@ -578,16 +592,134 @@
     box-shadow: inset 0 0 0 1px var(--action-outline);
 }
 
-.hero-btn-lead:hover {
-    color: var(--link-hover);
-    background-color: var(--action-outline-hover-bg);
-    box-shadow: inset 0 0 0 1px var(--action-outline);
-}
-
 .focus-card-dot { background: var(--success-border); }
 .quote-dash { background: var(--highlight-detail); }
 
 @media (forced-colors: active) {
     .hero-btn-primary { box-shadow: none; outline: 1px solid ButtonText; }
     .hero-btn-primary:focus-visible { outline: 2px solid Highlight; }
+}
+
+/* Independent depth layers: the entrance still owns transform and opacity. */
+@media (prefers-reduced-motion: no-preference) {
+    .hero-portrait-zone {
+        perspective: 950px;
+    }
+
+    .hero-portrait-glow {
+        translate: calc(var(--hero-depth-x, 0px) * -0.45)
+                   calc(var(--hero-depth-y, 0px) * -0.3 + var(--hero-drift, 0px) * 0.4);
+    }
+
+    .hero-portrait-toggle {
+        translate: calc(var(--hero-depth-x, 0px) * 0.48)
+                   calc(var(--hero-depth-y, 0px) * 0.4 + var(--hero-drift, 0px));
+        rotate: y var(--hero-yaw, 0deg);
+    }
+
+    .hero-focus-card {
+        translate: var(--hero-depth-x, 0px)
+                   calc(var(--hero-depth-y, 0px) + var(--hero-drift, 0px) * -0.75);
+    }
+
+    .hero-quote-card {
+        translate: calc(var(--hero-depth-x, 0px) * 0.73)
+                   calc(var(--hero-depth-y, 0px) * 0.75 + var(--hero-drift, 0px) * 0.65);
+    }
+}
+
+/* Hero hover feedback: no movement for touch or reduced-motion users. */
+@media (hover: hover) and (pointer: fine) {
+    .hero-topic-pill:hover {
+        border-color: var(--control-border);
+        background: var(--surface-hover);
+        color: var(--text-primary);
+    }
+
+    .hero-btn-primary:hover,
+    .hero-btn-primary:focus-visible {
+        background-color: var(--action-secondary-hover-bg);
+        box-shadow: inset 0 0 0 1px var(--text-secondary);
+    }
+
+    .hero-btn-lead:hover,
+    .hero-btn-lead:focus-visible {
+        color: var(--link-hover);
+        background-color: var(--action-outline-hover-bg);
+        box-shadow: inset 0 0 0 1px var(--action-outline);
+    }
+
+    .hero-focus-card:hover { border-color: var(--action-outline); }
+    .hero-quote-card:hover { border-color: var(--highlight-detail); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero-btn-primary {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        --hover-beam: color-mix(in srgb, var(--white-porcelain) 16%, transparent);
+    }
+
+    .hero-btn-lead { --hover-beam: var(--accent-glow); }
+
+    .hero-btn-primary::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(112deg, transparent 33%, var(--hover-beam) 50%, transparent 67%);
+        transform: translateX(-110%);
+        pointer-events: none;
+    }
+
+    .hero-btn-primary:hover { transform: translateY(-3px); }
+    .hero-btn-primary:hover::before { animation: hero-hover-sweep 460ms ease-out both; }
+    .hero-btn-primary:active { transform: translateY(0) scale(0.98); }
+
+    .hero-btn-primary > :first-child,
+    .hero-topic-pill svg {
+        transition: translate 200ms ease-out, rotate 240ms ease-out, color 200ms ease-out;
+    }
+
+    .hero-btn-lead:hover > :first-child { translate: 3px -3px; }
+    .hero-btn-primary:not(.hero-btn-lead):hover > :first-child { translate: 2px -2px; rotate: -8deg; }
+    .hero-topic-pill:hover { transform: translateY(-3px); }
+    .hero-topic-pill:hover svg { color: var(--link); translate: 0 -2px; rotate: -9deg; }
+
+    .hero-focus-card,
+    .hero-quote-card {
+        transition: scale 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+                    rotate 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+                    border-color 200ms ease, box-shadow 240ms ease;
+    }
+
+    .hero-focus-card:hover { scale: 1.045; rotate: x 4deg; box-shadow: 0 14px 30px var(--accent-glow); }
+    .hero-quote-card:hover { scale: 1.045; rotate: y -5deg; }
+
+    .focus-bars span { transform-origin: bottom; }
+    .hero-focus-card:hover .focus-bars span { animation: hero-focus-tick 430ms ease-out both; }
+    .hero-focus-card:hover .focus-bars span:nth-child(2) { animation-delay: 45ms; }
+    .hero-focus-card:hover .focus-bars span:nth-child(3) { animation-delay: 90ms; }
+    .hero-focus-card:hover .focus-bars span:nth-child(4) { animation-delay: 135ms; }
+
+    .quote-dash {
+        transform-origin: left;
+        transition: scale 260ms ease-out;
+    }
+    .hero-quote-card:hover .quote-dash { scale: 2.5 1; }
+
+    @keyframes hero-hover-sweep {
+        to { transform: translateX(110%); }
+    }
+
+    @keyframes hero-focus-tick {
+        35% { scale: 1 0.65; }
+        68% { scale: 1 1.13; }
+        100% { scale: 1; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-topic-pill, .hero-btn-primary { transition: none; }
 }

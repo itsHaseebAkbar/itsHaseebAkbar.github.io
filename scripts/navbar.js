@@ -18,18 +18,75 @@
     setInterval(updateClock, 1000);
 })();
 
-// Keep the matching navigation link marked when jumping by hash.
-(() => {
-  const links = document.querySelectorAll(".nav-links a[href^='#']");
-  function syncCurrentLink() {
+// Animate a single indicator rather than separate underlines on each link.
+(function initNavbarMotion() {
+    const nav = document.querySelector('.obsidian-nav');
+    const rail = nav?.querySelector('.nav-links');
+    const indicator = rail?.querySelector('.nav-link-indicator');
+    if (!nav || !rail || !indicator) return;
+
+    const links = [...rail.querySelectorAll('a[href^="#"]')];
+    const canHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+    let hovered = null;
+    let current = null;
+
+    function moveIndicator() {
+        const focused = links.includes(document.activeElement) && document.activeElement.matches(':focus-visible')
+            ? document.activeElement : null;
+        const target = focused || hovered || current;
+        if (!target) {
+            rail.classList.remove('has-nav-indicator');
+            return;
+        }
+        // offset metrics stay stable during the entrance and during viewport resizing.
+        indicator.style.setProperty('--nav-indicator-x', target.offsetLeft + 'px');
+        indicator.style.setProperty('--nav-indicator-width', target.offsetWidth + 'px');
+        rail.classList.add('has-nav-indicator');
+    }
+
+    function syncCurrentLink() {
+        current = links.find(link => link.getAttribute('href') === location.hash) || null;
+        links.forEach(link => {
+            if (link === current) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+        moveIndicator();
+    }
+
     links.forEach(link => {
-      if (location.hash && link.getAttribute("href") === location.hash) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
+        link.addEventListener('pointerenter', event => {
+            if (!canHover.matches || event.pointerType === 'touch') return;
+            hovered = link;
+            moveIndicator();
+        });
     });
-  }
-  syncCurrentLink();
-  window.addEventListener("hashchange", syncCurrentLink);
+    function clearHover() {
+        hovered = null;
+        moveIndicator();
+    }
+    rail.addEventListener('pointerleave', clearHover);
+    rail.addEventListener('pointercancel', clearHover);
+    canHover.addEventListener('change', clearHover);
+    rail.addEventListener('focusin', moveIndicator);
+    rail.addEventListener('focusout', () => requestAnimationFrame(moveIndicator));
+    window.addEventListener('hashchange', syncCurrentLink);
+
+    const layout = new ResizeObserver(moveIndicator);
+    layout.observe(rail);
+    links.forEach(link => layout.observe(link));
+    syncCurrentLink();
+
+    // Start the one-time entrance once the main loader has lifted.
+    const loader = document.getElementById('page-loader');
+    const reveal = () => nav.classList.add('navbar-ready');
+    if (!loader || loader.classList.contains('hidden')) {
+        reveal();
+    } else {
+        const observer = new MutationObserver(() => {
+            if (!loader.classList.contains('hidden')) return;
+            observer.disconnect();
+            reveal();
+        });
+        observer.observe(loader, { attributes: true, attributeFilter: ['class'] });
+    }
 })();

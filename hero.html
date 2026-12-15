@@ -1,6 +1,6 @@
 <section id="hero-wrapper" aria-label="Hero Introduction">
   <!-- Subtle Three.js Orbital Ring Canvas -->
-  <canvas id="hero-ambient-canvas"></canvas>
+  <canvas id="hero-ambient-canvas" aria-hidden="true"></canvas>
 
   <!-- Whitespace in the SVG end tags keeps VS Code Live Server from injecting into this fragment. -->
   <div class="hero-inner">
@@ -133,13 +133,16 @@
       <div class="hero-portrait-zone" id="hero-portrait-zone">
         <div class="hero-portrait-glow"></div>
 
-        <!-- Portrait Image (pic.png in assets directory) -->
-        <img
-          src="assets/pic.png"
-          alt="Haseeb Ali Portrait"
-          class="hero-portrait-img"
-          onerror="this.style.opacity='0.2'"
-        />
+        <!-- Portrait color toggle; the original photo supplies both states. -->
+        <button class="hero-portrait-toggle" type="button" aria-label="Full color for Haseeb's portrait" aria-pressed="false">
+          <img
+            src="assets/pic.png"
+            alt="Haseeb Ali Portrait"
+            class="hero-portrait-img"
+            draggable="false"
+            onerror="this.style.opacity='0.2'"
+          />
+        </button>
 
         <!-- Top-Right Card: CURRENT FOCUS -->
         <aside class="hero-focus-card" aria-label="Current Focus">

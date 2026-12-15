@@ -129,3 +129,70 @@
     letter-spacing: 0.06em;
   }
 }
+
+/* One signal rail under the currently previewed link. */
+.nav-links { position: relative; }
+.nav-link-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 2px;
+  width: var(--nav-indicator-width, 0px);
+  translate: var(--nav-indicator-x, 0px) 0;
+  border-radius: 999px;
+  background: var(--nav-current);
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-links.has-nav-indicator .nav-link-indicator { opacity: 1; }
+.nav-links.has-nav-indicator a[aria-current="location"] { text-decoration: none; }
+
+@media (width < 560px) {
+  .nav-link-indicator { bottom: 1px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link-indicator {
+    transition: translate 255ms cubic-bezier(0.22, 1, 0.36, 1),
+                width 255ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 120ms ease-out;
+  }
+
+  .navbar-ready .nav-brand,
+  .navbar-ready .nav-links,
+  .navbar-ready .nav-clock {
+    animation: navbar-arrive 420ms cubic-bezier(0.22, 1, 0.36, 1)
+               calc(170ms + var(--navbar-stagger, 0ms)) backwards;
+  }
+
+  .navbar-ready .nav-links { --navbar-stagger: 65ms; }
+  .navbar-ready .nav-clock { --navbar-stagger: 130ms; }
+  .navbar-ready:focus-within :is(.nav-brand, .nav-links, .nav-clock) { animation: none; }
+
+  @keyframes navbar-arrive {
+    from { opacity: 0; translate: 0 -7px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nav-brand-dot { position: relative; }
+  .nav-brand-dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 1px solid var(--nav-current);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .nav-brand:hover .nav-brand-dot::after { animation: navbar-brand-echo 480ms ease-out; }
+  @keyframes navbar-brand-echo {
+    from { opacity: 0.8; scale: 0.6; }
+    to { opacity: 0; scale: 2.15; }
+  }
+}
+
+@media (forced-colors: active) {
+  .nav-link-indicator { background: Highlight; forced-color-adjust: none; }
+}
