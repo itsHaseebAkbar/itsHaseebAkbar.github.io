@@ -44,7 +44,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--accent-emerald);
+  background-color: var(--nav-current);
   box-shadow: 0 0 10px var(--accent-glow);
 }
 
@@ -75,8 +75,9 @@
 }
 
 .nav-links a[aria-current="location"] {
-  color: var(--nav-current);
+  color: var(--text-primary);
   text-decoration: underline;
+  text-decoration-color: var(--nav-current);
   text-underline-offset: 0.45em;
 }
 

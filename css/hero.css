@@ -16,24 +16,12 @@
     flex: 1;
 }
 
-/* Three.js Atmospheric Nebula & Orbital Ring Layer */
-#hero-ambient-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    pointer-events: none;
-}
 
 .hero-inner {
     position: relative;
     z-index: 3;
-    width: var(--max-width, 1200px);
-    max-width: var(--max-width, 1200px);
     height: 100%;
-    margin: 0 auto;
-    padding: 2rem 2rem 3.5rem;
+    padding-block: 2rem 3.5rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -186,13 +174,19 @@
     margin-bottom: 2.15rem;
 }
 
+/* Clear glass for the Hero actions. */
+.hero-btn-primary {
+    background: transparent;
+    backdrop-filter: blur(6px);
+}
+
 .hero-topic-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     padding: 0.45rem 0.9rem;
     border-radius: 999px;
-    background: var(--card-bg);
+    background: transparent;
     border: 1px solid var(--divider);
     font-family: var(--font-sans, 'Inter', sans-serif);
     font-size: 0.8rem;
@@ -229,7 +223,7 @@
     font-size: 0.92rem;
     font-weight: 600;
     text-decoration: none;
-    box-shadow: inset 0 0 0 1px var(--action-secondary-border);
+    box-shadow: inset 0 0 0 1px var(--glass-rim, var(--action-secondary-border)), inset 0 2px 0 color-mix(in srgb, var(--white-paper) 15%, transparent);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
@@ -300,19 +294,6 @@
     z-index: 2;
 }
 
-/* Soft White Aura Behind Portrait */
-.hero-portrait-glow {
-    position: absolute;
-    width: 430px;
-    height: 430px;
-    top: 8%;
-    left: 44%;
-    transform: translateX(-50%);
-    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 63%, transparent 72%);
-    filter: blur(26px);
-    pointer-events: none;
-    z-index: 1;
-}
 
 .hero-portrait-toggle {
     position: relative;
@@ -486,7 +467,7 @@
     #hero-wrapper.hero-enter :is(
         .hero-eyebrow-row, .hero-main-title, .hero-description, .hero-topic-pill,
         .hero-cta-group > a, .hero-specs-strip, .hero-portrait-toggle,
-        .hero-portrait-glow, .hero-focus-card, .hero-quote-card
+        .hero-focus-card, .hero-quote-card
     ) {
         animation: hero-arrive var(--hero-duration, 560ms) cubic-bezier(0.22, 1, 0.36, 1)
             var(--hero-delay, 100ms) backwards;
@@ -503,7 +484,6 @@
     #hero-wrapper.hero-enter .hero-cta-group > a + a { --hero-delay: 515ms; }
     #hero-wrapper.hero-enter .hero-specs-strip { --hero-delay: 555ms; --hero-distance: 7px; }
 
-    #hero-wrapper.hero-enter .hero-portrait-glow { --hero-delay: 100ms; --hero-distance: 0px; --hero-duration: 850ms; }
     #hero-wrapper.hero-enter .hero-portrait-toggle { --hero-delay: 170ms; --hero-distance: 16px; --hero-duration: 780ms; }
     #hero-wrapper.hero-enter .hero-focus-card { --hero-delay: 330ms; --hero-distance: 9px; }
     #hero-wrapper.hero-enter .hero-quote-card { --hero-delay: 430ms; --hero-distance: 9px; }
@@ -521,14 +501,8 @@
 }
 
 @media (width < 1280px) {
-    .hero-inner {
-        width: 100%;
-        padding-inline: var(--viewport-gutter);
-    }
-
     .hero-stage { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
     .hero-main-title { font-size: clamp(2.5rem, 5.3vw, 4.25rem); }
-    .hero-portrait-glow { max-width: 88%; }
     .hero-portrait-toggle { max-width: 100%; }
 }
 
@@ -563,7 +537,6 @@
         transform: none;
     }
 
-    .hero-portrait-glow { left: 50%; height: min(65vw, 430px); }
 
     .hero-focus-card, .hero-quote-card {
         position: relative;
@@ -574,10 +547,6 @@
 
     .focus-bars { display: none; }
 
-    #hero-ambient-canvas {
-        inset: auto 0 3.5rem;
-        height: clamp(430px, 95vw, 610px);
-    }
 }
 
 @media (width < 420px) {
@@ -586,11 +555,7 @@
     .focus-list, .focus-card-header { overflow-wrap: anywhere; }
 }
 
-/* Same outlined shape; only the lead action carries the signature color. */
-.hero-btn-lead {
-    color: var(--link);
-    box-shadow: inset 0 0 0 1px var(--action-outline);
-}
+.hero-btn-lead { --glass-rim: var(--action-outline); }
 
 .focus-card-dot { background: var(--success-border); }
 .quote-dash { background: var(--highlight-detail); }
@@ -600,16 +565,14 @@
     .hero-btn-primary:focus-visible { outline: 2px solid Highlight; }
 }
 
+.hero-cta-group .hero-btn-primary:active { box-shadow: inset 0 0 0 2px var(--glass-rim, var(--text-secondary)); }
+
 /* Independent depth layers: the entrance still owns transform and opacity. */
 @media (prefers-reduced-motion: no-preference) {
     .hero-portrait-zone {
         perspective: 950px;
     }
 
-    .hero-portrait-glow {
-        translate: calc(var(--hero-depth-x, 0px) * -0.45)
-                   calc(var(--hero-depth-y, 0px) * -0.3 + var(--hero-drift, 0px) * 0.4);
-    }
 
     .hero-portrait-toggle {
         translate: calc(var(--hero-depth-x, 0px) * 0.48)
@@ -632,21 +595,14 @@
 @media (hover: hover) and (pointer: fine) {
     .hero-topic-pill:hover {
         border-color: var(--control-border);
-        background: var(--surface-hover);
         color: var(--text-primary);
     }
 
     .hero-btn-primary:hover,
     .hero-btn-primary:focus-visible {
-        background-color: var(--action-secondary-hover-bg);
-        box-shadow: inset 0 0 0 1px var(--text-secondary);
-    }
-
-    .hero-btn-lead:hover,
-    .hero-btn-lead:focus-visible {
-        color: var(--link-hover);
-        background-color: var(--action-outline-hover-bg);
-        box-shadow: inset 0 0 0 1px var(--action-outline);
+        box-shadow: inset 0 0 0 1px var(--glass-rim, var(--text-secondary)),
+                    inset 0 2px 0 color-mix(in srgb, var(--white-paper) 26%, transparent),
+                    0 0 12px color-mix(in srgb, var(--glass-rim, var(--white-paper)) 17%, transparent);
     }
 
     .hero-focus-card:hover { border-color: var(--action-outline); }
@@ -654,27 +610,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .hero-btn-primary {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        --hover-beam: color-mix(in srgb, var(--white-porcelain) 16%, transparent);
-    }
-
-    .hero-btn-lead { --hover-beam: var(--accent-glow); }
-
-    .hero-btn-primary::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background: linear-gradient(112deg, transparent 33%, var(--hover-beam) 50%, transparent 67%);
-        transform: translateX(-110%);
-        pointer-events: none;
-    }
-
     .hero-btn-primary:hover { transform: translateY(-3px); }
-    .hero-btn-primary:hover::before { animation: hero-hover-sweep 460ms ease-out both; }
     .hero-btn-primary:active { transform: translateY(0) scale(0.98); }
 
     .hero-btn-primary > :first-child,
@@ -709,10 +645,6 @@
     }
     .hero-quote-card:hover .quote-dash { scale: 2.5 1; }
 
-    @keyframes hero-hover-sweep {
-        to { transform: translateX(110%); }
-    }
-
     @keyframes hero-focus-tick {
         35% { scale: 1 0.65; }
         68% { scale: 1 1.13; }
@@ -722,4 +654,52 @@
 
 @media (prefers-reduced-motion: reduce) {
     .hero-topic-pill, .hero-btn-primary { transition: none; }
+}
+
+/* Liquid glass: keep all reflection inside a narrow bevel, never over the face. */
+@media (forced-colors: none) {
+    .hero-topic-pill,
+    .hero-btn-primary {
+        position: relative;
+        backdrop-filter: blur(2px);
+    }
+}
+
+@supports (mask-composite: exclude) {
+    @media (forced-colors: none) {
+        .hero-topic-pill::after,
+        .hero-btn-primary::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 2px;
+            border-radius: inherit;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 22% 0%, rgb(255 255 255 / 90%), transparent 58%),
+                radial-gradient(ellipse at 87% 100%, color-mix(in srgb, var(--glass-glint) 52%, transparent), transparent 58%),
+                linear-gradient(135deg, rgb(255 255 255 / 24%), transparent 45%, rgb(255 255 255 / 17%));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: .72;
+        }
+
+        .hero-btn-primary:focus-visible::after {
+            opacity: 1;
+        }
+    }
+}
+
+@media (forced-colors: none) and (hover: hover) and (pointer: fine) {
+    .hero-topic-pill:hover::after,
+    .hero-btn-primary:hover::after {
+        opacity: 1;
+    }
+}
+
+@media (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    .hero-topic-pill::after,
+    .hero-btn-primary::after {
+        transition: opacity 200ms ease;
+    }
 }

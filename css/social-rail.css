@@ -33,12 +33,12 @@
 
 .social-rail-link:hover,
 .social-rail-link:focus-visible {
-  color: var(--link-hover);
+  color: var(--link);
   transform: translateY(-2px);
 }
 
 .social-rail-link:focus-visible {
-  outline: 1px solid currentColor;
+  outline: 1px solid var(--focus-ring);
   outline-offset: -3px;
 }
 

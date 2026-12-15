@@ -14,7 +14,7 @@ const PORTFOLIO_SECTIONS = [
 
 /**
  * 3D / Canvas Visibility Observer:
- * Allows Three.js or 2D Canvas sections to pause rendering when scrolled off-screen.
+ * Allows visual sections to pause rendering when scrolled off-screen.
  */
 window.observeSectionVisibility = function (element, onVisibilityChange) {
     if (!element) return;

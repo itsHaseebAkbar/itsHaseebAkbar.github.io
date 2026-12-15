@@ -13,16 +13,6 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
-  <!-- Three.js Import Map (Allows any section file to import Three.js directly without build tools) -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
-
   <!-- Loading stylesheet -->
   <link rel="stylesheet" href="css/colors.css" />
   <link rel="stylesheet" href="css/global.css" />
@@ -30,8 +20,6 @@
 </head>
 
 <body>
-  <canvas id="grid-reveal" aria-hidden="true"></canvas>
-  <canvas id="page-stardust" aria-hidden="true"></canvas>
 
   <!-- Loading Overlay -->
   <div id="page-loader" aria-hidden="true">
@@ -58,9 +46,6 @@
   <footer id="section-footer"></footer>
 
   <!-- Loading javascript -->
-  <script src="scripts/palette.js" defer></script>
-  <script src="scripts/stardust.js" defer></script>
-  <script type="module" src="scripts/grid-reveal.js"></script>
   <script src="scripts/main.js"></script>
 
 </body>

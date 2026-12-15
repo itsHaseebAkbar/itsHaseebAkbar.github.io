@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><title>Open book with crimson covers</title><g stroke-linejoin="round" stroke-linecap="round">
+<polygon points="222.0,94.4 68.3,56.3 68.3,46.1 222.0,84.2" fill="#320A0A" stroke="#101010" stroke-width="0.8"/>
+<polygon points="68.3,56.3 18.0,104.6 18.0,94.4 68.3,46.1" fill="#320A0A" stroke="#101010" stroke-width="0.8"/>
+<polyline points="123.7,63.1 100.8,49.2 75.2,46.8" fill="none" stroke="#767676" stroke-width="1.8"/>
+<polygon points="72.2,37.3 26.5,81.2 26.5,98.2 72.2,54.2" fill="#767676" stroke="#101010" stroke-width="0.8"/>
+<polyline points="116.3,70.2 93.4,56.3 67.8,53.9" fill="none" stroke="#767676" stroke-width="1.8"/>
+<polygon points="63.9,85.1 26.5,81.2 72.2,37.3 109.6,41.1" fill="#FFFFFF" stroke="#363636" stroke-width="0.8"/>
+<polyline points="108.9,77.2 86.1,63.4 60.4,61.0" fill="none" stroke="#767676" stroke-width="1.8"/>
+<polygon points="68.3,56.3 222.0,94.4 171.7,142.7 18.0,104.6" fill="#101010" stroke="#101010" stroke-width="0.8"/>
+<polyline points="144.5,68.2 167.3,65.7 192.9,76.0" fill="none" stroke="#767676" stroke-width="1.8"/>
+<polygon points="97.1,105.5 63.9,85.1 109.6,41.1 142.9,61.6" fill="#FFFFFF" stroke="#363636" stroke-width="0.8"/>
+<polygon points="18.0,94.4 171.7,132.5 222.0,84.2 68.3,46.1" fill="#320A0A" stroke="#101010" stroke-width="0.8"/>
+<polyline points="143.9,60.4 96.1,106.4" fill="none" stroke="#FF3333" stroke-width="2.7"/>
+<polyline points="101.5,84.3 78.7,70.5 53.1,68.1" fill="none" stroke="#767676" stroke-width="1.8"/>
+<polyline points="137.1,75.3 159.9,72.8 185.5,83.1" fill="none" stroke="#767676" stroke-width="1.8"/>
+<polygon points="97.1,105.5 130.4,101.6 176.1,57.6 142.9,61.6" fill="#FFFFFF" stroke="#363636" stroke-width="0.8"/>
+<polyline points="91.4,111.7 26.3,94.6" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+<polyline points="129.7,82.4 152.5,79.9 178.1,90.1" fill="none" stroke="#767676" stroke-width="1.8"/>
+<polygon points="97.1,105.5 63.9,85.1 26.5,81.2 26.5,98.2 97.1,115.7" fill="#C9C9C9" stroke="#101010" stroke-width="0.8"/>
+<polygon points="171.7,142.7 222.0,94.4 222.0,84.2 171.7,132.5" fill="#320A0A" stroke="#101010" stroke-width="0.8"/>
+<polygon points="130.4,101.6 167.8,116.3 213.5,72.3 176.1,57.6" fill="#FFFFFF" stroke="#363636" stroke-width="0.8"/>
+<polygon points="213.5,72.3 167.8,116.3 167.8,133.2 213.5,89.3" fill="#767676" stroke="#101010" stroke-width="0.8"/>
+<polyline points="122.3,89.5 145.1,87.0 170.8,97.2" fill="none" stroke="#767676" stroke-width="1.8"/>
+<polygon points="18.0,104.6 171.7,142.7 171.7,132.5 18.0,94.4" fill="#F00000" stroke="#101010" stroke-width="0.8"/>
+<polyline points="102.4,114.5 167.5,129.6" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+<polygon points="97.1,105.5 130.4,101.6 167.8,116.3 167.8,133.2 97.1,115.7" fill="#C9C9C9" stroke="#101010" stroke-width="0.8"/>
+</g></svg>

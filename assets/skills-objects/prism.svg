@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><title>Silver optical prism</title><g stroke-linejoin="round" stroke-linecap="round">
+<polygon points="78.0,119.0 204.7,140.4 133.4,17.5" fill="#767676" stroke="#101010" stroke-width="0.8"/>
+<polygon points="35.3,141.1 90.6,39.6 133.4,17.5 78.0,119.0" fill="#C9C9C9" stroke="#101010" stroke-width="0.8"/>
+<polygon points="35.3,141.1 162.0,162.5 204.7,140.4 78.0,119.0" fill="#363636" stroke="#101010" stroke-width="0.8"/>
+<polygon points="90.6,39.6 162.0,162.5 204.7,140.4 133.4,17.5" fill="#767676" stroke="#101010" stroke-width="0.8"/>
+<polygon points="35.3,141.1 90.6,39.6 93.8,124.7" fill="#C9C9C9" stroke="none" stroke-width="0.8"/>
+<polyline points="35.4,140.7 93.4,124.8 160.1,161.8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<polygon points="35.3,141.1 162.0,162.5 90.6,39.6" fill="#191919" stroke="#C9C9C9" stroke-width="2"/>
+<polyline points="90.1,39.8 93.4,124.8" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+<polygon points="93.8,124.7 90.6,39.6 162.0,162.5" fill="#363636" stroke="none" stroke-width="0.8"/>
+</g></svg>

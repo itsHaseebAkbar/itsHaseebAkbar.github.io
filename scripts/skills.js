@@ -1,47 +1,14 @@
-(function initSkillsKnowledgeGraph() {
-    const theme = getComputedStyle(document.documentElement);
-    const token = (role, fallback) => theme.getPropertyValue(role).trim() || fallback;
-    const text = token("--text-primary", "#F5F5F2");
-    const paper = token("--white-paper", "#FFFFFF");
-    const signal = token("--link", "#55DF8B");
-    // 7 Categories: Critical & Strategic Thinking anchored at exact center (0.50, 0.50),
-    // surrounded by a regular hexagonal ring of the remaining 6 domains (radius R = 0.36)
-    const CATEGORIES = (() => {
-        const cx = 0.50;
-        const cy = 0.50;
-        const rx = 0.35;
-        const ry = 0.37;
-        const hexRing = [
-            { id: "research", name: "Research & Intelligence", color: token("--data-1", "#55DF8B"), deg: -90 },
-            { id: "academic", name: "Academic Writing & Documentation", color: token("--data-3", "#FFD447"), deg: -30 },
-            { id: "productivity", name: "Digital Productivity & Data Management", color: token("--green-mint", "#A0F5BE"), deg: 30 },
-            { id: "management", name: "Project Management & Economics", color: token("--yellow-parchment", "#FFE99A"), deg: 90 },
-            { id: "creative", name: "Creative Development & Storytelling", color: token("--data-4", "#FF5B5B"), deg: 150 },
-            { id: "ai", name: "AI & Intelligent Workflows", color: token("--green-jade", "#37BA70"), deg: -150 }
-        ];
+(function initSkillsGeometry() {
+    const TOPICS = [
+        { id: "critical", name: "Critical & Strategic Thinking", description: "Question assumptions, connect ideas, and work through problems." },
+        { id: "research", name: "Research & Intelligence", description: "Find information, verify it against multiple sources, and make sense of the results." },
+        { id: "academic", name: "Academic Writing & Documentation", description: "Write, edit, and document research clearly." },
+        { id: "productivity", name: "Digital Productivity & Data Management", description: "Organize data and make digital work easier to manage." },
+        { id: "management", name: "Project Management & Economics", description: "Explore economic data and compare sources." },
+        { id: "creative", name: "Creative Development & Storytelling", description: "Turn early ideas into stories, scripts, and practical creative plans." },
+        { id: "ai", name: "AI & Intelligent Workflows", description: "Use AI to explore options and build, with human judgment guiding the work." },
+    ];
 
-        return [
-            ...hexRing.map((item) => {
-                const rad = (item.deg * Math.PI) / 180;
-                return {
-                    id: item.id,
-                    name: item.name,
-                    color: item.color,
-                    ax: cx + rx * Math.cos(rad),
-                    ay: cy + ry * Math.sin(rad)
-                };
-            }),
-            {
-                id: "critical",
-                name: "Critical & Strategic Thinking",
-                color: text,
-                ax: cx,
-                ay: cy
-            }
-        ];
-    })();
-
-    // All 28 Skills mapped to their categories
     const SKILLS = [
         // 1. AI & Intelligent Workflows
         {
@@ -49,7 +16,6 @@
             name: "Prompt & Instruction Design",
             home: "ai",
             categories: ["ai"],
-            ox: -0.08, oy: -0.09,
             desc: "Designing clear, structured prompts and instructions to guide AI systems toward accurate, relevant, and useful outputs."
         },
         {
@@ -57,7 +23,6 @@
             name: "AI-Assisted Development",
             home: "ai",
             categories: ["ai"],
-            ox: 0.10, oy: -0.09,
             desc: "Using AI tools to plan, build, improve, and troubleshoot digital projects and applications."
         },
         {
@@ -65,7 +30,6 @@
             name: "AI-Guided Problem Solving",
             home: "ai",
             categories: ["ai"],
-            ox: -0.08, oy: 0.08,
             desc: "Using AI to explore problems, evaluate possible solutions, and develop practical approaches."
         },
         {
@@ -73,7 +37,6 @@
             name: "Human-AI Collaboration",
             home: "ai",
             categories: ["ai"],
-            ox: 0.09, oy: 0.08,
             desc: "Combining human judgment, creativity, and decision-making with AI capabilities to complete complex tasks."
         },
 
@@ -83,7 +46,6 @@
             name: "Web & Advanced Search Research",
             home: "research",
             categories: ["research"],
-            ox: -0.15, oy: -0.05,
             desc: "Finding relevant information through targeted searches, research techniques, and online resources."
         },
         {
@@ -91,7 +53,6 @@
             name: "Data Collection",
             home: "research",
             categories: ["research"],
-            ox: 0.00, oy: -0.06,
             desc: "Gathering structured information from websites, public sources, documents, and digital platforms."
         },
         {
@@ -99,7 +60,6 @@
             name: "Source Comparison & Verification",
             home: "research",
             categories: ["research"],
-            ox: 0.15, oy: -0.05,
             desc: "Comparing multiple sources to assess information accuracy, consistency, and reliability."
         },
         {
@@ -107,7 +67,6 @@
             name: "Research Data Organization",
             home: "research",
             categories: ["research"],
-            ox: -0.10, oy: 0.08,
             desc: "Structuring research findings into organized, accessible, and usable datasets."
         },
         {
@@ -115,8 +74,6 @@
             name: "Research-Based Analysis",
             home: "research",
             categories: ["research", "management", "critical"],
-            crossLabel: "Research-Based Analysis ↔ Economics & Analytical Thinking",
-            ox: 0.10, oy: 0.08,
             desc: "Examining collected information to identify patterns, relationships, insights, and meaningful conclusions."
         },
 
@@ -126,7 +83,6 @@
             name: "Academic Writing & Editing",
             home: "academic",
             categories: ["academic"],
-            ox: -0.14, oy: -0.09,
             desc: "Developing and refining academic content for clarity, coherence, structure, and formal writing standards."
         },
         {
@@ -134,7 +90,6 @@
             name: "Plagiarism Reduction & Paraphrasing",
             home: "academic",
             categories: ["academic"],
-            ox: -0.05, oy: 0.08,
             desc: "Rewriting and refining source-based content while preserving meaning, improving originality, and maintaining appropriate attribution."
         },
         {
@@ -142,7 +97,6 @@
             name: "Research Documentation",
             home: "academic",
             categories: ["academic"],
-            ox: -0.15, oy: 0.06,
             desc: "Preparing structured research documents with appropriate formatting, references, citations, and supporting material."
         },
 
@@ -152,7 +106,6 @@
             name: "Google Workspace",
             home: "productivity",
             categories: ["productivity"],
-            ox: -0.06, oy: 0.09,
             desc: "Using Google Docs, Sheets, Slides, Drive, and related tools to create, manage, and collaborate on digital work."
         },
         {
@@ -160,8 +113,6 @@
             name: "Data Organization",
             home: "productivity",
             categories: ["productivity", "research"],
-            crossLabel: "Data Organization ↔ Research & Intelligence",
-            ox: -0.13, oy: -0.09,
             desc: "Arranging information systematically so it is easier to access, understand, maintain, and use."
         },
 
@@ -171,7 +122,6 @@
             name: "Scriptwriting",
             home: "creative",
             categories: ["creative"],
-            ox: -0.08, oy: -0.09,
             desc: "Developing structured scripts for videos and other content, combining research, dialogue, pacing, and presentation."
         },
         {
@@ -179,7 +129,6 @@
             name: "Storytelling",
             home: "creative",
             categories: ["creative"],
-            ox: -0.08, oy: 0.09,
             desc: "Communicating ideas through compelling narratives that create interest, emotion, and understanding."
         },
         {
@@ -187,8 +136,6 @@
             name: "Narrative Development",
             home: "creative",
             categories: ["creative"],
-            crossLabel: "Narrative Development ↔ Scriptwriting & Storytelling",
-            ox: 0.07, oy: 0.10,
             desc: "Building a coherent flow of ideas, events, and information that gives content direction and impact."
         },
         {
@@ -196,8 +143,6 @@
             name: "Creative Concept Development",
             home: "creative",
             categories: ["creative", "critical"],
-            crossLabel: "Creative Concept Development ↔ Strategic Thinking",
-            ox: 0.09, oy: -0.08,
             desc: "Turning original ideas into clear concepts, creative directions, and practical content or project plans."
         },
 
@@ -207,7 +152,6 @@
             name: "Critical Thinking",
             home: "critical",
             categories: ["critical"],
-            ox: 0.00, oy: -0.11,
             desc: "Evaluating information, arguments, and situations logically instead of accepting assumptions at face value."
         },
         {
@@ -215,7 +159,6 @@
             name: "Strategic Thinking",
             home: "critical",
             categories: ["critical"],
-            ox: 0.13, oy: -0.07,
             desc: "Understanding broader objectives, anticipating challenges, and choosing approaches that support long-term goals."
         },
         {
@@ -223,7 +166,6 @@
             name: "Creative Thinking",
             home: "critical",
             categories: ["critical"],
-            ox: 0.15, oy: 0.03,
             desc: "Generating original ideas and exploring unconventional approaches to challenges and opportunities."
         },
         {
@@ -231,7 +173,6 @@
             name: "Analytical Thinking",
             home: "critical",
             categories: ["critical"],
-            ox: 0.10, oy: 0.11,
             desc: "Breaking complex information into smaller parts to understand relationships, patterns, and underlying causes."
         },
         {
@@ -239,8 +180,6 @@
             name: "Questioning Assumptions",
             home: "critical",
             categories: ["critical"],
-            crossLabel: "Questioning Assumptions ↔ Critical Thinking",
-            ox: -0.05, oy: 0.12,
             desc: "Challenging accepted ideas and examining the reasoning or evidence behind them."
         },
         {
@@ -248,8 +187,6 @@
             name: "Connecting Disparate Ideas",
             home: "critical",
             categories: ["critical", "creative"],
-            crossLabel: "Connecting Disparate Ideas ↔ Creative & Analytical Thinking",
-            ox: -0.15, oy: 0.04,
             desc: "Recognizing relationships between seemingly unrelated concepts to develop new perspectives and insights."
         },
         {
@@ -257,8 +194,6 @@
             name: "Problem-Solving",
             home: "critical",
             categories: ["critical", "ai"],
-            crossLabel: "Problem-Solving ↔ AI & Intelligent Workflows",
-            ox: -0.13, oy: -0.07,
             desc: "Identifying the root of a problem, evaluating possible solutions, and selecting an effective course of action."
         },
 
@@ -268,7 +203,6 @@
             name: "Project Management",
             home: "management",
             categories: ["management"],
-            ox: -0.16, oy: -0.02,
             desc: "Planning tasks, coordinating resources, managing progress, and taking projects from initial ideas to completion."
         },
         {
@@ -276,8 +210,6 @@
             name: "Economic Research",
             home: "management",
             categories: ["management", "research"],
-            crossLabel: "Economic Research ↔ Research & Intelligence",
-            ox: 0.00, oy: -0.09,
             desc: "Investigating economic issues, theories, trends, and real-world developments through research and evidence."
         },
         {
@@ -285,639 +217,214 @@
             name: "Economic Data Exploration",
             home: "management",
             categories: ["management", "research", "critical"],
-            crossLabel: "Economic Data Exploration ↔ Research & Intelligence; Analytical Thinking",
-            ox: 0.16, oy: -0.02,
             desc: "Exploring economic datasets to understand trends, distributions, relationships, and potential insights."
         }
     ];
 
-    function bootGraph() {
-        const canvas = document.getElementById("sc-constellation-canvas");
-        const hoverCard = document.getElementById("sc-hover-card");
-        const skyCard = document.getElementById("sc-sky-card");
-
-        if (!canvas || !hoverCard || !skyCard) return;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-
-        let selectedNode = null;
-        let hoveredNode = null;
-        let graphNodes = [];
-        const palette = window.portfolioPalette;
-        function fillLabel(label, x, y, color) {
-            ctx.fillStyle = color;
-            ctx.fillText(label, x, y);
-        }
-        let ambientParticles = [];
-        let clock = 0;
-        let lastFrameTime = performance.now();
-
-        // Soft pointer spotlight on card container
-        skyCard.addEventListener("pointermove", (e) => {
-            const rect = skyCard.getBoundingClientRect();
-            skyCard.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-            skyCard.style.setProperty("--my", `${e.clientY - rect.top}px`);
-        });
-
-        function initParticles() {
-            ambientParticles = Array.from({ length: 70 }, (_, i) => ({
-                color: palette?.particle(i + 3) ?? text,
-                x: Math.random(),
-                y: Math.random(),
-                r: Math.random() * 1.15 + 0.35,
-                alpha: Math.random() * 0.28 + 0.08
-            }));
-        }
-
-        function initGraphNodes() {
-            graphNodes = [];
-            const catLookup = {};
-
-            CATEGORIES.forEach((cat) => {
-                const node = {
-                    type: "category",
-                    id: cat.id,
-                    label: cat.name,
-                    color: cat.color,
-                    baseNx: cat.ax,
-                    baseNy: cat.ay,
-                    nx: cat.ax,
-                    ny: cat.ay,
-                    x: null,
-                    y: null
-                };
-                catLookup[cat.id] = node;
-                graphNodes.push(node);
-            });
-
-            SKILLS.forEach((skill, idx) => {
-                const homeCat = catLookup[skill.home];
-                const bx = Math.max(0.06, Math.min(0.80, homeCat.baseNx + skill.ox));
-                const by = Math.max(0.08, Math.min(0.92, homeCat.baseNy + skill.oy));
-                const angle = (idx * 2.39996) % (Math.PI * 2);
-                const roamSpeed = (52 + (idx % 5) * 9) * 0.2625;
-
-                graphNodes.push({
-                    type: "skill",
-                    id: skill.id,
-                    label: skill.name,
-                    crossLabel: skill.crossLabel || skill.name,
-                    desc: skill.desc,
-                    home: skill.home,
-                    categories: skill.categories,
-                    color: homeCat.color,
-                    baseNx: bx,
-                    baseNy: by,
-                    nx: bx,
-                    ny: by,
-                    x: null,
-                    y: null,
-                    vx: Math.cos(angle) * roamSpeed,
-                    vy: Math.sin(angle) * roamSpeed,
-                    roamSpeed,
-                    speed: (0.55 + (idx % 4) * 0.12) * 0.2625,
-                    phase: idx * 0.85,
-                    phase2: idx * 1.37 + 0.4
-                });
-            });
-        }
-
-        function resizeCanvas() {
-            const rect = canvas.parentElement.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            if (selectedNode?.type === "skill") {
-                selectedNode.x = Math.max(28, Math.min(getSkillMaxX(selectedNode, rect.width), selectedNode.x));
-                selectedNode.y = Math.max(36, Math.min(rect.height - 28, selectedNode.y));
-                showDossierCard(selectedNode, selectedNode.x, selectedNode.y);
-            }
-        }
-
-        function getSkillMaxX(node, w) {
-            ctx.font = "600 11.2px 'JetBrains Mono', monospace";
-            const textW = ctx.measureText(node.label).width;
-            return Math.max(80, w - textW - 26);
-        }
-
-        // Compute exact bounding box and edge intersection for category label pills
-        function getCategoryBox(cat) {
-            ctx.save();
-            ctx.font = "700 11.2px 'Space Grotesk', sans-serif";
-            const textW = ctx.measureText(cat.label.toUpperCase()).width;
-            ctx.restore();
-            const w = textW + 22;
-            const h = 23;
-            return {
-                cx: cat.x,
-                cy: cat.y,
-                halfW: w * 0.5,
-                halfH: h * 0.5
-            };
-        }
-
-        function getCategoryAnchorPoint(fromX, fromY, cat) {
-            const box = getCategoryBox(cat);
-            const dx = fromX - box.cx;
-            const dy = fromY - box.cy;
-            if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) {
-                return { x: box.cx, y: box.cy };
-            }
-            const scaleX = Math.abs(dx) > 0.001 ? box.halfW / Math.abs(dx) : Infinity;
-            const scaleY = Math.abs(dy) > 0.001 ? box.halfH / Math.abs(dy) : Infinity;
-            const t = Math.min(scaleX, scaleY);
-            return {
-                x: box.cx + dx * t,
-                y: box.cy + dy * t
-            };
-        }
-
-        // Frosted glass card shown strictly when a skill is clicked
-        function showDossierCard(node, anchorX, anchorY) {
-            if (!node || node.type !== "skill") {
-                hoverCard.classList.remove("visible");
-                return;
-            }
-
-            const rect = canvas.getBoundingClientRect();
-            hoverCard.style.setProperty("--tip-color", node.color);
-            const pillsEl = document.getElementById("sc-hover-pills");
-
-            pillsEl.innerHTML = node.categories
-                .map((cid) => {
-                    const cat = CATEGORIES.find((c) => c.id === cid);
-                    if (!cat) return "";
-                    return `<span class="sc-hover-pill" style="--pill-color:${cat.color};">${cat.name}</span>`;
-                })
-                .join("");
-            document.getElementById("sc-hover-title").textContent = node.crossLabel;
-            document.getElementById("sc-hover-desc").textContent = node.desc;
-
-            const placeLeft = anchorX > rect.width * 0.56;
-            let tipX = placeLeft
-                ? Math.max(16, anchorX - 372)
-                : Math.min(rect.width - 366, Math.max(16, anchorX + 22));
-            let tipY = Math.min(rect.height - 175, Math.max(16, anchorY - 28));
-            if (rect.width < 600) {
-                const inset = 12;
-                const tipWidth = hoverCard.offsetWidth;
-                const tipHeight = hoverCard.offsetHeight;
-                const preferredX = placeLeft ? anchorX - tipWidth - 22 : anchorX + 22;
-                const preferredY = anchorY + tipHeight + 22 < rect.height
-                    ? anchorY + 12
-                    : anchorY - tipHeight - 12;
-                tipX = Math.max(inset, Math.min(rect.width - tipWidth - inset, preferredX));
-                tipY = Math.max(inset, Math.min(rect.height - tipHeight - inset, preferredY));
-            }
-
-            hoverCard.style.left = `${tipX}px`;
-            hoverCard.style.top = `${tipY}px`;
-            hoverCard.classList.add("visible");
-        }
-
-        function selectNode(node) {
-            selectedNode = node;
-            if (!node) {
-                skyCard.style.setProperty("--accent-color", signal);
-                showDossierCard(null);
-                return;
-            }
-            skyCard.style.setProperty("--accent-color", node.color);
-            if (node.type === "skill") {
-                showDossierCard(node, node.x, node.y);
-            } else {
-                showDossierCard(null);
-            }
-        }
-
-        // Crisp pill badge behind text labels
-        function drawLabelPill(text, x, y, options) {
-            const {
-                font,
-                textColor,
-                bgColor,
-                borderColor,
-                paddingX = 9,
-                paddingY = 4,
-                radius = 7,
-                align = "center"
-            } = options;
-
-            ctx.save();
-            ctx.font = font;
-            const metrics = ctx.measureText(text);
-            const boxW = metrics.width + paddingX * 2;
-            const boxH = 14 + paddingY * 2;
-            const rx = align === "left" ? x : x - boxW / 2;
-            const ry = y - boxH / 2;
-
-            ctx.beginPath();
-            ctx.roundRect(rx, ry, boxW, boxH, radius);
-            ctx.fillStyle = bgColor;
-            ctx.fill();
-
-            if (borderColor) {
-                ctx.strokeStyle = borderColor;
-                ctx.lineWidth = 1.1;
-                ctx.stroke();
-            }
-
-            ctx.textAlign = align === "left" ? "left" : "center";
-            ctx.textBaseline = "middle";
-            const textX = align === "left" ? rx + paddingX : x;
-            fillLabel(text, textX, y + 0.5, textColor);
-            ctx.restore();
-        }
-
-        function drawGlowingBeam(x1, y1, x2, y2, color) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.lineTo(x2, y2);
-
-            // Outer soft colored aura
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 5.5;
-            ctx.globalAlpha = 0.28;
-            ctx.shadowColor = color;
-            ctx.shadowBlur = 18;
-            ctx.stroke();
-
-            // Main glowing colored beam
-            ctx.globalAlpha = 0.96;
-            ctx.lineWidth = 2.2;
-            ctx.stroke();
-
-            // Crisp white inner filament
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.lineTo(x2, y2);
-            ctx.strokeStyle = paper;
-            ctx.globalAlpha = 0.72;
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-            ctx.restore();
-        }
-
-        function renderGraph(now) {
-            const rect = canvas.parentElement.getBoundingClientRect();
-            const w = rect.width;
-            const h = rect.height;
-            ctx.clearRect(0, 0, w, h);
-
-            const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
-            lastFrameTime = now;
-            clock += dt;
-
-            // Subtle background starlight particles
-            ambientParticles.forEach((p) => {
-                ctx.beginPath();
-                ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
-                ctx.save();
-                ctx.globalAlpha *= p.alpha;
-                ctx.fillStyle = p.color;
-                ctx.fill();
-                ctx.restore();
-            });
-
-            // Update full-box roaming coordinates for skills & drifting anchors for categories
-            const catNodes = {};
-            ctx.font = "600 11.2px 'JetBrains Mono', monospace";
-            const skillMetrics = new Map();
-
-            graphNodes.forEach((node) => {
-                const isFrozen =
-                    (selectedNode && selectedNode.id === node.id) ||
-                    (hoveredNode && hoveredNode.id === node.id);
-
-                if (node.type === "category") {
-                    node.nx = node.baseNx;
-                    node.ny = node.baseNy;
-                    node.x = node.id === "critical" ? w * 0.5 : Math.max(95, Math.min(w - 95, node.nx * w));
-                    node.y = node.id === "critical" ? h * 0.5 : Math.max(46, Math.min(h - 34, node.ny * h));
-                    catNodes[node.id] = node;
-                } else {
-                    const minX = 28;
-                    const maxX = getSkillMaxX(node, w);
-                    const minY = 36;
-                    const maxY = h - 28;
-
-                    if (node.x === null || node.y === null) {
-                        node.x = Math.max(minX, Math.min(maxX, node.baseNx * w));
-                        node.y = Math.max(minY, Math.min(maxY, node.baseNy * h));
-                    }
-
-                    if (!isFrozen) {
-                        // Smooth organic curve steering so skills roam all over the box
-                        const steer = Math.sin(clock * node.speed + node.phase) * 0.85 * dt;
-                        const cosS = Math.cos(steer);
-                        const sinS = Math.sin(steer);
-                        const nvx = node.vx * cosS - node.vy * sinS;
-                        const nvy = node.vx * sinS + node.vy * cosS;
-
-                        const mag = Math.hypot(nvx, nvy) || 1;
-                        node.vx = (nvx / mag) * node.roamSpeed;
-                        node.vy = (nvy / mag) * node.roamSpeed;
-
-                        node.x += node.vx * dt;
-                        node.y += node.vy * dt;
-
-                        if (node.x <= minX) {
-                            node.x = minX;
-                            node.vx = Math.abs(node.vx);
-                        } else if (node.x >= maxX) {
-                            node.x = maxX;
-                            node.vx = -Math.abs(node.vx);
-                        }
-
-                        if (node.y <= minY) {
-                            node.y = minY;
-                            node.vy = Math.abs(node.vy);
-                        } else if (node.y >= maxY) {
-                            node.y = maxY;
-                            node.vy = -Math.abs(node.vy);
-                        }
-                    } else {
-                        node.x = Math.max(minX, Math.min(maxX, node.x));
-                        node.y = Math.max(minY, Math.min(maxY, node.y));
-                    }
-
-                    const labelW = ctx.measureText(node.label).width + 26;
-                    skillMetrics.set(node.id, {
-                        halfW: labelW * 0.52,
-                        halfH: 22,
-                        cx: node.x + labelW * 0.44,
-                        cy: node.y
-                    });
-                }
-            });
-
-            // Distance-aware steering across skills and categories using actual label & node spacing
-            const skillNodes = graphNodes.filter((n) => n.type === "skill");
-            for (let i = 0; i < skillNodes.length; i++) {
-                const a = skillNodes[i];
-                const aFrozen =
-                    (selectedNode && selectedNode.id === a.id) ||
-                    (hoveredNode && hoveredNode.id === a.id);
-                const mA = skillMetrics.get(a.id);
-                if (!mA || aFrozen) continue;
-
-                let steerX = 0;
-                let steerY = 0;
-
-                // Distance check against other skills
-                for (let j = 0; j < skillNodes.length; j++) {
-                    if (i === j) continue;
-                    const b = skillNodes[j];
-                    const mB = skillMetrics.get(b.id);
-                    if (!mB) continue;
-
-                    const safeDistX = (mA.halfW + mB.halfW + 18) * 1.4;
-                    const safeDistY = (mA.halfH + mB.halfH + 14) * 1.4;
-                    const dx = mA.cx - mB.cx;
-                    const dy = mA.cy - mB.cy;
-
-                    const normDist = Math.hypot(dx / safeDistX, dy / safeDistY);
-                    if (normDist < 1) {
-                        const urgency = Math.pow(1 - normDist, 1.35);
-                        const invLen = Math.hypot(dx, dy) || 1;
-                        steerX += (dx / invLen) * urgency * 76 * 1.4 * dt;
-                        steerY += (dy / invLen) * urgency * 92 * 1.4 * dt;
-                    }
-                }
-                // Distance check against category label boxes
-                Object.values(catNodes).forEach((cat) => {
-                    const box = getCategoryBox(cat);
-                    const catHalfW = (box.halfW + 18) * 1.4;
-                    const catHalfH = (box.halfH + 16) * 1.4;
-                    const dx = mA.cx - box.cx;
-                    const dy = mA.cy - box.cy;
-
-                    const normDist = Math.hypot(dx / catHalfW, dy / catHalfH);
-                    if (normDist < 1) {
-                        const urgency = Math.pow(1 - normDist, 1.35);
-                        const invLen = Math.hypot(dx, dy) || 1;
-                        steerX += (dx / invLen) * urgency * 84 * 1.4 * dt;
-                        steerY += (dy / invLen) * urgency * 84 * 1.4 * dt;
-                    }
-                });
-
-                if (steerX !== 0 || steerY !== 0) {
-                    a.vx += steerX;
-                    a.vy += steerY;
-                    const magA = Math.hypot(a.vx, a.vy) || 1;
-                    a.vx = (a.vx / magA) * a.roamSpeed;
-                    a.vy = (a.vy / magA) * a.roamSpeed;
-                }
-            }
-
-            if (selectedNode && selectedNode.type === "skill") {
-                showDossierCard(selectedNode, selectedNode.x, selectedNode.y);
-            }
-
-            const focusNode = hoveredNode || selectedNode;
-            // 1. Draw glowing beams attached directly to the perimeter of each category box
-            if (focusNode) {
-                graphNodes.forEach((node) => {
-                    if (node.type !== "skill") return;
-
-                    node.categories.forEach((catId) => {
-                        const targetCat = catNodes[catId];
-                        if (!targetCat) return;
-
-                        const isSkillEdge = focusNode.type === "skill" && focusNode.id === node.id;
-                        const isCategoryEdge = focusNode.type === "category" && focusNode.id === catId;
-
-                        if (isSkillEdge || isCategoryEdge) {
-                            const beamColor = isSkillEdge ? targetCat.color : node.color;
-                            const anchor = getCategoryAnchorPoint(node.x, node.y, targetCat);
-                            drawGlowingBeam(node.x, node.y, anchor.x, anchor.y, beamColor);
-                        }
-                    });
-                });
-            }
-
-            // 2. Sort nodes so active/hovered/related nodes render crisply on top
-            const orderedNodes = [...graphNodes].sort((a, b) => {
-                const score = (n) => {
-                    if (hoveredNode && hoveredNode.id === n.id) return 5;
-                    if (selectedNode && selectedNode.id === n.id) return 4;
-                    if (
-                        focusNode &&
-                        focusNode.type === "skill" &&
-                        n.type === "category" &&
-                        focusNode.categories.includes(n.id)
-                    ) return 3;
-                    if (
-                        focusNode &&
-                        focusNode.type === "category" &&
-                        n.type === "skill" &&
-                        n.categories.includes(focusNode.id)
-                    ) return 3;
-                    return 0;
-                };
-                return score(a) - score(b);
-            });
-
-            // 3. Draw all Categories and Skills
-            orderedNodes.forEach((node) => {
-                const isSelected = selectedNode && selectedNode.id === node.id;
-                const isHovered = hoveredNode && hoveredNode.id === node.id;
-
-                const isAttachedCategory =
-                    focusNode &&
-                    focusNode.type === "skill" &&
-                    node.type === "category" &&
-                    focusNode.categories.includes(node.id);
-
-                const isAttachedSkill =
-                    focusNode &&
-                    focusNode.type === "category" &&
-                    node.type === "skill" &&
-                    node.categories.includes(focusNode.id);
-
-                const isHighlighted = isSelected || isHovered || isAttachedCategory || isAttachedSkill;
-
-                ctx.save();
-                ctx.globalAlpha = focusNode ? (isHighlighted ? 1 : 0.42) : 1;
-
-                if (node.type === "category") {
-                    drawLabelPill(node.label.toUpperCase(), node.x, node.y, {
-                        font: "700 11.2px 'Space Grotesk', sans-serif",
-                        textColor: paper,
-                        bgColor: isHighlighted ? token("--panel-bg", "#191919") : token("--card-bg", "#101010"),
-                        borderColor: isHighlighted ? node.color : `${node.color}70`,
-                        paddingX: 11,
-                        paddingY: 4.5,
-                        radius: 8,
-                        align: "center"
-                    });
-                } else {
-                    if (isHighlighted) {
-                        ctx.beginPath();
-                        ctx.arc(node.x, node.y, isSelected || isHovered ? 13.5 : 10.5, 0, Math.PI * 2);
-                        ctx.fillStyle = `${node.color}38`;
-                        ctx.shadowColor = node.color;
-                        ctx.shadowBlur = 18;
-                        ctx.fill();
-                        ctx.shadowBlur = 0;
-                    }
-
-                    ctx.beginPath();
-                    ctx.arc(node.x, node.y, isSelected || isHovered ? 6.2 : 4.6, 0, Math.PI * 2);
-                    ctx.fillStyle = isSelected || isHovered ? paper : isAttachedSkill ? node.color : text;
-                    ctx.fill();
-                    ctx.lineWidth = 1.6;
-                    ctx.strokeStyle = node.color;
-                    ctx.stroke();
-
-                    // Skill label positioned to the right side of the node dot
-                    if (isHighlighted) {
-                        drawLabelPill(node.label, node.x + 12, node.y, {
-                            font: "600 11.2px 'JetBrains Mono', monospace",
-                            textColor: paper,
-                            bgColor: token("--card-bg", "#101010"),
-                            borderColor: node.color,
-                            paddingX: 9,
-                            paddingY: 3.5,
-                            radius: 6,
-                            align: "left"
-                        });
-                    } else {
-                        ctx.font = "500 11px 'JetBrains Mono', monospace";
-                        ctx.textAlign = "left";
-                        ctx.textBaseline = "middle";
-                        fillLabel(node.label, node.x + 11, node.y + 0.5, text);
-                    }
-                }
-
-                ctx.restore();
-            });
-
-            requestAnimationFrame(renderGraph);
-        }
-
-        // Hit-test both the node circle and its label area
-        function getHitNode(mx, my) {
-            let best = null;
-            let bestScore = Infinity;
-
-            graphNodes.forEach((node) => {
-                if (node.type === "category") {
-                    const box = getCategoryBox(node);
-                    if (Math.abs(mx - box.cx) <= box.halfW + 4 && Math.abs(my - box.cy) <= box.halfH + 4) {
-                        const d = Math.hypot(mx - box.cx, my - box.cy);
-                        if (d < bestScore) {
-                            bestScore = d;
-                            best = node;
-                        }
-                    }
-                } else {
-                    const distToNode = Math.hypot(mx - node.x, my - node.y);
-                    if (distToNode < 22 && distToNode < bestScore) {
-                        bestScore = distToNode;
-                        best = node;
-                    }
-
-                    ctx.font = "600 11.2px 'JetBrains Mono', monospace";
-                    const textW = ctx.measureText(node.label).width;
-                    if (mx >= node.x - 8 && mx <= node.x + 18 + textW && Math.abs(my - node.y) <= 13) {
-                        const d = Math.abs(my - node.y) + 8;
-                        if (d < bestScore) {
-                            bestScore = d;
-                            best = node;
-                        }
-                    }
-                }
-            });
-
-            return best;
-        }
-
-        // Pointer hover stops movement of any category or skill and glows its relations
-        canvas.addEventListener("pointermove", (e) => {
-            const rect = canvas.getBoundingClientRect();
-            const mx = e.clientX - rect.left;
-            const my = e.clientY - rect.top;
-            const hit = getHitNode(mx, my);
-
-            if (hit) {
-                hoveredNode = hit;
-                canvas.style.cursor = "pointer";
-            } else {
-                hoveredNode = null;
-                canvas.style.cursor = "default";
-            }
-        });
-
-        canvas.addEventListener("pointerleave", () => {
-            hoveredNode = null;
-            canvas.style.cursor = "default";
-        });
-
-        // Clicking a skill opens the frosted glass detail card and locks its glowing beams
-        canvas.addEventListener("click", (e) => {
-            const rect = canvas.getBoundingClientRect();
-            const hit = getHitNode(e.clientX - rect.left, e.clientY - rect.top);
-            if (hit && selectedNode && hit.id === selectedNode.id) {
-                selectNode(null);
-            } else {
-                selectNode(hit || null);
-            }
-        });
-
-        initParticles();
-        initGraphNodes();
-        resizeCanvas();
-        window.addEventListener("resize", resizeCanvas);
-        lastFrameTime = performance.now();
-        requestAnimationFrame(renderGraph);
+    const namespace = "http://www.w3.org/2000/svg";
+    const section = document.querySelector(".skills-cloud");
+    if (!section) return;
+    const buttons = [];
+    const categories = section.querySelector(".skills-cloud-categories");
+    const stage = section.querySelector(".skills-cloud-stage");
+    const stageTitle = section.querySelector("#skills-cloud-category");
+    const svg = section.querySelector(".skills-geometry");
+    const labels = section.querySelector(".skills-geometry-labels");
+    const status = section.querySelector(".skills-cloud-announcement");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let active = 0;
+    let timer;
+    let visible = !("IntersectionObserver" in window);
+    let hovered = false;
+    let browsing = false;
+    let steps = 0;
+    let plotSize;
+    let currentSkills = [];
+
+    function shape(tag, attrs, className) {
+        const el = document.createElementNS(namespace, tag);
+        for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+        if (className) el.setAttribute("class", className);
+        el.setAttribute("vector-effect", "non-scaling-stroke");
+        return el;
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", bootGraph);
-    } else {
-        bootGraph();
+    function renderGeometry(skills, animate = true) {
+        const { width, height } = stage.getBoundingClientRect();
+        if (width < 1 || height < 1) return;
+        plotSize = { width, height };
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+        const cx = width / 2, cy = height / 2;
+        const desktop = matchMedia("(width > 760px)").matches;
+        const radius = Math.min(width * (desktop ? .19 : .17), height * .38);
+        const count = skills.length;
+        const tipOnRight = count === 5 && TOPICS[active].id === "ai";
+        // Use equal angles on a circle in CSS pixels, so resize never stretches
+        // a square into a rectangle or distorts the other regular polygons.
+        const startAngle = count === 2 ? Math.PI : -Math.PI / 2 + (count % 2 === 0 ? Math.PI / count : 0);
+        const points = skills.map((skill, index) => {
+            const angle = startAngle + index * 2 * Math.PI / count;
+            const offset = Math.cos(angle);
+            const side = count === 1 || offset < 1e-9 ? -1 : 1;
+            return {
+                skill,
+                side: tipOnRight && index === 0 ? 1 : side,
+                x: count === 1 ? cx : cx + radius * offset,
+                y: count === 1 ? cy : cy + radius * Math.sin(angle)
+            };
+        });
+
+        const labelNodes = points.map(({ skill, side }) => {
+            const label = document.createElement("li");
+            const text = document.createElement("span");
+            label.dataset.skill = skill.id;
+            label.classList.toggle("is-right", side > 0);
+            text.textContent = skill.name;
+            label.append(text);
+            return label;
+        });
+        labels.replaceChildren(...labelNodes);
+        points.forEach((point, i) => {
+            const label = labelNodes[i];
+            point.labelHalfHeight = label.getBoundingClientRect().height / 2;
+            point.guideX = point.side < 0 ? width * .293 : width * .707;
+            if (desktop && point.side > 0) {
+                point.guideX = width - label.firstElementChild.getBoundingClientRect().width - 8;
+            }
+        });
+
+        // Keep the geometry regular; use separate label rails so the outer
+        // labels can align with the heading, final category and shared right edge.
+        for (const side of [-1, 1]) {
+            const column = points.filter(point => point.side === side).sort((a, b) => a.y - b.y);
+            const low = height * .10, high = height * .90;
+            const gap = Math.min(height * .18, 66, (high - low) / Math.max(1, column.length - 1));
+            let next = low;
+            column.forEach((point, i) => {
+                if (desktop && column.length > 1) {
+                    const top = column[0].labelHalfHeight + 3;
+                    const bottom = height - column[column.length - 1].labelHalfHeight - 3;
+                    point.labelY = top + (bottom - top) * i / (column.length - 1);
+                } else {
+                    point.labelY = Math.max(next, Math.min(point.y, high - (column.length - i - 1) * gap));
+                    next = point.labelY + gap;
+                }
+            });
+        }
+        const ring = shape("circle", { cx, cy, r: radius }, "skills-geometry-ring");
+        const ordered = points;
+        const arrivals = new Map();
+        const edges = [];
+        let elapsed = 0;
+        if (ordered.length) arrivals.set(ordered[0], 0);
+        const edgeCount = ordered.length > 2 ? ordered.length : Math.max(0, ordered.length - 1);
+        for (let i = 0; i < edgeCount; ++i) {
+            const from = ordered[i];
+            const to = ordered[(i + 1) % ordered.length];
+            const distance = Math.hypot(to.x - from.x, to.y - from.y);
+            const duration = Math.round(Math.max(115, Math.min(260, distance * 1.25)));
+            const edge = shape("path", { d: "M" + from.x + " " + from.y + " L" + to.x + " " + to.y, pathLength: "1" }, "skills-geometry-edge");
+            edge.style.setProperty("--trace-delay", elapsed + "ms");
+            edge.style.setProperty("--trace-duration", duration + "ms");
+            edges.push(edge);
+            elapsed += duration;
+            if (!arrivals.has(to)) arrivals.set(to, elapsed);
+        }
+
+        const strokePath = ordered.map((point, i) => (i ? "L" : "M") + point.x + " " + point.y).join(" ");
+        const fill = ordered.length > 2 ? shape("path", { d: strokePath + " Z" }, "skills-geometry-fill") : null;
+        if (fill) fill.style.setProperty("--trace-delay", elapsed + "ms");
+        const when = (element, point) => {
+            element.style.setProperty("--trace-delay", (arrivals.get(point) || 0) + "ms");
+            return element;
+        };
+        const guides = points.map(point => when(shape("line", {
+            x1: point.guideX, y1: point.labelY, x2: point.x, y2: point.y
+        }, "skills-geometry-guide"), point));
+        const dots = points.map(point => when(shape("circle", {
+            cx: point.x, cy: point.y, r: "2.7"
+        }, "skills-geometry-node"), point));
+        svg.replaceChildren(ring, ...(fill ? [fill] : []), ...guides, ...edges, ...dots);
+        points.forEach((point, i) => {
+            const label = labelNodes[i];
+            label.style.setProperty("--skill-y", point.labelY / height * 100 + "%");
+            when(label, point);
+        });
+        if (!animate) {
+            stage.querySelectorAll("[style*='--trace-delay']").forEach(el => { el.style.animation = "none"; });
+        }
+    }
+
+    function schedule() {
+        clearTimeout(timer);
+        if (visible && !browsing && !hovered && !document.hidden && !reduced.matches
+            && steps < TOPICS.length - 1 && !section.querySelector(":focus-visible")) {
+            timer = setTimeout(() => {
+                steps += 1;
+                select((active + 1) % TOPICS.length);
+            }, 7200);
+        }
+    }
+
+    function select(index, manual = false) {
+        if (manual) browsing = true;
+        buttons[active]?.setAttribute("aria-pressed", "false");
+        active = index;
+        buttons[active].setAttribute("aria-pressed", "true");
+        const topic = TOPICS[active];
+        currentSkills = SKILLS.filter(({ categories }) => categories.includes(topic.id));
+        stageTitle.textContent = topic.name;
+        renderGeometry(currentSkills);
+        if (manual) status.textContent = topic.name + ". " + currentSkills.length + " skills.";
+        schedule();
+    }
+
+    TOPICS.forEach((topic, i) => {
+        const button = document.createElement("button");
+        const number = document.createElement("span");
+        const text = document.createElement("span");
+        const cue = document.createElement("span");
+        button.className = "skills-cloud-category";
+        button.dataset.category = topic.id;
+        button.type = "button";
+        button.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-controls", "skills-cloud-stage");
+        number.className = "skills-category-index";
+        number.textContent = String(i + 1).padStart(2, "0");
+        number.setAttribute("aria-hidden", "true");
+        text.textContent = topic.name;
+        cue.className = "skills-category-cue";
+        cue.textContent = "\u2197";
+        cue.setAttribute("aria-hidden", "true");
+        button.append(number, text, cue);
+        button.addEventListener("click", () => select(i, true));
+        buttons.push(button);
+        categories.append(button);
+    });
+
+    section.addEventListener("pointerenter", event => {
+        if (event.pointerType !== "touch") { hovered = true; schedule(); }
+    });
+    section.addEventListener("pointerleave", () => { hovered = false; schedule(); });
+    section.addEventListener("focusin", schedule);
+    section.addEventListener("focusout", () => queueMicrotask(schedule));
+    document.addEventListener("visibilitychange", schedule);
+    reduced.addEventListener("change", schedule);
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+            visible = entry.intersectionRatio >= .25;
+            stage.classList.toggle("is-visible", visible);
+            schedule();
+        }, { threshold: .25, rootMargin: "-68px 0px 0px" }).observe(stage);
+    }
+    stage.classList.toggle("is-visible", visible);
+    select(0);
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(() => {
+            const { width, height } = stage.getBoundingClientRect();
+            if (!plotSize || Math.abs(width - plotSize.width) > .25 || Math.abs(height - plotSize.height) > .25) {
+                renderGeometry(currentSkills, !plotSize);
+            }
+        }).observe(stage);
     }
 })();

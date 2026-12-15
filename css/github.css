@@ -30,7 +30,7 @@
 }
 
 .vault-title span {
-    color: var(--link);
+    color: inherit;
 }
 
 /* Overall Real-Time Stats Dashboard */
@@ -84,7 +84,7 @@
 }
 
 .vault-stat-value.amber {
-    color: var(--highlight-bg);
+    color: var(--text-primary);
 }
 
 .vault-stat-value.cyan {
@@ -92,7 +92,7 @@
 }
 
 .vault-stat-value.emerald {
-    color: var(--success-border);
+    color: var(--text-primary);
 }
 
 .vault-stat-sub {
@@ -227,7 +227,7 @@
 
 .vault-dot.active {
     width: 38px;
-    background: var(--accent-frost);
+    background: var(--nav-current);
 }
 
 /* 2-Row Horizontal Slider (Up to 6 Cards per Slide) */

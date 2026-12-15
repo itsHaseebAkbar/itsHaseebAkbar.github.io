@@ -1,18 +1,17 @@
-<section id="section-skill-constellation" aria-label="Skills & Competencies">
-  <div class="sc-container">
-    <div class="sc-header">
-      <h2 class="sc-title">Skills &amp; <span>Competencies</span></h2>
-    </div>
-
-    <div class="sc-card" id="sc-sky-card">
-      <div class="sc-canvas-wrapper">
-        <canvas id="sc-constellation-canvas" aria-label="Interactive Skills and Competencies Knowledge Graph"></canvas>
-        <div class="sc-hover-card" id="sc-hover-card" role="tooltip">
-          <div class="sc-hover-pills" id="sc-hover-pills"></div>
-          <div class="sc-hover-title" id="sc-hover-title">Skill Name</div>
-          <div class="sc-hover-desc" id="sc-hover-desc">Description</div>
+<section class="skills-cloud" aria-labelledby="skills-cloud-title">
+    <div class="section-container skills-cloud-layout">
+        <div class="skills-cloud-grid">
+            <div class="skills-cloud-left">
+                <h2 id="skills-cloud-title">Skills &amp; Experience</h2>
+                <div class="skills-cloud-categories" role="group" aria-label="Skill categories" aria-describedby="skills-category-help"></div>
+            </div>
+            <div class="skills-cloud-stage" id="skills-cloud-stage" role="region" aria-labelledby="skills-cloud-category">
+                <h3 id="skills-cloud-category" class="skills-visually-hidden"></h3>
+                <svg class="skills-geometry" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg >
+                <ul class="skills-geometry-labels" aria-labelledby="skills-cloud-category"></ul>
+            </div>
         </div>
-      </div>
+        <p id="skills-category-help" class="skills-visually-hidden">Choose a category to stop the automatic tour and show its skills.</p>
+        <p class="skills-cloud-announcement skills-visually-hidden" role="status"></p>
     </div>
-  </div>
 </section>
