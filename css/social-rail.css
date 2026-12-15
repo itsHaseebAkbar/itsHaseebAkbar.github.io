@@ -5,7 +5,7 @@
   width: min(100%, var(--max-width));
   margin-inline: auto;
   padding: 0 var(--viewport-gutter, 2rem) 1.5rem;
-  color: var(--accent-frost-muted);
+  color: var(--text-muted);
 }
 
 .social-rail-list {
@@ -33,7 +33,7 @@
 
 .social-rail-link:hover,
 .social-rail-link:focus-visible {
-  color: var(--accent-frost);
+  color: var(--link-hover);
   transform: translateY(-2px);
 }
 

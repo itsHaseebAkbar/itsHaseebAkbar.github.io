@@ -2,7 +2,7 @@
     position: relative;
     width: 100%;
     padding: var(--section-padding, 3.5rem 2rem);
-    color: #f4f4f8;
+    color: var(--text-primary);
     font-family: var(--font-sans, 'Inter', sans-serif);
     overflow: hidden;
 }
@@ -26,18 +26,16 @@
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.12;
-    color: #f4f4f8;
+    color: var(--text-primary);
 }
 
 .vault-title span {
-    background: linear-gradient(135deg, #f4f4f8 25%, var(--accent-frost) 68%, #34d399 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--link);
 }
 
 /* Overall Real-Time Stats Dashboard */
 .vault-stats-dashboard {
-    background: rgb(var(--bg-secondary-rgb) / 0.92);
+    background: var(--card-bg);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     padding: 1.35rem 1.5rem;
@@ -54,7 +52,7 @@
 }
 
 .vault-stat-card {
-    background: rgb(var(--bg-primary-rgb) / 0.72);
+    background: var(--panel-bg);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 12px;
     padding: 0.95rem 1.1rem;
@@ -68,7 +66,7 @@
     font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #71717a;
+    color: var(--text-muted);
     margin-bottom: 0.45rem;
 }
 
@@ -77,7 +75,7 @@
     font-size: 1.75rem;
     font-weight: 700;
     line-height: 1.1;
-    color: #f4f4f8;
+    color: var(--text-primary);
     margin-bottom: 0.35rem;
 }
 
@@ -86,21 +84,21 @@
 }
 
 .vault-stat-value.amber {
-    color: #f59e0b;
+    color: var(--highlight-bg);
 }
 
 .vault-stat-value.cyan {
-    color: #38bdf8;
+    color: var(--text-secondary);
 }
 
 .vault-stat-value.emerald {
-    color: #10b981;
+    color: var(--success-border);
 }
 
 .vault-stat-sub {
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 0.7rem;
-    color: #a1a1aa;
+    color: var(--text-secondary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -142,7 +140,7 @@
     gap: 0.9rem;
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 0.72rem;
-    color: #a1a1aa;
+    color: var(--text-secondary);
 }
 
 .vault-legend-item {
@@ -163,42 +161,42 @@
     gap: 0.5rem;
     padding: 0.36rem 0.78rem;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.08);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 0.68rem;
-    color: #34d399;
+    color: var(--success-text);
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .vault-sync-pill:hover {
-    background: rgba(16, 185, 129, 0.16);
-    border-color: #10b981;
+    background: var(--selected-bg);
+    border-color: var(--success-border);
 }
 
 .vault-sync-pill.error {
-    background: rgba(244, 63, 94, 0.1);
-    border-color: rgba(244, 63, 94, 0.35);
-    color: #fda4af;
+    background: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--error-text);
 }
 
 .vault-sync-led {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 8px #10b981;
+    background: var(--success-border);
+    box-shadow: 0 0 8px var(--success-border);
 }
 
 .vault-sync-pill.syncing .vault-sync-led {
-    background: #f59e0b;
-    box-shadow: 0 0 8px #f59e0b;
+    background: var(--highlight-bg);
+    box-shadow: 0 0 8px var(--highlight-bg);
 }
 
 .vault-sync-pill.error .vault-sync-led {
-    background: #f43f5e;
-    box-shadow: 0 0 8px #f43f5e;
+    background: var(--error-border);
+    box-shadow: 0 0 8px var(--error-border);
 }
 
 /* Minimal Pagination Indicators */
@@ -556,11 +554,11 @@
     text-align: center;
     padding: 2.5rem 1.5rem;
     border-radius: 14px;
-    background: rgb(var(--bg-secondary-rgb) / 0.78);
+    background: var(--card-bg);
     border: 1px dashed rgba(255, 255, 255, 0.12);
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 0.8rem;
-    color: #a1a1aa;
+    color: var(--text-secondary);
 }
 
 @media (width < 1280px) {

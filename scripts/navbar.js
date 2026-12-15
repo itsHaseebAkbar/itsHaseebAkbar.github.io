@@ -17,3 +17,19 @@
     updateClock();
     setInterval(updateClock, 1000);
 })();
+
+// Keep the matching navigation link marked when jumping by hash.
+(() => {
+  const links = document.querySelectorAll(".nav-links a[href^='#']");
+  function syncCurrentLink() {
+    links.forEach(link => {
+      if (location.hash && link.getAttribute("href") === location.hash) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+  syncCurrentLink();
+  window.addEventListener("hashchange", syncCurrentLink);
+})();

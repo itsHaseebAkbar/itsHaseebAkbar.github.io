@@ -12,6 +12,8 @@ if (canvas) {
 function init(ctx) {
     let width = 0, height = 0, scale = 0, cell = 32, origin = 0;
     let pointer = null, previous = null, frame = 0;
+    const theme = getComputedStyle(document.documentElement);
+    const gridLine = theme.getPropertyValue("--grid-reveal-line").trim() || "rgba(245, 245, 242, 0.22)";
 
     function resize() {
         const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -21,7 +23,7 @@ function init(ctx) {
         height = h;
         scale = dpr;
         cell = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--grid-cell")) || 32;
-        // Anchor the grid to the viewport so the lines and pulse routes share the same origin.
+        // Anchor the grid to the viewport so the pattern stays still as the spotlight moves.
         origin = (width - cell) / 2 + 0.5;
         canvas.width = Math.round(w * scale);
         canvas.height = Math.round(h * scale);
@@ -39,7 +41,7 @@ function init(ctx) {
         ctx.arc(x, y, RADIUS, 0, Math.PI * 2);
         ctx.clip();
 
-        ctx.strokeStyle = "rgba(180, 213, 251, 0.18)";
+        ctx.strokeStyle = gridLine;
         ctx.lineWidth = 1;
         ctx.beginPath();
         for (let gx = origin + Math.ceil((x - RADIUS - origin) / cell) * cell; gx < x + RADIUS; gx += cell) {

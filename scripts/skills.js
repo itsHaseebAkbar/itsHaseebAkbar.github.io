@@ -1,4 +1,9 @@
 (function initSkillsKnowledgeGraph() {
+    const theme = getComputedStyle(document.documentElement);
+    const token = (role, fallback) => theme.getPropertyValue(role).trim() || fallback;
+    const text = token("--text-primary", "#F5F5F2");
+    const paper = token("--white-paper", "#FFFFFF");
+    const signal = token("--link", "#55DF8B");
     // 7 Categories: Critical & Strategic Thinking anchored at exact center (0.50, 0.50),
     // surrounded by a regular hexagonal ring of the remaining 6 domains (radius R = 0.36)
     const CATEGORIES = (() => {
@@ -7,12 +12,12 @@
         const rx = 0.35;
         const ry = 0.37;
         const hexRing = [
-            { id: "research", name: "Research & Intelligence", color: "#38bdf8", deg: -90 },
-            { id: "academic", name: "Academic Writing & Documentation", color: "#fbbf24", deg: -30 },
-            { id: "productivity", name: "Digital Productivity & Data Management", color: "#2dd4bf", deg: 30 },
-            { id: "management", name: "Project Management & Economics", color: "#fb923c", deg: 90 },
-            { id: "creative", name: "Creative Development & Storytelling", color: "#f472b6", deg: 150 },
-            { id: "ai", name: "AI & Intelligent Workflows", color: "#34d399", deg: -150 }
+            { id: "research", name: "Research & Intelligence", color: token("--data-1", "#55DF8B"), deg: -90 },
+            { id: "academic", name: "Academic Writing & Documentation", color: token("--data-3", "#FFD447"), deg: -30 },
+            { id: "productivity", name: "Digital Productivity & Data Management", color: token("--green-mint", "#A0F5BE"), deg: 30 },
+            { id: "management", name: "Project Management & Economics", color: token("--yellow-parchment", "#FFE99A"), deg: 90 },
+            { id: "creative", name: "Creative Development & Storytelling", color: token("--data-4", "#FF5B5B"), deg: 150 },
+            { id: "ai", name: "AI & Intelligent Workflows", color: token("--green-jade", "#37BA70"), deg: -150 }
         ];
 
         return [
@@ -29,7 +34,7 @@
             {
                 id: "critical",
                 name: "Critical & Strategic Thinking",
-                color: getComputedStyle(document.documentElement).getPropertyValue("--accent-frost").trim() || "#e6f1ff",
+                color: text,
                 ax: cx,
                 ay: cy
             }
@@ -299,32 +304,9 @@
         let hoveredNode = null;
         let graphNodes = [];
         const palette = window.portfolioPalette;
-        const wordRuns = new Map();
-
-        function fillLabel(text, x, y, fallback) {
-            if (!palette) {
-                ctx.fillStyle = fallback;
-                ctx.fillText(text, x, y);
-                return;
-            }
-            const key = ctx.font + "|" + text;
-            if (!wordRuns.has(key)) {
-                const matches = [...text.matchAll(/\S+/gu)];
-                wordRuns.set(key, matches.map((match, index) => ({
-                    word: match[0],
-                    prefix: text.slice(0, match.index),
-                    color: palette.wordColor("skill:" + text, index)
-                })));
-            }
-
-            ctx.save();
-            const start = ctx.textAlign === "center" ? x - ctx.measureText(text).width / 2 : x;
-            ctx.textAlign = "left";
-            for (const part of wordRuns.get(key)) {
-                ctx.fillStyle = part.color;
-                ctx.fillText(part.word, start + ctx.measureText(part.prefix).width, y);
-            }
-            ctx.restore();
+        function fillLabel(label, x, y, color) {
+            ctx.fillStyle = color;
+            ctx.fillText(label, x, y);
         }
         let ambientParticles = [];
         let clock = 0;
@@ -339,7 +321,7 @@
 
         function initParticles() {
             ambientParticles = Array.from({ length: 70 }, (_, i) => ({
-                color: palette?.particle(i + 3) ?? "#f4f4f8",
+                color: palette?.particle(i + 3) ?? text,
                 x: Math.random(),
                 y: Math.random(),
                 r: Math.random() * 1.15 + 0.35,
@@ -497,7 +479,7 @@
         function selectNode(node) {
             selectedNode = node;
             if (!node) {
-                skyCard.style.setProperty("--accent-color", "#38bdf8");
+                skyCard.style.setProperty("--accent-color", signal);
                 showDossierCard(null);
                 return;
             }
@@ -571,7 +553,7 @@
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.strokeStyle = "#ffffff";
+            ctx.strokeStyle = paper;
             ctx.globalAlpha = 0.72;
             ctx.lineWidth = 0.9;
             ctx.stroke();
@@ -803,8 +785,8 @@
                 if (node.type === "category") {
                     drawLabelPill(node.label.toUpperCase(), node.x, node.y, {
                         font: "700 11.2px 'Space Grotesk', sans-serif",
-                        textColor: "#ffffff",
-                        bgColor: isHighlighted ? "rgba(10, 12, 18, 0.96)" : "rgba(11, 13, 20, 0.88)",
+                        textColor: paper,
+                        bgColor: isHighlighted ? token("--panel-bg", "#191919") : token("--card-bg", "#101010"),
                         borderColor: isHighlighted ? node.color : `${node.color}70`,
                         paddingX: 11,
                         paddingY: 4.5,
@@ -824,7 +806,7 @@
 
                     ctx.beginPath();
                     ctx.arc(node.x, node.y, isSelected || isHovered ? 6.2 : 4.6, 0, Math.PI * 2);
-                    ctx.fillStyle = isSelected || isHovered ? "#ffffff" : isAttachedSkill ? node.color : "#f4f4f8";
+                    ctx.fillStyle = isSelected || isHovered ? paper : isAttachedSkill ? node.color : text;
                     ctx.fill();
                     ctx.lineWidth = 1.6;
                     ctx.strokeStyle = node.color;
@@ -834,8 +816,8 @@
                     if (isHighlighted) {
                         drawLabelPill(node.label, node.x + 12, node.y, {
                             font: "600 11.2px 'JetBrains Mono', monospace",
-                            textColor: "#ffffff",
-                            bgColor: "rgba(9, 10, 15, 0.95)",
+                            textColor: paper,
+                            bgColor: token("--card-bg", "#101010"),
                             borderColor: node.color,
                             paddingX: 9,
                             paddingY: 3.5,
@@ -846,7 +828,7 @@
                         ctx.font = "500 11px 'JetBrains Mono', monospace";
                         ctx.textAlign = "left";
                         ctx.textBaseline = "middle";
-                        fillLabel(node.label, node.x + 11, node.y + 0.5, "#f4f4f8");
+                        fillLabel(node.label, node.x + 11, node.y + 0.5, text);
                     }
                 }
 

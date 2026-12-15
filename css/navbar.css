@@ -6,10 +6,10 @@
   min-width: 1280px;
   z-index: 1000;
   height: var(--nav-height);
-  background: rgb(var(--bg-primary-rgb) / 0.85);
+  background: color-mix(in srgb, var(--nav-bg) 91%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--divider);
 }
 
 .obsidian-nav-inner {
@@ -45,7 +45,7 @@
   height: 6px;
   border-radius: 50%;
   background-color: var(--accent-emerald);
-  box-shadow: 0 0 8px var(--accent-emerald);
+  box-shadow: 0 0 10px var(--accent-glow);
 }
 
 .nav-brand-muted {
@@ -69,17 +69,24 @@
   transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
-  color: var(--text-primary);
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--link-hover);
+}
+
+.nav-links a[aria-current="location"] {
+  color: var(--nav-current);
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
 }
 
 .nav-clock {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--accent-amber);
-  background: var(--accent-amber-bg);
-  border: 1px solid var(--accent-amber-border);
+  color: var(--text-secondary);
+  background: var(--info-bg);
+  border: 1px solid var(--divider);
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
   letter-spacing: 0.06em;

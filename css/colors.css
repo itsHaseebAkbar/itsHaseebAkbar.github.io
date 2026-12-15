@@ -1,0 +1,120 @@
+/* Signal on Black. Components use roles, not new hex values. */
+:root {
+  --black-void: #000000;
+  --black-carbon: #101010;
+  --black-graphite: #191919;
+  --black-oxide: #242424;
+  --black-ash: #363636;
+  --black-steel: #767676;
+
+  --white-muted: #A6A6A2;
+  --white-silver: #C9C9C5;
+  --white-porcelain: #F5F5F2;
+  --white-paper: #FFFFFF;
+
+  --green-forest: #103321;
+  --green-jade: #37BA70;
+  --green-signal: #55DF8B;
+  --green-mint: #A0F5BE;
+
+  --yellow-ochre-ink: #352B10;
+  --yellow-gold: #D6AA2C;
+  --yellow-royal: #FFD447;
+  --yellow-parchment: #FFE99A;
+
+  --red-ember: #37151B;
+  --red-crimson: #C9384C;
+  --red-coral: #FF5B5B;
+  --red-rose: #FFADB3;
+
+  /* Surfaces and boundaries */
+  --page-bg: var(--black-void);
+  --nav-bg: var(--black-carbon);
+  --card-bg: var(--black-carbon);
+  --panel-bg: var(--black-graphite);
+  --menu-bg: var(--panel-bg);
+  --surface-hover: var(--black-oxide);
+  --divider: var(--black-ash);
+  --control-border: var(--black-steel);
+
+  /* Text and navigation */
+  --text-primary: var(--white-porcelain);
+  --text-secondary: var(--white-silver);
+  --text-muted: var(--white-muted);
+  --icon-color: var(--text-secondary);
+  --text-on-bright: var(--black-void);
+  --link: var(--green-signal);
+  --link-hover: var(--green-mint);
+  --link-visited: var(--link);
+  --nav-current: var(--link);
+
+  /* Actions and states */
+  --action-primary-bg: var(--green-signal);
+  --action-primary-hover: var(--green-mint);
+  --action-primary-pressed: var(--green-jade);
+  --action-primary-text: var(--text-on-bright);
+  --action-outline: var(--green-signal);
+  --action-outline-hover-bg: var(--green-forest);
+  --action-secondary-bg: transparent;
+  --action-secondary-text: var(--text-primary);
+  --action-secondary-border: var(--control-border);
+  --action-secondary-hover-bg: var(--surface-hover);
+  --disabled-bg: var(--black-oxide);
+  --disabled-text: var(--text-muted);
+  --disabled-border: var(--divider);
+  --focus-ring: var(--green-mint);
+  --focus-gap: var(--page-bg);
+  --selected-bg: var(--green-forest);
+  --selected-text: var(--green-mint);
+  --selected-border: var(--green-signal);
+  --selection-bg: var(--green-mint);
+  --selection-text: var(--text-on-bright);
+
+  /* Forms, tables and overlays */
+  --input-bg: var(--panel-bg);
+  --input-text: var(--text-primary);
+  --input-placeholder: var(--text-muted);
+  --input-border: var(--control-border);
+  --input-invalid-border: var(--red-coral);
+  --table-row-alt: var(--card-bg);
+  --table-row-hover: var(--surface-hover);
+  --skeleton-base: var(--panel-bg);
+  --skeleton-highlight: var(--surface-hover);
+  --overlay-scrim: color-mix(in srgb, var(--page-bg) 76%, transparent);
+  --shadow-ink: color-mix(in srgb, var(--page-bg) 60%, transparent);
+
+  /* Status: pair these colors with a label or icon */
+  --info-bg: var(--black-oxide);
+  --info-text: var(--white-paper);
+  --info-border: var(--control-border);
+  --success-bg: var(--green-forest);
+  --success-text: var(--green-mint);
+  --success-border: var(--green-signal);
+  --warning-bg: var(--yellow-ochre-ink);
+  --warning-text: var(--yellow-parchment);
+  --warning-border: var(--yellow-royal);
+  --error-bg: var(--red-ember);
+  --error-text: var(--red-rose);
+  --error-border: var(--red-coral);
+  --danger-action-bg: var(--red-coral);
+  --danger-action-hover: var(--red-rose);
+  --danger-action-text: var(--text-on-bright);
+
+  /* Editorial and decorative visuals; GitHub language colors are independent */
+  --highlight-bg: var(--yellow-royal);
+  --highlight-text: var(--text-on-bright);
+  --highlight-detail: var(--yellow-gold);
+  --orbit-line: var(--white-porcelain);
+  --orbit-signal: var(--green-signal);
+  --grid-reveal-line: color-mix(in srgb, var(--orbit-line) 22%, transparent);
+  --accent-glow: color-mix(in srgb, var(--green-signal) 17%, transparent);
+  --detail-crimson: var(--red-crimson);
+  --data-1: var(--green-signal);
+  --data-2: var(--white-porcelain);
+  --data-3: var(--yellow-royal);
+  --data-4: var(--red-coral);
+  --data-5: var(--white-muted);
+  --data-grid: var(--divider);
+  --data-label: var(--text-secondary);
+
+}

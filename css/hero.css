@@ -48,7 +48,7 @@
     font-family: var(--font-mono, 'JetBrains Mono', monospace);
     font-size: 0.78rem;
     letter-spacing: 0.14em;
-    color: #d4d4dc;
+    color: var(--text-secondary);
     text-transform: uppercase;
 }
 
@@ -56,7 +56,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    color: #e4e4ec;
+    color: var(--text-primary);
 }
 
 .hero-exe-arrow {
@@ -82,7 +82,7 @@
     gap: 0.85rem;
     font-size: 0.72rem;
     letter-spacing: 0.12em;
-    color: #c4c4d0;
+    color: var(--text-secondary);
 }
 
 .hero-online-badge {
@@ -95,8 +95,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: #22c55e;
-    box-shadow: 0 0 10px #22c55e;
+    background-color: var(--success-border);
+    box-shadow: 0 0 10px var(--success-border);
 }
 
 .hero-hud-sep {
@@ -139,13 +139,13 @@
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--accent-frost);
+    color: var(--link);
 }
 
 .hero-eyebrow-line {
     width: 110px;
     height: 1px;
-    background: linear-gradient(90deg, rgb(var(--accent-frost-rgb) / 0.42), transparent);
+    background: linear-gradient(90deg, var(--accent-glow), transparent);
 }
 
 .hero-main-title {
@@ -154,22 +154,20 @@
     font-weight: 700;
     line-height: 1.04;
     letter-spacing: -0.03em;
-    color: #f5f5f7;
+    color: var(--text-primary);
     margin-bottom: 1.35rem;
 }
 
 .hero-main-title .hero-title-accent {
     display: block;
-    background: linear-gradient(95deg, var(--accent-frost) 0%, #f6f9ff 48%, var(--accent-frost-muted) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-primary);
 }
 
 .hero-description {
     font-family: var(--font-sans, 'Inter', sans-serif);
     font-size: 1.08rem;
     line-height: 1.65;
-    color: #b4b6c4;
+    color: var(--text-secondary);
     max-width: 500px;
     margin-bottom: 1.85rem;
 }
@@ -194,18 +192,18 @@
     gap: 0.45rem;
     padding: 0.45rem 0.9rem;
     border-radius: 999px;
-    background: rgb(var(--bg-elevated-rgb) / 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--card-bg);
+    border: 1px solid var(--divider);
     font-family: var(--font-sans, 'Inter', sans-serif);
     font-size: 0.8rem;
     font-weight: 500;
-    color: #d4d4de;
+    color: var(--text-secondary);
     transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .hero-topic-pill:hover {
-    border-color: rgb(var(--accent-frost-rgb) / 0.42);
-    background: rgb(var(--accent-frost-rgb) / 0.09);
+    border-color: var(--control-border);
+    background: var(--surface-hover);
     transform: translateY(-1px);
 }
 
@@ -232,23 +230,23 @@
     padding: 0.88rem 1.65rem;
     border-radius: 10px;
     background: transparent;
-    color: #f4f4f6;
+    color: var(--text-primary);
     font-family: var(--font-sans, 'Inter', sans-serif);
     font-size: 0.92rem;
     font-weight: 600;
     text-decoration: none;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 0 0 1px var(--action-secondary-border);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .hero-btn-primary:hover {
     transform: translateY(-2px);
-    background-color: rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+    background-color: var(--action-secondary-hover-bg);
+    box-shadow: inset 0 0 0 1px var(--text-secondary);
 }
 
 .hero-btn-primary:focus-visible {
-    outline: 2px solid #f4f4f6;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 4px;
 }
 
@@ -259,7 +257,7 @@
     align-items: center;
     gap: 1.75rem;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--divider);
     max-width: 470px;
 }
 
@@ -272,7 +270,7 @@
 .hero-spec-divider {
     width: 1px;
     height: 28px;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--divider);
 }
 
 .hero-spec-icon {
@@ -293,14 +291,14 @@
     font-size: 0.62rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #7c7e8f;
+    color: var(--text-muted);
 }
 
 .hero-spec-val {
     font-family: var(--font-sans, 'Inter', sans-serif);
     font-size: 0.86rem;
     font-weight: 500;
-    color: #f4f4f6;
+    color: var(--text-primary);
 }
 
 /* Portrait & Floating Right HUD Cards */
@@ -322,7 +320,7 @@
     top: 8%;
     left: 44%;
     transform: translateX(-50%);
-    background: radial-gradient(circle, rgb(var(--accent-frost-rgb) / 0.16) 0%, rgb(var(--accent-frost-rgb) / 0.05) 48%, transparent 72%);
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 63%, transparent 72%);
     filter: blur(26px);
     pointer-events: none;
     z-index: 1;
@@ -353,7 +351,7 @@
     width: 225px;
     padding: 1rem 1.1rem;
     border-radius: 12px;
-    background: rgb(var(--bg-secondary-rgb) / 0.78);
+    background: color-mix(in srgb, var(--card-bg) 89%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgb(var(--accent-frost-rgb) / 0.20);
@@ -395,7 +393,7 @@
     gap: 0.28rem;
     font-family: var(--font-sans, 'Inter', sans-serif);
     font-size: 0.74rem;
-    color: #b8bac8;
+    color: var(--text-secondary);
 }
 
 .focus-bars {
@@ -440,10 +438,10 @@
     width: 148px;
     padding: 0.95rem 1rem;
     border-radius: 12px;
-    background: rgb(var(--bg-secondary-rgb) / 0.76);
+    background: color-mix(in srgb, var(--card-bg) 92%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--divider);
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
@@ -460,7 +458,7 @@
     font-style: italic;
     font-size: 0.8rem;
     line-height: 1.45;
-    color: #d4d4de;
+    color: var(--text-secondary);
     margin-bottom: 0.45rem;
 }
 
@@ -572,4 +570,24 @@
     .hero-main-title { font-size: clamp(2.125rem, 10vw, 2.5rem); }
     .hero-btn-primary { padding-inline: 0.85rem; }
     .focus-list, .focus-card-header { overflow-wrap: anywhere; }
+}
+
+/* Same outlined shape; only the lead action carries the signature color. */
+.hero-btn-lead {
+    color: var(--link);
+    box-shadow: inset 0 0 0 1px var(--action-outline);
+}
+
+.hero-btn-lead:hover {
+    color: var(--link-hover);
+    background-color: var(--action-outline-hover-bg);
+    box-shadow: inset 0 0 0 1px var(--action-outline);
+}
+
+.focus-card-dot { background: var(--success-border); }
+.quote-dash { background: var(--highlight-detail); }
+
+@media (forced-colors: active) {
+    .hero-btn-primary { box-shadow: none; outline: 1px solid ButtonText; }
+    .hero-btn-primary:focus-visible { outline: 2px solid Highlight; }
 }

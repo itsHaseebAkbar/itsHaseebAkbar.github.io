@@ -1,14 +1,14 @@
 # Portfolio styling guidelines
 
-Use this guide when adding a section or changing the layout. The reference is the existing navy portfolio: keep its visual identity, keep desktop alignment, and let the layout reflow on smaller screens.
+Use this guide when adding a section or changing the layout. The reference is the Signal on Black portfolio: keep its visual identity, keep desktop alignment, and let the layout reflow on smaller screens.
 
 ## Color, type, and components
 
-- Start with the shared tokens in [`css/global.css`](../css/global.css). Use `--bg-primary` (`#0a192f`) for the page, `--bg-secondary` or `--bg-elevated` for panels, and `--accent-frost` (`#e6f1ff`) for neutral outlines and highlights. If you change a color with an `-rgb` companion, update both values.
-- Use Inter (`--font-sans`) for reading, Space Grotesk (`--font-display`) for headings, and JetBrains Mono (`--font-mono`) for compact labels, stats, and telemetry.
-- Keep decorative borders and glow subtle. Keep both hero buttons (**Explore My World** and **View Projects**) transparent with the same neutral outline. Avoid hardcoded purple fills and edge glows in shared UI.
-- [`scripts/palette.js`](../scripts/palette.js) generates 36 swatches on each page load. Eligible words and the global particles use that palette and keep their colors until refresh. Keep GitHub `.repo-cartridge` content excluded so repo and language colors stay intact; don't put the scan lines back on those cards.
-- Make important text readable across palette refreshes. Keep focus indicators visible, give icon-only controls accessible names, and don't use color alone to communicate a state.
+- The shared Signal on Black roles live in [css/colors.css](../css/colors.css). New modules should use roles like `--card-bg`, `--text-secondary`, and `--action-outline` instead of introducing new hex colors. Legacy RGB companions in global.css are for existing effects.
+- Void Black is the canvas; Carbon and Graphite build depth; Porcelain is primary text; Signal Green is for links and main actions. Reuse the info, success, warning, and error foreground/background/border roles with text or icons. The yellow brush treatment is not enabled.
+- Use Inter for reading, Space Grotesk for headings and JetBrains Mono for compact labels. Both hero buttons keep their transparent outlined shape: green for Explore My World and neutral for View Projects.
+- Text colors stay fixed. Decorative particles can vary within the palette. Keep the GitHub language legend, breakdown, and repo card colors and styles independent and unchanged.
+- Use a visible focus ring and use `--control-border` for necessary boundaries. Use `--divider` only for decoration. Pair graph colors with readable labels, shapes or patterns.
 
 ## Section layout
 
@@ -41,7 +41,7 @@ Use this guide when adding a section or changing the layout. The reference is th
 - Open the local VS Code Live Server preview instead of opening `index.html` directly as a file. The page fetches its section fragments.
 - Check `1440px` and `1280px` for unchanged desktop rails, `1100px` for hero card fit, `768px` for the stacked hero, and `390px` and `320px` for horizontal overflow. Check the full page, not just the first screen.
 - Click **Projects** and **Competencies**. Then open their `#section-github` and `#section-skills` URLs directly. At both desktop and phone widths, the section should start at the navbar's bottom, with its original padding inside it.
-- Tap skills on the graph and check the details stay inside the panel. Check buttons and links with both touch and keyboard, and refresh a few times to spot poor color contrast.
+- Tap skills on the graph and check the details stay inside the panel. Check buttons and links with both touch and keyboard, and check normal, hover, and focus colors against their surfaces.
 - Check reduced-motion mode. The hero entrance, grid reveal, and global particles already account for this preference. Keep new effects optional and don't make motion necessary to read or use the page.
 
 ### Style source map
@@ -55,4 +55,4 @@ Use this guide when adding a section or changing the layout. The reference is th
 | Profile links: fixed left rail at desktop, inline below the hero on narrower screens | [Social link setup](SOCIAL_LINKS.md), [`css/social-rail.css`](../css/social-rail.css) |
 | Skills graph and details panel | [`css/skills.css`](../css/skills.css), [`scripts/skills.js`](../scripts/skills.js) |
 | Cursor-revealed grid | [`scripts/grid-reveal.js`](../scripts/grid-reveal.js), [`css/global.css`](../css/global.css) |
-| Word and background particle colors | [`scripts/palette.js`](../scripts/palette.js), [`scripts/stardust.js`](../scripts/stardust.js) |
+| Decorative particle colors | [`scripts/palette.js`](../scripts/palette.js), [`scripts/stardust.js`](../scripts/stardust.js) |

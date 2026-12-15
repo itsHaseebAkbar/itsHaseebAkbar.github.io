@@ -1,34 +1,25 @@
 :root {
       color-scheme: dark;
 
-      /* Core Obsidian Surfaces */
-      --bg-primary: #0a192f;
-      --bg-primary-rgb: 10 25 47;
-      --bg-secondary: #0d1d35;
-      --bg-secondary-rgb: 13 29 53;
-      --bg-elevated: #112240;
-      --bg-elevated-rgb: 17 34 64;
-      --bg-card: #102039;
-      --accent-frost: #e6f1ff;
-      --accent-frost-rgb: 230 241 255;
-      --accent-frost-muted: #bacbe2;
-      --border-glass: rgba(255, 255, 255, 0.08);
-      --border-subtle: rgba(255, 255, 255, 0.05);
-
+      /* Legacy neutral aliases for existing sections. New sections use colors.css roles. */
+      --bg-primary: var(--page-bg);
+      --bg-primary-rgb: 0 0 0;
+      --bg-secondary: var(--card-bg);
+      --bg-secondary-rgb: 16 16 16;
+      --bg-elevated: var(--panel-bg);
+      --bg-elevated-rgb: 25 25 25;
+      --bg-card: var(--card-bg);
+      --accent-frost: var(--orbit-line);
+      --accent-frost-rgb: 245 245 242;
+      --accent-frost-muted: var(--text-secondary);
+      --border-glass: var(--divider);
+      --border-subtle: color-mix(in srgb, var(--divider) 75%, transparent);
+      --accent-primary: var(--action-primary-bg);
+      --accent-amber: var(--highlight-bg);
+      --accent-amber-bg: var(--warning-bg);
+      --accent-amber-border: var(--highlight-detail);
+      --accent-emerald: var(--success-border);
       --grid-cell: 32px;
-
-      /* Typography Colors */
-      --text-primary: #f4f4f6;
-      --text-secondary: #8e909e;
-      --text-muted: #525461;
-
-      /* Telemetry & UI Accents (Amber, Emerald & Crisp White) */
-      --accent-primary: #ffffff;
-      --accent-amber: #f59e0b;
-      --accent-amber-bg: rgba(245, 158, 11, 0.08);
-      --accent-amber-border: rgba(245, 158, 11, 0.25);
-      --accent-emerald: #10b981;
-      --accent-glow: #f59e0b;
 
       /* Font Families */
       --font-display: 'Space Grotesk', sans-serif;
@@ -162,7 +153,7 @@
     }
 
     .obsidian-card:hover {
-      border-color: rgba(255, 255, 255, 0.16);
+      border-color: var(--control-border);
       background-color: var(--bg-elevated);
     }
 
@@ -220,7 +211,7 @@
       width: 38px;
       height: 38px;
       border: 2px solid var(--border-glass);
-      border-top-color: var(--accent-glow);
+      border-top-color: var(--action-primary-bg);
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
     }
@@ -244,5 +235,26 @@
   .section-container {
     width: 100%;
     padding-inline: var(--viewport-gutter);
+  }
+}
+
+/* Shared defaults for any future section. */
+::selection {
+  color: var(--selection-text);
+  background: var(--selection-bg);
+}
+
+:where(main, header, footer) :where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media (forced-colors: active) {
+  :where(main, header, footer) :where(a, button, input, select, textarea):focus-visible {
+    outline-color: Highlight;
   }
 }
