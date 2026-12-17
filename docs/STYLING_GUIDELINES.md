@@ -1,14 +1,47 @@
 # Portfolio styling guidelines
 
-Use this guide when adding a section or changing the layout. The reference is the Void Black / Electric Blue / Neon Blue / Cyan portfolio: keep its visual identity, keep desktop alignment, and let the layout reflow on smaller screens.
+Use this guide when adding a section or changing the layout. The reference is the Cobalt & Obsidian portfolio: keep its visual identity, keep desktop alignment, and let the layout reflow on smaller screens.
 
-## Color, type, and components
+## Cobalt & Obsidian design system
 
-- The shared Void Black / Electric Blue / Neon Blue / Cyan roles live in [css/colors.css](../css/colors.css). New modules should use roles like `--card-bg`, `--text-secondary`, and `--action-outline` instead of introducing new hex colors. Legacy RGB companions in global.css are for existing effects.
-- Void Black #000000 is the canvas; Carbon and Graphite build depth; Paper White is primary text. Electric Blue #3D7CFF marks the main action and active indicators. Neon Blue #2323FF is available for decorative accents. Neon Cyan #3DF2E0 glints on glass edges and colors small accent text. Reuse the info, success, warning, and error foreground/background/border roles with text or icons. The yellow brush treatment is not enabled.
-- Use Inter for reading, Space Grotesk for headings and JetBrains Mono for compact labels. Hero buttons and topic pills use liquid-glass edge reflections with clear, unfilled centers. Keep their original sizing and labels. Explore My World has an Electric Blue rim; View Projects has a neutral rim. Both get a subtle Cyan edge reflection without filling the center.
-- Text colors stay fixed. Keep the GitHub language legend, breakdown, and repo card colors and styles independent and unchanged.
-- Use a visible focus ring and use `--control-border` for necessary boundaries. Use `--divider` only for decoration. Pair graph colors with readable labels, shapes or patterns.
+The source is *Cobalt & Obsidian - One-Page Website.html*. Use its design grammar, not its demo content or Tailwind runtime. Shared tokens live in [colors.css](../css/colors.css); reusable control variants live in [controls.css](../css/controls.css).
+
+| Foundation | Value | Placement and purpose |
+| --- | --- | --- |
+| Obsidian | `#000000` | Canvas, sections, cards, inputs, menus, dialogs, and footer. Let negative space and borders separate surfaces instead of gray or navy panels. The sticky header uses 90% Obsidian over its backdrop. |
+| Electric Cobalt | `#2563EB` | Primary actions, active tabs, focus treatment, eyebrows, selection, and meaningful markers. Concentrate it on the next action or active state rather than coloring whole sections. |
+| Pure White | `#FFFFFF` | Headings, important copy, active icons, action labels, and key figures. Pure White on Obsidian is 21:1; that ratio does not apply to the rest of the palette. |
+
+### Opacity and hierarchy
+
+| Layer | Reference role |
+| --- | --- |
+| White 80% | Secondary copy, form labels, and tab/nav supporting text. |
+| White 70% | Body copy, subtitles, and inactive tab labels. |
+| White 35% | Placeholder/hint and secondary visual traces. A placeholder must not replace a label. |
+| White 20% | Card/input borders and fine dividers. The actual reference uses 25% for ghost buttons and field outlines, and 15% for section/nav rules. |
+| White 10% | Hairlines and coordinate-grid marks if a component calls for them. Do not restore the site-wide cursor grid, ambient layers, or removed section-break lines. |
+| Cobalt 90% | Primary action hover. |
+| Cobalt 25% | Soft shadow or local glow; no full-page lighting is needed. |
+| Cobalt 15% | Inset icon badges, filled topic pills, and subtle status surfaces. |
+
+Other source opacities, including incidental treatments: Obsidian 30% and 90%; White 5%, 8%, 10%, 15%, 20%, 25%, 30%, 35%, 50%, 60%, 70%, 75%, 80%; Cobalt 15%, 20%, 25%, 35%, 40%, 45%, 90%. These are layers of the three foundation colors, not separate swatches. Short cobalt labels may use the lightened text token for legibility; use exact Cobalt for surfaces and markers. Keep gradients, if any, tied to component meaning (the Vault's official language colors remain intentionally independent).
+
+### Component rules
+
+| Component | Reference style | Portfolio application |
+| --- | --- | --- |
+| Main CTA and form submit | Cobalt fill, white semibold label, 12 px radius; hover uses 90% Cobalt. 25 px glow at 45% Cobalt. Submit fills the form width. | Explore My World; use `.ui-button--block` for future submissions. |
+| Compact primary action | Same primary recipe, 8 px radius, 20 px glow at 40% Cobalt. | Available for future compact actions. Navbar section links all use the same plain link style. |
+| Secondary / ghost | Obsidian, white label and 25% white border; switch the border to Cobalt on hover. | View Projects, Vault icon actions, Copy and Sync. Compact icon controls use an 8 px radius. |
+| Icon badge / topic pill | 15% Cobalt interior with a Cobalt edge; hover becomes solid Cobalt with a white label/icon. | Hero topics remain rounded, informational labels; no new link or button behavior. |
+| Tabs | Inactive is clear with 70% white text; hover text is white. Selected is Cobalt with white copy. | Skills categories, preserving number, arrow, keyboard behavior, and automatic/reveal animations; Vault pagination retains its compact indicator form. |
+| Swatches and clickable cards | Obsidian card with white outline, Cobalt on hover. Core cards: 16 px radius, 25% white border and 24 px padding. Variant cards: 12 px radius, 20% border and 20 px padding. Featured Cobalt swatch starts with a Cobalt outline and 30 px/20% glow; hover grows to 45 px/40%. | Reusable `.ui-swatch` variants; no duplicate palette section on the portfolio. |
+| Fields and keyboard focus | Obsidian, white values, 25% white outline, 35% white placeholder. Cobalt focus outline/ring; on a filled Cobalt control, use a white outer ring. | Reusable `.ui-field`; no demo form added. Keep focus visible in forced colors and suppress needless transitions for reduced motion. |
+| Feedback and live data | Obsidian plus Cobalt outline and signal; retain readable white text. Toast reference uses a 12 px radius, 20 px horizontal padding, 14 px vertical padding, and 30 px glow at 35% Cobalt. | Vault sync and copy feedback, with status conveyed in text; reusable notice/toast styling for future sections. |
+| Structural details | White hairlines and restrained geometry. Design with readable hierarchy rather than decorative boxes or distracting effects. | Preserve the portfolio's section layout, portrait interaction, accessible labels and existing link destinations. |
+
+Use Inter for reading, Space Grotesk for portfolio headings, and JetBrains Mono for compact labels. Do not import the reference's sample texts, canvas waves, fake contact submission, or unverified performance claims into the portfolio. Keep official GitHub language marks and language-linked repo accents, even where they are not in this palette.
 
 ## Section layout
 

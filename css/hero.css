@@ -88,7 +88,7 @@
 }
 
 .hero-hud-sep {
-    color: rgba(255, 255, 255, 0.22);
+    color: rgb(var(--white-rgb) / 0.22);
 }
 
 .hero-loc-item {
@@ -174,25 +174,16 @@
     margin-bottom: 2.15rem;
 }
 
-/* Clear glass for the Hero actions. */
-.hero-btn-primary {
-    background: transparent;
-    backdrop-filter: blur(6px);
-}
-
 .hero-topic-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     padding: 0.45rem 0.9rem;
     border-radius: 999px;
-    background: transparent;
-    border: 1px solid var(--divider);
     font-family: var(--font-sans, 'Inter', sans-serif);
     font-size: 0.8rem;
     font-weight: 500;
-    color: var(--text-secondary);
-    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    transition: background-color 200ms, color 200ms;
 }
 
 .hero-topic-pill svg {
@@ -211,25 +202,10 @@
     margin-bottom: 2.5rem;
 }
 
-.hero-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.88rem 1.65rem;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--text-primary);
-    font-family: var(--font-sans, 'Inter', sans-serif);
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow: inset 0 0 0 1px var(--glass-rim, var(--action-secondary-border)), inset 0 2px 0 color-mix(in srgb, var(--white-paper) 15%, transparent);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
+.hero-action svg { flex: none; }
 
-.hero-btn-primary:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 4px;
+@media (width >= 420px) and (width < 640px) {
+    .hero-action { padding-inline: 1rem; }
 }
 
 /* Bottom Telemetry Specs (BUILD v∞.0 | STATUS Evolving | CPU Overthinking) */
@@ -322,9 +298,9 @@
     height: 100%;
     object-fit: contain;
     object-position: bottom center;
-    filter: grayscale(var(--portrait-gray)) drop-shadow(0 18px 40px rgba(0, 0, 0, 0.75));
-    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    filter: grayscale(var(--portrait-gray)) drop-shadow(0 18px 40px rgb(var(--black-rgb) / 0.75));
+    -webkit-mask-image: linear-gradient(to bottom, var(--black-void) 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, var(--black-void) 84%, transparent 100%);
     user-select: none;
     pointer-events: none;
 }
@@ -346,11 +322,9 @@
     width: 225px;
     padding: 1rem 1.1rem;
     border-radius: 12px;
-    background: color-mix(in srgb, var(--card-bg) 89%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgb(var(--accent-frost-rgb) / 0.20);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 16px 36px rgb(var(--black-rgb) / 0.5);
 }
 
 .focus-card-header {
@@ -433,11 +407,9 @@
     width: 148px;
     padding: 0.95rem 1rem;
     border-radius: 12px;
-    background: color-mix(in srgb, var(--card-bg) 92%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--divider);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 16px 36px rgb(var(--black-rgb) / 0.45);
 }
 
 .quote-mark {
@@ -460,7 +432,7 @@
 .quote-dash {
     width: 14px;
     height: 1px;
-    background: rgba(255, 255, 255, 0.25);
+    background: rgb(var(--white-rgb) / 0.25);
 }
 /* One-shot hero entrance, coordinated with the page loader. */
 @media (prefers-reduced-motion: no-preference) {
@@ -551,21 +523,13 @@
 
 @media (width < 420px) {
     .hero-main-title { font-size: clamp(2.125rem, 10vw, 2.5rem); }
-    .hero-btn-primary { padding-inline: 0.85rem; }
+    .hero-cta-group { align-items: stretch; flex-direction: column; }
+    .hero-action { padding-inline: .85rem; }
     .focus-list, .focus-card-header { overflow-wrap: anywhere; }
 }
 
-.hero-btn-lead { --glass-rim: var(--action-outline); }
-
 .focus-card-dot { background: var(--success-border); }
 .quote-dash { background: var(--highlight-detail); }
-
-@media (forced-colors: active) {
-    .hero-btn-primary { box-shadow: none; outline: 1px solid ButtonText; }
-    .hero-btn-primary:focus-visible { outline: 2px solid Highlight; }
-}
-
-.hero-cta-group .hero-btn-primary:active { box-shadow: inset 0 0 0 2px var(--glass-rim, var(--text-secondary)); }
 
 /* Independent depth layers: the entrance still owns transform and opacity. */
 @media (prefers-reduced-motion: no-preference) {
@@ -593,35 +557,19 @@
 
 /* Hero hover feedback: no movement for touch or reduced-motion users. */
 @media (hover: hover) and (pointer: fine) {
-    .hero-topic-pill:hover {
-        border-color: var(--control-border);
-        color: var(--text-primary);
-    }
-
-    .hero-btn-primary:hover,
-    .hero-btn-primary:focus-visible {
-        box-shadow: inset 0 0 0 1px var(--glass-rim, var(--text-secondary)),
-                    inset 0 2px 0 color-mix(in srgb, var(--white-paper) 26%, transparent),
-                    0 0 12px color-mix(in srgb, var(--glass-rim, var(--white-paper)) 17%, transparent);
-    }
-
     .hero-focus-card:hover { border-color: var(--action-outline); }
     .hero-quote-card:hover { border-color: var(--highlight-detail); }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .hero-btn-primary:hover { transform: translateY(-3px); }
-    .hero-btn-primary:active { transform: translateY(0) scale(0.98); }
-
-    .hero-btn-primary > :first-child,
+    .hero-action > :first-child,
     .hero-topic-pill svg {
         transition: translate 200ms ease-out, rotate 240ms ease-out, color 200ms ease-out;
     }
 
     .hero-btn-lead:hover > :first-child { translate: 3px -3px; }
-    .hero-btn-primary:not(.hero-btn-lead):hover > :first-child { translate: 2px -2px; rotate: -8deg; }
-    .hero-topic-pill:hover { transform: translateY(-3px); }
-    .hero-topic-pill:hover svg { color: var(--link); translate: 0 -2px; rotate: -9deg; }
+    .hero-action:not(.hero-btn-lead):hover > :first-child { translate: 2px -2px; rotate: -8deg; }
+    .hero-topic-pill:hover svg { color: var(--white-paper); translate: 0 -2px; rotate: -9deg; }
 
     .hero-focus-card,
     .hero-quote-card {
@@ -653,53 +601,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-topic-pill, .hero-btn-primary { transition: none; }
-}
-
-/* Liquid glass: keep all reflection inside a narrow bevel, never over the face. */
-@media (forced-colors: none) {
-    .hero-topic-pill,
-    .hero-btn-primary {
-        position: relative;
-        backdrop-filter: blur(2px);
-    }
-}
-
-@supports (mask-composite: exclude) {
-    @media (forced-colors: none) {
-        .hero-topic-pill::after,
-        .hero-btn-primary::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            padding: 2px;
-            border-radius: inherit;
-            pointer-events: none;
-            background:
-                radial-gradient(ellipse at 22% 0%, rgb(255 255 255 / 90%), transparent 58%),
-                radial-gradient(ellipse at 87% 100%, color-mix(in srgb, var(--glass-glint) 52%, transparent), transparent 58%),
-                linear-gradient(135deg, rgb(255 255 255 / 24%), transparent 45%, rgb(255 255 255 / 17%));
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask-composite: exclude;
-            opacity: .72;
-        }
-
-        .hero-btn-primary:focus-visible::after {
-            opacity: 1;
-        }
-    }
-}
-
-@media (forced-colors: none) and (hover: hover) and (pointer: fine) {
-    .hero-topic-pill:hover::after,
-    .hero-btn-primary:hover::after {
-        opacity: 1;
-    }
-}
-
-@media (forced-colors: none) and (prefers-reduced-motion: no-preference) {
-    .hero-topic-pill::after,
-    .hero-btn-primary::after {
-        transition: opacity 200ms ease;
-    }
+    .hero-topic-pill, .hero-action { transition: none; }
 }

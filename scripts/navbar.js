@@ -29,19 +29,33 @@
     const canHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
     let hovered = null;
     let current = null;
+    let enteringHover = false;
 
-    function moveIndicator() {
-        const focused = links.includes(document.activeElement) && document.activeElement.matches(':focus-visible')
-            ? document.activeElement : null;
+    let displayed = null;
+    let pendingFrame = 0;
+
+    function paintIndicator() {
+        pendingFrame = 0;
+        const active = document.activeElement;
+        const focused = links.includes(active) && active.matches(':focus-visible') ? active : null;
         const target = focused || hovered || current;
-        if (!target) {
-            rail.classList.remove('has-nav-indicator');
-            return;
+        const placeOnEntry = enteringHover && !focused;
+        enteringHover = false;
+        // Read geometry once per frame. Animate a transform rather than layout width.
+        const x = target?.offsetLeft;
+        const scale = target ? target.offsetWidth / 100 : 0;
+        if (displayed !== target || placeOnEntry) {
+            rail.classList.toggle('is-sliding-indicator', Boolean(displayed && target && !placeOnEntry));
         }
-        // offset metrics stay stable during the entrance and during viewport resizing.
-        indicator.style.setProperty('--nav-indicator-x', target.offsetLeft + 'px');
-        indicator.style.setProperty('--nav-indicator-width', target.offsetWidth + 'px');
-        rail.classList.add('has-nav-indicator');
+        rail.classList.toggle('has-nav-indicator', Boolean(target));
+        displayed = target;
+        if (!target) return;
+        indicator.style.setProperty('--nav-indicator-x', x + 'px');
+        indicator.style.setProperty('--nav-indicator-scale', String(scale));
+    }
+
+    function queueIndicator() {
+        if (!pendingFrame) pendingFrame = requestAnimationFrame(paintIndicator);
     }
 
     function syncCurrentLink() {
@@ -50,28 +64,31 @@
             if (link === current) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
         });
-        moveIndicator();
+        queueIndicator();
     }
 
     links.forEach(link => {
         link.addEventListener('pointerenter', event => {
             if (!canHover.matches || event.pointerType === 'touch') return;
+            // On first hover, place the line under this link rather than sweeping from the current section.
+            if (!hovered) enteringHover = true;
             hovered = link;
-            moveIndicator();
+            queueIndicator();
         });
     });
     function clearHover() {
+        enteringHover = false;
         hovered = null;
-        moveIndicator();
+        queueIndicator();
     }
     rail.addEventListener('pointerleave', clearHover);
     rail.addEventListener('pointercancel', clearHover);
     canHover.addEventListener('change', clearHover);
-    rail.addEventListener('focusin', moveIndicator);
-    rail.addEventListener('focusout', () => requestAnimationFrame(moveIndicator));
+    rail.addEventListener('focusin', queueIndicator);
+    rail.addEventListener('focusout', queueIndicator);
     window.addEventListener('hashchange', syncCurrentLink);
 
-    const layout = new ResizeObserver(moveIndicator);
+    const layout = new ResizeObserver(queueIndicator);
     layout.observe(rail);
     links.forEach(link => layout.observe(link));
     syncCurrentLink();

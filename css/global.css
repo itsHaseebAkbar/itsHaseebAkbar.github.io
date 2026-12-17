@@ -3,19 +3,16 @@
 
       /* Legacy neutral aliases for existing sections. New sections use colors.css roles. */
       --bg-primary: var(--page-bg);
-      --bg-primary-rgb: 0 0 0;
       --bg-secondary: var(--card-bg);
-      --bg-secondary-rgb: 16 16 16;
       --bg-elevated: var(--panel-bg);
-      --bg-elevated-rgb: 25 25 25;
       --bg-card: var(--card-bg);
       --accent-frost: var(--white-paper);
-      --accent-frost-rgb: 255 255 255;
+      --accent-frost-rgb: var(--white-rgb);
       --accent-frost-muted: var(--text-secondary);
-      --border-glass: var(--divider);
+      --border-glass: var(--card-border);
       --border-subtle: color-mix(in srgb, var(--divider) 75%, transparent);
       --accent-primary: var(--action-primary-bg);
-      --accent-amber: var(--highlight-bg);
+      --accent-amber: var(--link);
       --accent-amber-bg: var(--warning-bg);
       --accent-amber-border: var(--highlight-detail);
       --accent-emerald: var(--success-border);
@@ -61,16 +58,6 @@
       overflow-x: auto;
       line-height: 1.6;
       background-color: var(--bg-primary);
-    }
-
-    /* Subtle top radial lighting */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.025) 0%, transparent 65%);
-      pointer-events: none;
-      z-index: -1;
     }
 
     /* ==========================================================================
@@ -121,7 +108,7 @@
     }
 
     .obsidian-card:hover {
-      border-color: var(--control-border);
+      border-color: var(--cobalt);
       background-color: var(--bg-elevated);
     }
 
@@ -212,7 +199,7 @@
   background: var(--selection-bg);
 }
 
-:where(main, header, footer) :where(a, button, input, select, textarea):focus-visible {
+:where(nav, main, header, footer) :where(a, button, input, select, textarea):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
@@ -222,7 +209,7 @@
 }
 
 @media (forced-colors: active) {
-  :where(main, header, footer) :where(a, button, input, select, textarea):focus-visible {
+  :where(nav, main, header, footer) :where(a, button, input, select, textarea):focus-visible {
     outline-color: Highlight;
   }
 }

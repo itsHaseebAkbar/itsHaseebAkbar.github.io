@@ -384,7 +384,7 @@
         const number = document.createElement("span");
         const text = document.createElement("span");
         const cue = document.createElement("span");
-        button.className = "skills-cloud-category";
+        button.className = "skills-cloud-category ui-button ui-button--tab";
         button.dataset.category = topic.id;
         button.type = "button";
         button.setAttribute("aria-pressed", "false");

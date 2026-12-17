@@ -100,17 +100,9 @@
     };
 
     function getLanguageColor(lang) {
-        if (!lang) return "#a855f7";
-        if (GITHUB_LANGUAGE_COLORS[lang]) return GITHUB_LANGUAGE_COLORS[lang];
-
-        let hash = 2166136261;
-        const key = String(lang).toLowerCase();
-        for (let i = 0; i < key.length; i++) {
-            hash ^= key.charCodeAt(i);
-            hash = Math.imul(hash, 16777619);
-        }
-        const hue = Math.abs(hash) % 360;
-        return `hsl(${hue}, 76%, 60%)`;
+        return (lang && Object.hasOwn(GITHUB_LANGUAGE_COLORS, lang))
+            ? GITHUB_LANGUAGE_COLORS[lang]
+            : "#2563EB";
     }
 
     function escapeHtml(str) {
@@ -512,11 +504,11 @@
         const desc80 = truncateTo80(repo.description);
 
         const demoButton = repo.live_demo_url
-            ? `<a href="${escapeHtml(repo.live_demo_url)}" target="_blank" rel="noopener noreferrer" class="cartridge-symbol-btn" title="Live Demo" aria-label="Live Demo">↗</a>`
+            ? `<a href="${escapeHtml(repo.live_demo_url)}" target="_blank" rel="noopener noreferrer" class="cartridge-symbol-btn ui-button ui-button--ghost ui-button--small" title="Live Demo" aria-label="Live Demo">↗</a>`
             : "";
 
         const codeButton = repo.repo_code_url
-            ? `<a href="${escapeHtml(repo.repo_code_url)}" target="_blank" rel="noopener noreferrer" class="cartridge-symbol-btn" title="Source Code" aria-label="Source Code">&lt;/&gt;</a>`
+            ? `<a href="${escapeHtml(repo.repo_code_url)}" target="_blank" rel="noopener noreferrer" class="cartridge-symbol-btn ui-button ui-button--ghost ui-button--small" title="Source Code" aria-label="Source Code">&lt;/&gt;</a>`
             : "";
 
         return `
@@ -570,7 +562,7 @@
 
           <div class="cartridge-clone-bar">
             <code class="cartridge-clone-cmd"><span>&gt;</span>${escapeHtml(repo.git_clone_command)}</code>
-            <button type="button" class="cartridge-copy-btn" data-clone="${escapeHtml(repo.git_clone_command)}">COPY</button>
+            <button type="button" class="cartridge-copy-btn ui-button ui-button--ghost ui-button--small" data-clone="${escapeHtml(repo.git_clone_command)}">COPY</button>
           </div>
         </article>
       `;

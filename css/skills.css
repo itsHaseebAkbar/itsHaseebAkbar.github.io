@@ -27,9 +27,6 @@
     width: 100%;
     padding: .55rem .6rem .55rem .8rem;
     border: 0;
-    border-radius: 0 .3rem .3rem 0;
-    background: transparent;
-    color: var(--text-secondary);
     font: inherit;
     font-size: clamp(.83rem, 1.22vw, .99rem);
     font-weight: 600;
@@ -47,17 +44,9 @@
     color: var(--link);
     text-align: end;
 }
-.skills-cloud-category:hover { color: var(--text-primary); }
-.skills-cloud-category:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
-.skills-cloud-category[aria-pressed="true"]::before {
-    content: "";
-    position: absolute;
-    inset: .28rem auto .28rem 0;
-    width: 2px;
-    background: var(--selected-border);
-}
-.skills-cloud-category[aria-pressed="true"] .skills-category-index { color: var(--link); }
+.skills-cloud-category[aria-pressed="true"] .skills-category-index,
+.skills-cloud-category[aria-pressed="true"] .skills-category-cue { color: var(--white-paper); }
 .skills-cloud-category[aria-pressed="true"] .skills-category-cue { opacity: 1; }
 .skills-cloud-stage {
     position: relative;
@@ -114,8 +103,7 @@
     white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .skills-cloud-category { transition: color 170ms ease; }
-    .skills-category-cue { transition: opacity 170ms ease; }
+        .skills-category-cue { transition: opacity 170ms ease; }
     .skills-cloud-stage.is-visible .skills-geometry-labels li {
         animation: skills-geometry-label 200ms ease-out var(--trace-delay) both;
     }
