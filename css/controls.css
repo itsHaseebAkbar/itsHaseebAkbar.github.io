@@ -1,4 +1,4 @@
-/* Reusable Cobalt & Obsidian controls, ported from the reference HTML. */
+/* Reusable controls in the Midnight & Teal palette. */
 .ui-button {
   display: inline-flex;
   align-items: center;
@@ -22,7 +22,7 @@
 }
 .ui-button--primary:hover { background-color: var(--action-primary-hover); }
 .ui-button--primary:active { background-color: var(--action-primary-pressed); }
-.ui-button--primary:focus-visible { outline-color: var(--white-paper); }
+.ui-button--primary:focus-visible { outline-color: var(--ivory); }
 .ui-button--compact {
   padding: .625rem 1.25rem;
   border-radius: .5rem;
@@ -45,17 +45,17 @@
 }
 .ui-button--tab:hover { color: var(--text-primary); }
 .ui-button--tab:is([aria-pressed="true"], [aria-selected="true"]) {
-  background-color: var(--cobalt);
-  color: var(--text-primary);
+  background-color: var(--selected-bg);
+  color: var(--selected-text);
 }
-.ui-button--tab[aria-pressed="true"]:focus-visible { outline-color: var(--white-paper); }
+.ui-button--tab:is([aria-pressed="true"], [aria-selected="true"]):focus-visible { outline-color: var(--ivory); }
 
 .ui-badge {
-  background-color: var(--cobalt-wash);
-  border: 1px solid var(--cobalt);
+  background-color: var(--teal-15);
+  border: 1px solid var(--teal-60);
   color: var(--text-primary);
 }
-.ui-badge:hover { background-color: var(--cobalt); }
+.ui-badge:hover { background-color: var(--action-primary-bg); color: var(--action-primary-text); }
 
 .ui-swatch {
   display: block;
@@ -70,15 +70,15 @@
   cursor: pointer;
   transition: border-color 300ms, box-shadow 300ms;
 }
-.ui-swatch:hover { border-color: var(--cobalt); }
+.ui-swatch:hover { border-color: var(--teal); }
 .ui-swatch--core {
   padding: 1.5rem;
   border-radius: 1rem;
   border-color: var(--action-secondary-border);
 }
-.ui-swatch--featured { border-color: var(--cobalt); box-shadow: var(--swatch-glow); }
+.ui-swatch--featured { border-color: var(--teal); box-shadow: var(--swatch-glow); }
 .ui-swatch--featured:hover { box-shadow: var(--swatch-hover-glow); }
-.ui-swatch--featured:focus-visible { outline-color: var(--white-paper); }
+.ui-swatch--featured:focus-visible { outline-color: var(--ivory); }
 
 .ui-field {
   width: 100%;
@@ -91,11 +91,11 @@
   transition: border-color 200ms, box-shadow 200ms;
 }
 .ui-field::placeholder { color: var(--input-placeholder); opacity: 1; }
-.ui-field:focus { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt); }
+.ui-field:focus { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
 
 .ui-notice {
   background: var(--page-bg);
-  border: 1px solid var(--cobalt);
+  border: 1px solid var(--teal);
   color: var(--text-primary);
 }
 .ui-notice--toast {

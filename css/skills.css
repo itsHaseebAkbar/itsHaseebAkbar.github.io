@@ -46,7 +46,7 @@
 }
 
 .skills-cloud-category[aria-pressed="true"] .skills-category-index,
-.skills-cloud-category[aria-pressed="true"] .skills-category-cue { color: var(--white-paper); }
+.skills-cloud-category[aria-pressed="true"] .skills-category-cue { color: var(--selected-text); }
 .skills-cloud-category[aria-pressed="true"] .skills-category-cue { opacity: 1; }
 .skills-cloud-stage {
     position: relative;
@@ -86,12 +86,12 @@
 .skills-geometry-fill { fill: none; }
 .skills-geometry-edge {
     fill: none;
-    stroke: var(--white-silver);
+    stroke: var(--ivory-80);
     stroke-width: 1.25;
     stroke-linecap: round;
 }
-.skills-geometry-guide { stroke: var(--black-steel); stroke-dasharray: 2 4; }
-.skills-geometry-node { fill: var(--white-paper); }
+.skills-geometry-guide { stroke: var(--ivory-35); stroke-dasharray: 2 4; }
+.skills-geometry-node { fill: var(--ivory); }
 .skills-visually-hidden {
     position: absolute;
     width: 1px;
@@ -125,12 +125,12 @@
 @keyframes skills-geometry-draw {
     from { stroke-dashoffset: 1; stroke: var(--selected-border); }
     86% { stroke: var(--selected-border); }
-    to { stroke-dashoffset: 0; stroke: var(--white-silver); }
+    to { stroke-dashoffset: 0; stroke: var(--ivory-80); }
 }
 @keyframes skills-geometry-node-arrive {
     from { opacity: 0; fill: var(--selected-border); }
     32% { opacity: 1; fill: var(--selected-border); }
-    to { opacity: 1; fill: var(--white-paper); }
+    to { opacity: 1; fill: var(--ivory); }
 }
 @keyframes skills-geometry-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 760px) {

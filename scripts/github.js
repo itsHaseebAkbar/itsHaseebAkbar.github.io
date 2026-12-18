@@ -102,7 +102,7 @@
     function getLanguageColor(lang) {
         return (lang && Object.hasOwn(GITHUB_LANGUAGE_COLORS, lang))
             ? GITHUB_LANGUAGE_COLORS[lang]
-            : "#2563EB";
+            : "var(--teal)";
     }
 
     function escapeHtml(str) {
@@ -485,13 +485,14 @@
         const last = pts[pts.length - 1];
         ctx.lineTo(last.x, last.y);
 
-        ctx.strokeStyle = color;
+        const palette = getComputedStyle(canvas);
+        ctx.strokeStyle = color === "var(--teal)" ? palette.getPropertyValue("--teal").trim() : color;
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(last.x, last.y, 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = palette.getPropertyValue("--ivory").trim();
         ctx.fill();
     }
 

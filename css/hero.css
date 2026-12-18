@@ -88,7 +88,7 @@
 }
 
 .hero-hud-sep {
-    color: rgb(var(--white-rgb) / 0.22);
+    color: var(--ivory-20);
 }
 
 .hero-loc-item {
@@ -298,9 +298,9 @@
     height: 100%;
     object-fit: contain;
     object-position: bottom center;
-    filter: grayscale(var(--portrait-gray)) drop-shadow(0 18px 40px rgb(var(--black-rgb) / 0.75));
-    -webkit-mask-image: linear-gradient(to bottom, var(--black-void) 84%, transparent 100%);
-    mask-image: linear-gradient(to bottom, var(--black-void) 84%, transparent 100%);
+    filter: grayscale(var(--portrait-gray)) drop-shadow(0 18px 40px var(--midnight-85));
+    -webkit-mask-image: linear-gradient(to bottom, var(--midnight) 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, var(--midnight) 84%, transparent 100%);
     user-select: none;
     pointer-events: none;
 }
@@ -324,7 +324,7 @@
     border-radius: 12px;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
-    box-shadow: 0 16px 36px rgb(var(--black-rgb) / 0.5);
+    box-shadow: 0 16px 36px var(--shadow-ink);
 }
 
 .focus-card-header {
@@ -356,7 +356,7 @@
 .focus-list {
     list-style: none;
     padding-left: 0.65rem;
-    border-left: 1px solid rgb(var(--accent-frost-rgb) / 0.28);
+    border-left: 1px solid var(--ivory-30);
     display: flex;
     flex-direction: column;
     gap: 0.28rem;
@@ -375,7 +375,7 @@
 .focus-bars span {
     width: 6px;
     border-radius: 2px;
-    background: linear-gradient(180deg, var(--accent-frost) 0%, rgb(var(--accent-frost-rgb) / 0.22) 100%);
+    background: linear-gradient(180deg, var(--accent-frost) 0%, var(--ivory-20) 100%);
 }
 
 .focus-bars span:nth-child(1) {
@@ -409,7 +409,7 @@
     border-radius: 12px;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
-    box-shadow: 0 16px 36px rgb(var(--black-rgb) / 0.45);
+    box-shadow: 0 16px 36px var(--shadow-ink);
 }
 
 .quote-mark {
@@ -432,7 +432,7 @@
 .quote-dash {
     width: 14px;
     height: 1px;
-    background: rgb(var(--white-rgb) / 0.25);
+    background: var(--ivory-25);
 }
 /* One-shot hero entrance, coordinated with the page loader. */
 @media (prefers-reduced-motion: no-preference) {
@@ -569,7 +569,7 @@
 
     .hero-btn-lead:hover > :first-child { translate: 3px -3px; }
     .hero-action:not(.hero-btn-lead):hover > :first-child { translate: 2px -2px; rotate: -8deg; }
-    .hero-topic-pill:hover svg { color: var(--white-paper); translate: 0 -2px; rotate: -9deg; }
+    .hero-topic-pill:hover svg { color: currentColor; translate: 0 -2px; rotate: -9deg; }
 
     .hero-focus-card,
     .hero-quote-card {

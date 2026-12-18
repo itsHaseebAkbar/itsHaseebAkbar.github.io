@@ -6,7 +6,7 @@
   min-width: 1280px;
   z-index: 1000;
   height: var(--nav-height);
-  background: color-mix(in srgb, var(--nav-bg) 90%, transparent);
+  background: var(--midnight-90);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--divider);
@@ -63,7 +63,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: rgb(var(--white-rgb) / 75%);
+  color: var(--text-secondary);
   text-decoration: none;
   text-transform: uppercase;
   transition: color 0.2s ease;

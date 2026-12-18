@@ -6,11 +6,10 @@
       --bg-secondary: var(--card-bg);
       --bg-elevated: var(--panel-bg);
       --bg-card: var(--card-bg);
-      --accent-frost: var(--white-paper);
-      --accent-frost-rgb: var(--white-rgb);
+      --accent-frost: var(--ivory);
       --accent-frost-muted: var(--text-secondary);
       --border-glass: var(--card-border);
-      --border-subtle: color-mix(in srgb, var(--divider) 75%, transparent);
+      --border-subtle: var(--ivory-10);
       --accent-primary: var(--action-primary-bg);
       --accent-amber: var(--link);
       --accent-amber-bg: var(--warning-bg);
@@ -29,7 +28,7 @@
     }
 
     /* ==========================================================================
-       RESET & OBSIDIAN ARCHITECTURAL BACKGROUND
+       RESET & SITE BACKGROUND
        ========================================================================== */
     *, *::before, *::after {
       margin: 0;
@@ -108,7 +107,7 @@
     }
 
     .obsidian-card:hover {
-      border-color: var(--cobalt);
+      border-color: var(--teal);
       background-color: var(--bg-elevated);
     }
 
