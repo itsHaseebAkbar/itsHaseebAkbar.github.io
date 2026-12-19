@@ -4,7 +4,7 @@
 .social-rail {
   width: min(100%, var(--max-width));
   margin-inline: auto;
-  padding: 0 var(--viewport-gutter, 2rem) 1.5rem;
+  padding: 0 var(--viewport-gutter, 2rem) var(--section-space);
   color: var(--text-muted);
 }
 

@@ -21,13 +21,13 @@
     position: relative;
     z-index: 3;
     height: 100%;
-    padding-block: 2rem 3.5rem;
+    padding-block: 2rem var(--section-space);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
-/* Top Hero Sub-Header Bar (> HASEEB.EXE _ 」  |  ● ONLINE | 📍 PAKISTAN) */
+/* Top Hero Sub-Header Bar (> HASEEB.EXE _ ?  |  ? ONLINE | ?? PAKISTAN) */
 .hero-top-hud {
     display: flex;
     align-items: center;
@@ -208,7 +208,7 @@
     .hero-action { padding-inline: 1rem; }
 }
 
-/* Bottom Telemetry Specs (BUILD v∞.0 | STATUS Evolving | CPU Overthinking) */
+/* Bottom Telemetry Specs (BUILD v?.0 | STATUS Evolving | CPU Overthinking) */
 .hero-specs-strip {
     display: flex;
     flex-wrap: wrap;
@@ -472,10 +472,29 @@
     #hero-wrapper .hero-typing-bar { animation: none; }
 }
 
+@media (width >= 1280px) {
+    /* The portrait is lifted within the stage. Remove the empty tail
+       without shifting the heading, portrait, or cards above it. */
+    #hero-wrapper {
+        --hero-tail-trim: 2rem;
+        height: calc(760px - var(--hero-tail-trim));
+    }
+    .hero-inner {
+        padding-block-end: calc(var(--section-space) - var(--hero-tail-trim));
+    }
+}
+
 @media (width < 1280px) {
     .hero-stage { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
     .hero-main-title { font-size: clamp(2.5rem, 5.3vw, 4.25rem); }
     .hero-portrait-toggle { max-width: 100%; }
+}
+
+@media (width < 1280px) {
+    /* The inline social row carries the shared bottom inset for Hero. */
+    #section-hero:has(.social-rail:not([hidden])) .hero-inner {
+        padding-block-end: 1.5rem;
+    }
 }
 
 @media (width < 850px) {

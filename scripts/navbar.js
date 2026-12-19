@@ -36,6 +36,7 @@
 
     function paintIndicator() {
         pendingFrame = 0;
+        syncCurrentLink();
         const active = document.activeElement;
         const focused = links.includes(active) && active.matches(':focus-visible') ? active : null;
         const target = focused || hovered || current;
@@ -59,12 +60,17 @@
     }
 
     function syncCurrentLink() {
-        current = links.find(link => link.getAttribute('href') === location.hash) || null;
-        links.forEach(link => {
-            if (link === current) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
+        // The underline follows what's in view. Leave the URL/history to native anchors.
+        const readingLine = (nav.getBoundingClientRect().bottom + document.documentElement.clientHeight) / 2;
+        const section = [...document.querySelectorAll('main > :not(#section-socials, :empty)')].find(panel => {
+            const { top, bottom } = panel.getBoundingClientRect();
+            return top <= readingLine && bottom > readingLine;
         });
-        queueIndicator();
+        const next = links.find(link => link.hash === '#' + section?.id) || null;
+        if (next === current) return;
+        current?.removeAttribute('aria-current');
+        current = next;
+        current?.setAttribute('aria-current', 'location');
     }
 
     links.forEach(link => {
@@ -86,12 +92,15 @@
     canHover.addEventListener('change', clearHover);
     rail.addEventListener('focusin', queueIndicator);
     rail.addEventListener('focusout', queueIndicator);
-    window.addEventListener('hashchange', syncCurrentLink);
+    window.addEventListener('hashchange', queueIndicator);
+    window.addEventListener('scroll', queueIndicator, { passive: true });
+    window.addEventListener('resize', queueIndicator);
+    document.addEventListener('portfolio:ready', queueIndicator);
 
     const layout = new ResizeObserver(queueIndicator);
     layout.observe(rail);
     links.forEach(link => layout.observe(link));
-    syncCurrentLink();
+    queueIndicator();
 
     // Start the one-time entrance once the main loader has lifted.
     const loader = document.getElementById('page-loader');

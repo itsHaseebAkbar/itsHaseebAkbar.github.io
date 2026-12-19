@@ -1,0 +1,88 @@
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.75rem, 7vw, 6.5rem);
+}
+
+.contact-kicker {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1rem;
+    color: var(--link);
+    font: 500 .75rem/1.4 var(--font-mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.contact-kicker span {
+    inline-size: 1.75rem;
+    block-size: 1px;
+    background: currentColor;
+}
+
+#contact-title {
+    color: var(--text-primary);
+    font: 700 clamp(3rem, 8.4vw, 7rem)/.98 var(--font-display);
+    letter-spacing: -.075em;
+}
+
+#contact-title span { color: var(--link); }
+
+.contact-copy {
+    max-inline-size: 42ch;
+    margin-top: 1.1rem;
+    color: var(--text-secondary);
+    font-size: clamp(.95rem, 1.5vw, 1.12rem);
+}
+
+.contact-directory h3 {
+    margin-bottom: .85rem;
+    color: var(--text-muted);
+    font: 500 .75rem/1.4 var(--font-mono);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.contact-links { list-style: none; display: grid; gap: .65rem; }
+.contact-section [hidden] { display: none; }
+
+.contact-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(.55rem, 2vw, 1rem);
+    align-items: center;
+    min-block-size: 3.5rem;
+    padding: .65rem .85rem;
+    border: 1px solid var(--control-border);
+    border-radius: .65rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: border-color 170ms ease, background-color 170ms ease;
+}
+
+.contact-link:is(:hover, :focus-visible) {
+    background-color: var(--surface-low);
+    border-color: var(--link);
+}
+
+.contact-link-number {
+    color: var(--link);
+    font: 500 .72rem/1.2 var(--font-mono);
+}
+
+.contact-link strong, .contact-link small { display: block; }
+.contact-link strong { font-weight: 650; }
+.contact-link small, .contact-status { color: var(--text-secondary); font-size: .83rem; }
+.contact-link-arrow { color: var(--link); transition: transform 170ms ease; }
+.contact-link:is(:hover, :focus-visible) .contact-link-arrow { transform: translate(2px, -2px); }
+
+@media (max-width: 720px) {
+    .contact-layout { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-link, .contact-link-arrow { transition: none; }
+    .contact-link:is(:hover, :focus-visible) .contact-link-arrow { transform: none; }
+}

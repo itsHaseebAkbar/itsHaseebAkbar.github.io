@@ -8,7 +8,7 @@ const PORTFOLIO_SECTIONS = [
     { id: "section-skills", file: "skills.html", css: "css/skills.css", js: "scripts/skills.js", module: false },
     { id: "section-projects", file: "projects.html" },
     { id: "section-experience", file: "experience.html" },
-    { id: "section-contact", file: "contact.html" },
+    { id: "section-contact", file: "contact.html", css: "css/contact.css", js: "scripts/contact.js", module: true },
     { id: "section-footer", file: "footer.html" }
 ];
 
@@ -93,13 +93,23 @@ async function loadSection({ id, file, css, js, module }) {
 // Initialize all sections and remove loading screen
 async function initPortfolio() {
     await Promise.all(PORTFOLIO_SECTIONS.map(loadSection));
+    const hero = document.getElementById("section-hero");
+    const socials = document.getElementById("section-socials");
+    // Keep inline socials with Hero; the desktop rail stays fixed.
+    if (hero?.firstElementChild && socials) hero.append(socials);
     window.initScrollReveals();
     
     const loader = document.getElementById("page-loader");
     requestAnimationFrame(() => {
-        // Shared links may be resolved by the browser before the fragments have loaded.
-        document.querySelector("main > :target:not(:empty)")?.scrollIntoView({ behavior: "instant" });
+        // Resolve explicit shared links after the fragments have loaded.
+        const target = document.querySelector("main > :target:not(:empty), #section-footer:target:not(:empty)");
+        if (target) {
+            const root = document.documentElement;
+            const navOffset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+            window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - navOffset, behavior: "instant" });
+        }
         loader?.classList.add("hidden");
+        document.dispatchEvent(new Event("portfolio:ready"));
         document.getElementById("hero-wrapper")?.classList.add("hero-enter");
     });
 }

@@ -2,6 +2,8 @@
     position: relative;
     width: 100%;
     padding: var(--section-padding, 3.5rem 2rem);
+    padding-block-end: calc(var(--section-space) - var(--vault-slider-inset));
+    --vault-slider-inset: 4px;
     color: var(--text-primary);
     font-family: var(--font-sans, 'Inter', sans-serif);
     overflow: hidden;
@@ -193,6 +195,11 @@
     margin-bottom: 0.85rem;
 }
 
+/* A single page has no navigation; don't reserve an empty scroll stop for it. */
+.vault-pagination-bar:has(.vault-dots:empty) {
+    display: none;
+}
+
 .vault-dots {
     display: inline-flex;
     align-items: center;
@@ -220,7 +227,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    padding: 4px 0;
+    padding: var(--vault-slider-inset) 0;
 }
 
 .vault-slider-track {
@@ -235,7 +242,6 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, auto);
     gap: 1.25rem;
 }
 
@@ -524,10 +530,15 @@
     }
 }
 
+/* Tighten only the Vault's internal gaps on short desktop screens. */
+@media (width >= 1050px) and (height < 860px) {
+    .vault-heading-wrap,
+    .vault-stats-dashboard { margin-bottom: 1.25rem; }
+}
+
 @media (width < 1050px) {
     .vault-slide-page {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: none;
     }
 }
 
