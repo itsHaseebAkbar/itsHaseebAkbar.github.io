@@ -3,6 +3,7 @@
     color: var(--text-primary);
     font-family: var(--font-sans, sans-serif);
 }
+.skills-cloud-left .portfolio-folio { margin-block-end: .5rem; }
 #skills-cloud-title {
     margin: 0 0 1.3rem;
     color: var(--text-primary);
@@ -19,7 +20,7 @@
 .skills-cloud-category {
     position: relative;
     display: grid;
-    grid-template-columns: 2.05rem minmax(0, 1fr) 1rem;
+    grid-template-columns: minmax(0, 1fr) 1rem;
     align-items: center;
     gap: .45rem;
     min-height: 44px;
@@ -33,23 +34,38 @@
     text-align: start;
     cursor: pointer;
 }
-.skills-category-index {
-    color: var(--text-muted);
-    font: 500 .7rem/1 var(--font-mono, monospace);
-    letter-spacing: .06em;
-}
 .skills-category-cue {
     opacity: 0;
     color: var(--link);
     text-align: end;
 }
 
-.skills-cloud-category[aria-pressed="true"] .skills-category-index,
 .skills-cloud-category[aria-pressed="true"] .skills-category-cue { color: var(--selected-text); }
 .skills-cloud-category[aria-pressed="true"] .skills-category-cue { opacity: 1; }
 .skills-cloud-stage {
     position: relative;
     min-width: 0;
+}
+/* Small registration marks frame the drawing without adding a section background. */
+.skills-cloud-stage::after {
+    --mark: 10px;
+    content: "";
+    position: absolute;
+    inset: 2px 1px;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--divider), var(--divider)) top left / var(--mark) 1px,
+        linear-gradient(var(--divider), var(--divider)) top right / var(--mark) 1px,
+        linear-gradient(var(--divider), var(--divider)) bottom left / var(--mark) 1px,
+        linear-gradient(var(--divider), var(--divider)) bottom right / var(--mark) 1px,
+        linear-gradient(var(--divider), var(--divider)) top left / 1px var(--mark),
+        linear-gradient(var(--divider), var(--divider)) top right / 1px var(--mark),
+        linear-gradient(var(--divider), var(--divider)) bottom left / 1px var(--mark),
+        linear-gradient(var(--divider), var(--divider)) bottom right / 1px var(--mark);
+    background-repeat: no-repeat;
+}
+@media (width < 760px) {
+    .skills-cloud-stage::after { --mark: 6px; }
 }
 .skills-geometry, .skills-geometry-labels {
     position: absolute;

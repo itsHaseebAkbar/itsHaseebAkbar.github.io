@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../">
+  <title>About | Haseeb Akbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portfolio-route.css">
+</head>
+<body data-portfolio-entry>
+  <noscript><p>This portfolio page needs JavaScript. <a href="./">Portfolio home</a>.</p></noscript>
+<template data-portfolio-content="section-hero">
+<section id="hero-wrapper" aria-labelledby="hero-title">
+  <div class="home-grid">
+    <div class="home-intro">
+      <h1 id="hero-title">One brain.<br><span>Too many worlds.</span></h1>
+      <p class="home-intro-copy">I build tools, follow economic questions, and borrow ideas from games. This is where they meet.</p>
+      <div class="home-actions">
+        <a href="#section-github" class="ui-button ui-button--primary ui-button--compact">View Projects <span aria-hidden="true">↗</span></a>
+        <a href="#section-skills" class="ui-button ui-button--ghost">Explore My World <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <figure class="home-portrait">
+      <button class="home-portrait-control" type="button" aria-pressed="false" aria-label="Full color for Haseeb's portrait" aria-describedby="home-portrait-hint">
+        <span class="home-portrait-mat">
+          <img class="home-portrait-image" src="assets/pic.png" alt="Haseeb Akbar" decoding="async">
+        </span>
+        <span class="home-portrait-mode" aria-hidden="true">
+          <span class="home-mode-mono">Monochrome</span><span class="home-mode-color">Full color</span>
+        </span>
+      </button>
+      <figcaption id="home-portrait-hint">Select the portrait to switch between black and white and color.</figcaption>
+    </figure>
+  </div>
+
+  <div class="home-lenses">
+    <div class="home-lens-picker">
+      <p class="home-lens-label" id="home-lens-label">Choose a lens</p>
+      <div class="home-lens-buttons" role="group" aria-labelledby="home-lens-label">
+        <button type="button" aria-pressed="true" data-home-lens="economics">Economics</button>
+        <button type="button" aria-pressed="false" data-home-lens="technology">Technology</button>
+        <button type="button" aria-pressed="false" data-home-lens="gaming">Gaming</button>
+        <button type="button" aria-pressed="false" data-home-lens="ideas">Ideas</button>
+        <button type="button" aria-pressed="false" data-home-lens="creativity">Creativity</button>
+      </div>
+    </div>
+    <div class="home-lens-reading" aria-live="polite" aria-atomic="true">
+      <p data-home-reading="economics">How do the rules of a system change the choices people make?</p>
+      <p data-home-reading="technology" hidden>Which awkward task could a small tool make simpler?</p>
+      <p data-home-reading="gaming" hidden>What makes a game feel fair, even when you lose?</p>
+      <p data-home-reading="ideas" hidden>What changes if we question the assumption everyone starts with?</p>
+      <p data-home-reading="creativity" hidden>What happens when you take an idea from one world and try it in another?</p>
+    </div>
+  </div>
+</section>
+</template>
+  <script src="scripts/main.js"></script>
+  <script type="module" src="scripts/desktop.js"></script>
+</body>
+</html>

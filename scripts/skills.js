@@ -381,7 +381,6 @@
 
     TOPICS.forEach((topic, i) => {
         const button = document.createElement("button");
-        const number = document.createElement("span");
         const text = document.createElement("span");
         const cue = document.createElement("span");
         button.className = "skills-cloud-category ui-button ui-button--tab";
@@ -389,14 +388,11 @@
         button.type = "button";
         button.setAttribute("aria-pressed", "false");
         button.setAttribute("aria-controls", "skills-cloud-stage");
-        number.className = "skills-category-index";
-        number.textContent = String(i + 1).padStart(2, "0");
-        number.setAttribute("aria-hidden", "true");
         text.textContent = topic.name;
         cue.className = "skills-category-cue";
         cue.textContent = "\u2197";
         cue.setAttribute("aria-hidden", "true");
-        button.append(number, text, cue);
+        button.append(text, cue);
         button.addEventListener("click", () => select(i, true));
         buttons.push(button);
         categories.append(button);

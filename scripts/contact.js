@@ -21,10 +21,9 @@ async function renderContact() {
         const featured = priority.map(id => byId.get(id)).filter(Boolean);
         const other = profiles.filter(profile => !Object.hasOwn(routes, profile.id));
 
-        [...featured, ...other].forEach(({ id, label, href }, index) => {
+        [...featured, ...other].forEach(({ id, label, href }) => {
             const item = document.createElement("li");
             const link = document.createElement("a");
-            const number = document.createElement("span");
             const content = document.createElement("span");
             const title = document.createElement("strong");
             const description = document.createElement("small");
@@ -32,9 +31,6 @@ async function renderContact() {
 
             link.className = "contact-link";
             link.href = href;
-            number.className = "contact-link-number";
-            number.setAttribute("aria-hidden", "true");
-            number.textContent = String(index + 1).padStart(2, "0");
             title.textContent = label;
             description.textContent = Object.hasOwn(routes, id) ? routes[id] : "Open profile";
             arrow.className = "contact-link-arrow";
@@ -42,7 +38,7 @@ async function renderContact() {
             arrow.textContent = "↗";
 
             content.append(title, description);
-            link.append(number, content, arrow);
+            link.append(content, arrow);
             item.append(link);
             list.append(item);
         });

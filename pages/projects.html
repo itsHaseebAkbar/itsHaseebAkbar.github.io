@@ -1,11 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="../">
+  <title>Projects | Haseeb Akbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portfolio-route.css">
+</head>
+<body data-portfolio-entry>
+  <noscript><p>This portfolio page needs JavaScript. <a href="./">Portfolio home</a>.</p></noscript>
+<template data-portfolio-content="section-github">
 <!-- =========================================================
      SECTION: GITHUB PROJECTS & EXPERIMENTS
      Data Source: ./github/repos-data.json (Synced via GitHub Actions)
      ========================================================= -->
-<section id="gh-vault-section">
+<section id="gh-vault-section" aria-labelledby="workbench-title">
   <div class="vault-container">
     <div class="vault-heading-wrap">
-      <h2 class="vault-title">Github Projects and <span>Experiments</span></h2>
+      <h2 class="vault-title portfolio-section-heading" id="workbench-title">Projects &amp; Experiments</h2>
     </div>
 
     <!-- Overall Real-Time Stats Dashboard -->
@@ -76,3 +91,8 @@
     </div>
   </div>
 </section>
+</template>
+  <script src="scripts/main.js"></script>
+  <script type="module" src="scripts/desktop.js"></script>
+</body>
+</html>

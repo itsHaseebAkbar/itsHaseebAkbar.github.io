@@ -22,7 +22,6 @@
       --font-mono: 'JetBrains Mono', monospace;
 
       /* Layout Metrics */
-      --nav-height: 68px;
       --section-space: 3.5rem;
       --section-padding: var(--section-space) 2rem;
       --max-width: 1200px;
@@ -43,7 +42,6 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: var(--nav-height);
       background-color: var(--bg-primary);
       color: var(--text-primary);
       font-family: var(--font-sans);
@@ -63,15 +61,6 @@
     /* ==========================================================================
        SHARED UTILITY CLASSES FOR ALL SECTION FILES
        ========================================================================== */
-    main {
-      padding-top: var(--nav-height);
-    }
-
-    /* Give an anchored final section enough scroll range without changing its padding. */
-    main > :target:not(:empty):not(:has(~ :not(:empty))) {
-      min-height: calc(100dvh - var(--nav-height));
-    }
-
     .section-container {
       width: var(--max-width);
       max-width: var(--max-width);
@@ -126,19 +115,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent-emerald);
-    }
-
-    /* Universal Scroll-Reveal Transition Class */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     /* ==========================================================================

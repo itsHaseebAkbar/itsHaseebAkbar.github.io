@@ -17,6 +17,11 @@
   <link rel="stylesheet" href="css/colors.css" />
   <link rel="stylesheet" href="css/global.css" />
   <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/folio.css" />
+  <link rel="stylesheet" href="css/desktop.css" />
+  <link rel="stylesheet" href="css/desktop-windows.css" />
+  <link rel="stylesheet" href="css/desktop-taskbar.css" />
+  <link rel="stylesheet" href="css/desktop-screen.css" />
   
 </head>
 
@@ -28,26 +33,73 @@
     <span class="loader-label">Initializing System</span>
   </div>
   
-  <!-- Navigation Section  -->
-  <header id="section-navbar"></header>
-
-  <!-- Main Portfolio Sections (Loaded in order from root directory) -->
-  <main>
-    <div id="section-hero"></div>
-    <div id="section-socials"></div>
-    <div id="section-github"></div>
-    <div id="section-about"></div>
-    <div id="section-skills"></div>
-    <div id="section-projects"></div>
-    <div id="section-experience"></div>
-    <div id="section-contact"></div>
-  </main>
-
-  <!-- Footer Section (footer.html) -->
-  <footer id="section-footer"></footer>
+  <!-- Shared desktop shell -->
+  <section id="portfolio-desktop" aria-label="Portfolio desktop" hidden>
+    <div class="desktop-shell">
+      <header class="desktop-header">
+        <a class="desktop-brand" href="./" data-desktop-home><span aria-hidden="true"></span> Haseeb Akbar</a>
+        <div id="desktop-socials"></div>
+      </header>
+      <main class="desktop-screen" aria-label="Main screen"></main>
+      <p class="desktop-screen-status" role="status"></p>
+    </div>
+    <div class="desktop-edge-slot" data-desktop-taskbar-slot>
+      <footer class="desktop-footer">
+        <p class="desktop-meta">Pakistan <span aria-hidden="true">/</span> <time data-desktop-clock></time></p>
+        <div class="desktop-taskbar-slot">
+          <nav class="desktop-taskbar" aria-label="Desktop taskbar">
+            <a href="./" data-desktop-home aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg >
+              <span>Desktop</span>
+            </a>
+            <a href="pages/about.html" data-desktop-page="#section-hero">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"></path></svg >
+              <span>About</span>
+            </a>
+            <a href="pages/projects.html" data-desktop-page="#section-github">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg >
+              <span>Projects</span>
+            </a>
+            <a href="pages/skills.html" data-desktop-page="#section-skills">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3 3 19h18zM12 3v16M3 19l9-7 9 7"></path></svg >
+              <span>Skills</span>
+            </a>
+            <a href="pages/contact.html" data-desktop-page="#section-contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4zM4 6l8 7 8-7"></path></svg >
+              <span>Contact</span>
+            </a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+    <template id="desktop-note-display">
+      <article class="desktop-note">
+        <p class="desktop-meta">Pinned note</p>
+        <h2>Resolution isn't density.</h2>
+        <p>Resolution sets how many pixels the display renders. Density changes how Android scales interface elements. The Android Resolution and DPI Changer exposes both controls.</p>
+        <ul><li><strong>Resolution:</strong> change the number of rendered pixels.</li><li><strong>Density:</strong> change how large Android draws the interface.</li></ul>
+        <div class="desktop-note-links">
+          <a href="https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer">Open source ↗</a>
+          <a href="#section-github" data-desktop-open>See all projects →</a>
+        </div>
+      </article>
+    </template>
+    <template id="desktop-note-download">
+      <article class="desktop-note">
+        <p class="desktop-meta">Pinned note</p>
+        <h2>A download you can interrupt.</h2>
+        <p>Internet Downloader is a Python utility that takes a batch of links. Progress, pause, and cancel let you see what it's doing and decide what should happen next.</p>
+        <div class="desktop-note-links">
+          <a href="https://github.com/itsHaseebAkbar/Internet-Downloader">Open source ↗</a>
+          <a href="#section-github" data-desktop-open>See all projects →</a>
+        </div>
+      </article>
+    </template>
+  </section>
 
   <!-- Loading javascript -->
   <script src="scripts/main.js"></script>
+  <script type="module" src="scripts/desktop.js"></script>
 
 </body>
 

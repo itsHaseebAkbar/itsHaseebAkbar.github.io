@@ -1,0 +1,63 @@
+/* The header and tray frame a single, independently scrollable section. */
+html.portfolio-desktop-mode, html.portfolio-desktop-mode body { overflow: hidden; }
+html.portfolio-desktop-mode #portfolio-desktop:not([hidden]) {
+  --desktop-side-gutter: clamp(2rem, 6.8vw, 6.2rem);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: 100dvh;
+  background: var(--page-bg);
+}
+#portfolio-desktop .desktop-shell {
+  inline-size: 100%;
+  max-inline-size: none;
+  min-block-size: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+}
+#portfolio-desktop .desktop-header {
+  padding: clamp(.9rem, 2.5vw, 2rem) var(--desktop-side-gutter);
+}
+#portfolio-desktop .desktop-edge-slot { position: static; }
+#portfolio-desktop .desktop-footer { padding-inline: var(--desktop-side-gutter); }
+#portfolio-desktop .desktop-screen {
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  padding: 0;
+}
+#portfolio-desktop .desktop-screen-panel {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+#portfolio-desktop .desktop-screen-panel[hidden] { display: none; }
+#portfolio-desktop .desktop-screen-panel:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+#portfolio-desktop .desktop-screen-content {
+  position: relative;
+  inset: auto;
+  flex: none;
+  inline-size: calc(100% - var(--desktop-side-gutter) - var(--desktop-side-gutter));
+  max-block-size: none;
+  overflow: visible;
+  margin: auto;
+  border: 0;
+  border-radius: 0;
+  background: var(--page-bg);
+}
+/* The screen frame owns the horizontal inset. Keep module block padding as-is. */
+#portfolio-desktop .desktop-screen-content :is(.section-container, .vault-container) {
+  padding-inline: 0;
+}
+#portfolio-desktop .desktop-screen-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

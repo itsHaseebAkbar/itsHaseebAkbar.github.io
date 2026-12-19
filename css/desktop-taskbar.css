@@ -1,0 +1,90 @@
+/* Full-width screen tray. The content frame stays centered above it. */
+html.portfolio-desktop-mode #portfolio-desktop {
+  min-block-size: 100dvh;
+  background: var(--page-bg);
+}
+.desktop-edge-slot { position: fixed; inset: auto 0 0; z-index: 30; }
+.desktop-footer {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: .2rem .8rem;
+  inline-size: 100%;
+  padding: .35rem clamp(1rem, 3.4vw, 3.1rem) calc(.35rem + env(safe-area-inset-bottom, 0px));
+  background: var(--surface-low);
+  border-top: 1px solid var(--card-border);
+}
+.desktop-taskbar {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: .26rem;
+  max-width: 100%;
+}
+.desktop-taskbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: .32rem .65rem .45rem;
+  border-radius: .35rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font: 500 .72rem/1.15 var(--font-mono);
+}
+.desktop-taskbar a svg { inline-size: 15px; block-size: 15px; flex: none; }
+.desktop-taskbar a:not([aria-current="page"]):hover { background: var(--surface-raised); color: var(--text-primary); }
+.desktop-taskbar a[aria-current="page"] { color: var(--nav-current); }
+dialog.desktop-window[open] {
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  inset: 0;
+  margin: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+  animation: none;
+}
+.desktop-window-frame {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  align-self: center;
+  justify-self: center;
+  width: min(71rem, calc(100% - 2rem));
+  max-height: calc(100% - 1.5rem);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: .85rem;
+  background: var(--panel-bg);
+}
+.desktop-window[data-pane="section-hero"] .desktop-window-frame { width: min(61rem, calc(100% - 2rem)); }
+.desktop-window[data-pane="section-contact"] .desktop-window-frame { width: min(46rem, calc(100% - 2rem)); }
+.desktop-window[data-note] .desktop-window-frame { width: min(42rem, calc(100% - 2rem)); }
+.desktop-window-bar { grid-template-columns: minmax(0,1fr) auto; }
+.desktop-window-bar form { grid-column: 2; grid-row: 1; }
+.desktop-window-body { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .desktop-window[open] .desktop-window-frame { animation: desktop-window-arrive 220ms cubic-bezier(.22,.61,.36,1) both; }
+}
+@media (width < 760px) {
+  .desktop-footer { grid-template-columns: minmax(0,1fr) auto; }
+  .desktop-taskbar-slot { grid-row: 1; grid-column: 1 / -1; }
+  .desktop-footer > .desktop-meta { grid-row: 2; }
+}
+@media (width < 580px) {
+  .desktop-window .desktop-window-frame { width: calc(100% - .65rem); max-height: calc(100% - .65rem); }
+  .desktop-window[data-pane] .desktop-window-frame, .desktop-window[data-note] .desktop-window-frame { width: calc(100% - .65rem); }
+  .desktop-taskbar { justify-content: space-between; gap: .14rem; }
+  .desktop-taskbar a { flex-direction: column; gap: .2rem; font-size: .63rem; padding-inline: .35rem; }
+}
+@media (forced-colors: active) {
+  .desktop-taskbar a[aria-current="page"] { outline: 1px solid Highlight; outline-offset: -2px; }
+}

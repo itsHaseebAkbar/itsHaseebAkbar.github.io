@@ -1,9 +1,9 @@
-/* Midnight & Teal: exact foundations and opacity layers from the reference HTML. */
+/* Void Black, Ivory, and Teal: shared foundations and opacity layers. */
 :root {
-  --midnight: #011627;
-  --midnight-rgb: 1 22 39;
-  --midnight-85: rgb(var(--midnight-rgb) / 85%);
-  --midnight-90: rgb(var(--midnight-rgb) / 90%);
+  --void-black: #000000;
+  --void-black-rgb: 0 0 0;
+  --void-black-85: rgb(var(--void-black-rgb) / 85%);
+  --void-black-90: rgb(var(--void-black-rgb) / 90%);
 
   --ivory: #FDFFFC;
   --ivory-rgb: 253 255 252;
@@ -39,16 +39,17 @@
   --teal-90: rgb(var(--teal-rgb) / 90%);
 
   /* Semantic roles for the existing portfolio components. */
-  --surface-low: color-mix(in srgb, var(--ivory) 5%, var(--midnight));
-  --surface-raised: color-mix(in srgb, var(--ivory) 10%, var(--midnight));
-  --surface-high: color-mix(in srgb, var(--ivory) 15%, var(--midnight));
-  --teal-pressed: color-mix(in srgb, var(--teal) 85%, var(--midnight));
+  --surface-low: color-mix(in srgb, var(--ivory) 5%, var(--void-black));
+  --surface-raised: color-mix(in srgb, var(--ivory) 10%, var(--void-black));
+  --surface-high: color-mix(in srgb, var(--ivory) 15%, var(--void-black));
+  /* Preserve the original pressed Teal shade independently of the page background. */
+  --teal-pressed: rgb(39.25 169.9 160.55);
 
-  --page-bg: var(--midnight);
-  --nav-bg: var(--midnight);
-  --card-bg: var(--midnight);
+  --page-bg: var(--void-black);
+  --nav-bg: var(--void-black);
+  --card-bg: var(--void-black);
   --card-border: var(--ivory-20);
-  --panel-bg: var(--midnight);
+  --panel-bg: var(--void-black);
   --menu-bg: var(--panel-bg);
   --surface-hover: var(--surface-high);
   --divider: var(--ivory-15);
@@ -64,20 +65,20 @@
   --action-primary-bg: var(--teal);
   --action-primary-hover: var(--teal-90);
   --action-primary-pressed: var(--teal-pressed);
-  --action-primary-text: var(--midnight);
+  --action-primary-text: var(--void-black);
   --action-outline: var(--teal);
   --action-outline-hover-bg: var(--teal-15);
-  --action-secondary-bg: var(--midnight);
+  --action-secondary-bg: var(--void-black);
   --action-secondary-text: var(--text-primary);
   --action-secondary-border: var(--ivory-25);
   --action-secondary-hover-bg: var(--surface-hover);
   --focus-ring: var(--teal);
   --focus-gap: var(--page-bg);
   --selected-bg: var(--teal);
-  --selected-text: var(--midnight);
+  --selected-text: var(--void-black);
   --selected-border: var(--teal);
   --selection-bg: var(--teal);
-  --selection-text: var(--midnight);
+  --selection-text: var(--void-black);
   --disabled-bg: var(--surface-high);
   --disabled-text: var(--text-muted);
   --disabled-border: var(--divider);
@@ -90,8 +91,8 @@
   --table-row-hover: var(--surface-hover);
   --skeleton-base: var(--panel-bg);
   --skeleton-highlight: var(--surface-hover);
-  --overlay-scrim: var(--midnight-85);
-  --shadow-ink: var(--midnight-85);
+  --overlay-scrim: var(--void-black-85);
+  --shadow-ink: var(--void-black-85);
   --info-bg: var(--page-bg);
   --info-text: var(--ivory);
   --info-border: var(--control-border);
@@ -106,7 +107,7 @@
   --error-border: var(--teal);
   --danger-action-bg: var(--teal);
   --danger-action-hover: var(--teal-90);
-  --danger-action-text: var(--midnight);
+  --danger-action-text: var(--void-black);
   --accent-glow: var(--teal-12);
   --soft-glow: var(--teal-25);
   --cta-glow: 0 0 25px var(--teal-40);
@@ -115,7 +116,7 @@
   --swatch-glow: 0 0 20px var(--teal-18);
   --swatch-hover-glow: 0 0 20px var(--teal-20);
   --highlight-bg: var(--teal);
-  --highlight-text: var(--midnight);
+  --highlight-text: var(--void-black);
   --highlight-detail: var(--teal);
   --data-1: var(--teal);
   --data-2: var(--ivory);

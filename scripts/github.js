@@ -701,7 +701,9 @@
                 const hoveredCard = e.target.closest(".repo-cartridge");
                 if (!hoveredCard) return;
 
-                const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+                const vertical = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
+                if (vertical && document.documentElement.classList.contains("portfolio-desktop-mode")) return;
+                const delta = vertical ? e.deltaY : e.deltaX;
                 if (Math.abs(delta) < 8) return;
 
                 if (delta > 0 && currentSlide < totalSlides - 1) {
