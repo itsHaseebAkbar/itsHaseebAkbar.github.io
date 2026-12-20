@@ -189,3 +189,19 @@
     outline-color: Highlight;
   }
 }
+
+/* Pointer hover changes the foreground only; focus remains a separate state. */
+:where(#portfolio-desktop) :where(a[href],button:not(:disabled),summary):hover { color: var(--link); }
+@media (prefers-reduced-motion: no-preference) {
+  #portfolio-desktop :where(a[href],button,summary) { transition: color .2s ease; }
+  #portfolio-desktop :where(.contact-link-arrow) { transition: color .2s ease; }
+}
+
+/* Signature accents: keep the headline readable and tint only the detail. */
+.heading-dot { color: var(--teal); }
+.heading-ink {
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-decoration-thickness: .035em;
+  text-underline-offset: .14em;
+}

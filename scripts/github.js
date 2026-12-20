@@ -1,11 +1,10 @@
+import { activationPoint, playDust } from "./desktop-dust.js";
+
 (function () {
     // Files inside the github/ folder
     const URLS_FILE = "./github/urls.json";
     const DATA_FILE = "./github/repos-data.json";
     const MANIFEST_FILE = "./github/index.json"; // Optional extra JSON/JS file registry
-    const REALTIME_POLL_MS = 15000;
-    const CARDS_PER_SLIDE = 6;
-    const CACHE_KEY = "gh_vault_realtime_cache_v3";
 
     // Future-Proof GitHub Linguist Color Registry
     const GITHUB_LANGUAGE_COLORS = {
@@ -114,13 +113,6 @@
             .replace(/'/g, "&#39;");
     }
 
-    function truncateTo80(desc) {
-        const clean = String(desc ?? "").trim();
-        if (!clean) return "";
-        if (clean.length <= 80) return clean;
-        return clean.slice(0, 80).trimEnd() + "...";
-    }
-
     function formatRelativeUnits(isoDate) {
         if (!isoDate) return "0 minutes ago";
         const diffMs = Math.max(0, Date.now() - new Date(isoDate).getTime());
@@ -148,27 +140,66 @@
         return `${val.toLocaleString()} KB`;
     }
 
-    function getMonogram(lang, name) {
-        const src = (lang || name || "GH").replace(/[^a-zA-Z0-9+#]/g, "");
-        return (src.slice(0, 2) || "GH").toUpperCase();
-    }
 
     function parseRepoSlug(rawUrl) {
-        const cleaned = String(rawUrl || "").trim().replace(/\.git$/i, "").replace(/\/+$/, "");
-        const match = cleaned.match(/github\.com\/([^/]+)\/([^/]+)/i);
-        if (!match) return null;
-        return {
-            owner: match[1],
-            repo: match[2],
-            key: `${match[1]}/${match[2]}`.toLowerCase(),
-            url: `https://github.com/${match[1]}/${match[2]}`
-        };
+        try {
+            const u = new URL(String(rawUrl || "").trim());
+            if (u.protocol !== "https:" || u.host !== "github.com" || u.username || u.password) return null;
+            const match = u.pathname.match(/^\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-]+)\/?$/);
+            if (!match) return null;
+            const owner = match[1], repo = match[2].replace(/\.git$/i, "");
+            if (!repo || repo === "." || repo === "..") return null;
+            return { owner, repo, key: (owner + "/" + repo).toLowerCase(), url: "https://github.com/" + owner + "/" + repo };
+        } catch (_) { return null; }
+    }
+    function defaultPagesUrl(parsed) {
+        const host = parsed.owner.toLowerCase() + ".github.io";
+        return "https://" + host + "/" + (parsed.repo.toLowerCase() === host ? "" : encodeURIComponent(parsed.repo) + "/");
+    }
+
+    function httpsPagesUrl(value) {
+        if (typeof value !== "string" || !value.trim()) return "";
+        try {
+            const url = new URL(value);
+            return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+        } catch (_) { return ""; }
+    }
+
+    function pagesUrlForEntry(raw, parsed) {
+        if (!parsed || raw.has_pages === false) return "";
+        const saved = httpsPagesUrl(raw.github_pages_url);
+        if (saved) return saved;
+        const standard = defaultPagesUrl(parsed);
+        if (raw.has_pages === true) return standard;
+        // Older snapshots only stored the repository homepage; accept the exact Pages path.
+        const homepage = httpsPagesUrl(raw.live_demo_url || raw.homepage);
+        return homepage.replace(/\/$/, "") === standard.replace(/\/$/, "") ? standard : "";
+    }
+
+    function publicMediaUrl(value, useRawImage = false) {
+        if (typeof value !== "string" || !value.trim()) return "";
+        try {
+            const base = document.baseURI;
+            const url = new URL(value.trim(), base);
+            if ((url.protocol !== "https:" && !(url.protocol === "http:" && url.origin === new URL(base).origin)) ||
+                url.username || url.password) return "";
+            const blob = useRawImage && url.hostname === "github.com" &&
+                url.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
+            return blob ? "https://raw.githubusercontent.com/" + blob.slice(1).join("/") : url.href;
+        } catch (_) { return ""; }
+    }
+
+    function configuredImages(value) {
+        if (!Array.isArray(value)) return [];
+        return value.flatMap(item => {
+            const src = publicMediaUrl(typeof item === "string" ? item : item?.src, true);
+            if (!src) return [];
+            const alt = typeof item?.alt === "string" ? item.alt.trim() : "";
+            return [{ src, alt, source: publicMediaUrl(item?.source) }];
+        });
     }
 
     let currentRepos = [];
-    let currentSlide = 0;
-    let totalSlides = 1;
-    let wheelLock = false;
 
     function normalizeRepoEntry(raw) {
         const stats = raw.stats || {};
@@ -194,6 +225,7 @@
             description: raw.description || "",
             repo_code_url: repoUrl,
             live_demo_url: raw.live_demo_url || raw.homepage || "",
+            github_pages_url: pagesUrlForEntry(raw, parseRepoSlug(repoUrl)),
             primary_language: primaryLang,
             languages: languagesList,
             languages_breakdown: raw.languages_breakdown || null,
@@ -220,6 +252,7 @@
     async function readGithubFolderSources() {
         const urlSet = new Map();
         const preloadedMap = new Map();
+        const mediaByRepo = new Map();
 
         const addUrl = (u) => {
             const parsed = parseRepoSlug(u);
@@ -238,13 +271,23 @@
             }
         };
 
+        const addConfigured = item => {
+            if (typeof item === "string") return addUrl(item);
+            if (!item || typeof item !== "object") return;
+            const parsed = parseRepoSlug(item.repo_code_url || item.html_url || item.url ||
+                (item.full_name ? "https://github.com/" + item.full_name : ""));
+            if (!parsed) return;
+            addUrl(parsed.url);
+            if (Object.keys(item).some(key => !["url", "repo_code_url", "html_url", "full_name", "images"].includes(key))) {
+                addRepoObj(item);
+            }
+            mediaByRepo.set(parsed.key, configuredImages(item.images));
+        };
+
         // 1. Read ./github/urls.json
         const urlsPayload = await fetchJsonSafe(URLS_FILE);
-        if (Array.isArray(urlsPayload)) {
-            urlsPayload.forEach((item) => (typeof item === "string" ? addUrl(item) : addRepoObj(item)));
-        } else if (urlsPayload && Array.isArray(urlsPayload.urls)) {
-            urlsPayload.urls.forEach(addUrl);
-        }
+        const configured = Array.isArray(urlsPayload) ? urlsPayload : urlsPayload?.urls;
+        if (Array.isArray(configured)) configured.forEach(addConfigured);
 
         // 2. Read ./github/repos-data.json
         const dataPayload = await fetchJsonSafe(DATA_FILE);
@@ -288,12 +331,13 @@
 
         return {
             entries: Array.from(urlSet.values()),
-            preloadedMap
+            preloadedMap,
+            mediaByRepo
         };
     }
 
     // Real-time live GitHub lookup for each registered URL (CORS-safe simple GET)
-    async function fetchLiveRepoEntry(parsed, fallbackEntry) {
+    async function fetchLiveRepoEntry(parsed, fallbackEntry, markLimited) {
         const bust = Date.now();
         try {
             const [repoRes, langRes] = await Promise.all([
@@ -305,6 +349,7 @@
                 })
             ]);
 
+            if ([403, 429].includes(repoRes.status) || [403, 429].includes(langRes.status)) markLimited();
             if (!repoRes.ok) {
                 return fallbackEntry || null;
             }
@@ -328,6 +373,8 @@
                 description: repoData.description || (fallbackEntry ? fallbackEntry.description : ""),
                 repo_code_url: repoData.html_url,
                 live_demo_url: repoData.homepage || (fallbackEntry ? fallbackEntry.live_demo_url : ""),
+                has_pages: repoData.has_pages,
+                github_pages_url: fallbackEntry?.github_pages_url,
                 primary_language: repoData.language || (fallbackEntry ? fallbackEntry.primary_language : null),
                 languages: Object.keys(langMap).length ? Object.keys(langMap) : (fallbackEntry ? fallbackEntry.languages : []),
                 languages_breakdown: Object.keys(breakdown).length ? breakdown : (fallbackEntry ? fallbackEntry.languages_breakdown : null),
@@ -357,13 +404,13 @@
         const langLegendEl = document.getElementById("gh-vault-lang-legend");
 
         if (!repos.length) {
-            totalReposEl.textContent = "00";
-            activeReposEl.textContent = "No URLs found in github/urls.json";
-            totalStarsEl.textContent = "00";
+            totalReposEl.textContent = String(currentRepos.length);
+            activeReposEl.textContent = "";
+            totalStarsEl.textContent = "\u2014";
             topStarredEl.textContent = "—";
-            totalLangsEl.textContent = "00";
+            totalLangsEl.textContent = "\u2014";
             primaryLangEl.textContent = "—";
-            codeWeightEl.textContent = "0 KB";
+            codeWeightEl.textContent = "\u2014";
             latestPushEl.textContent = "—";
             langBarEl.innerHTML = "";
             langLegendEl.innerHTML = `<span class="vault-legend-item">No language data available</span>`;
@@ -400,20 +447,20 @@
         const sortedLangs = Object.entries(langWeights).sort((a, b) => b[1] - a[1]);
         const totalLangWeight = sortedLangs.reduce((sum, [, w]) => sum + w, 0);
 
-        totalReposEl.textContent = String(repos.length).padStart(2, "0");
-        activeReposEl.textContent = `${activeCount} active in last 30 days`;
+        totalReposEl.textContent = String(currentRepos.length);
+        activeReposEl.textContent = `${activeCount} active in 30 days`;
 
-        totalStarsEl.textContent = String(totalStars).padStart(2, "0");
-        topStarredEl.textContent = topStarred ? `Top: ${topStarred.name}` : "—";
+        totalStarsEl.textContent = String(totalStars);
+        topStarredEl.textContent = topStarred ? `Top: ${projectTitle(topStarred)}` : "—";
 
-        totalLangsEl.textContent = String(sortedLangs.length).padStart(2, "0");
+        totalLangsEl.textContent = String(sortedLangs.length);
         primaryLangEl.textContent = sortedLangs.length
             ? `Primary: ${sortedLangs[0][0]}`
             : "Primary: —";
 
         codeWeightEl.textContent = formatCodeWeight(totalWeightKb);
         latestPushEl.textContent = latestPushed
-            ? `Latest: ${latestPushed.name} (${formatRelativeUnits(latestPushed.pushed_at)})`
+            ? `Last push: ${formatRelativeUnits(latestPushed.pushed_at)}`
             : "—";
 
         if (sortedLangs.length && totalLangWeight > 0) {
@@ -432,7 +479,7 @@
                     const color = getLanguageColor(lang);
                     return `
               <span class="vault-legend-item">
-                <span class="vault-legend-dot" style="background:${color};box-shadow:0 0 6px ${color};"></span>
+                <span class="vault-legend-dot" style="--legend-color:${color};"></span>
                 <span>${escapeHtml(lang)} ${pct}%</span>
               </span>
             `;
@@ -444,399 +491,296 @@
         }
     }
 
-    function drawSparkline(canvas, repo, color) {
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = canvas.getBoundingClientRect();
-        const width = Math.max(180, Math.floor(rect.width || 260));
-        const height = Math.max(28, Math.floor(rect.height || 30));
+    const catalog = document.getElementById("gh-vault-repositories");
+    const state = document.getElementById("gh-vault-state");
+    const stage = catalog?.closest(".vault-stage");
+    const pager = stage?.parentElement.querySelector(".vault-pager");
+    const numbers = pager?.querySelector(".vault-project-numbers");
+    const announcement = pager?.querySelector(".vault-project-announcement");
+    const previous = pager?.querySelector('[data-vault-step="-1"]');
+    const next = pager?.querySelector('[data-vault-step="1"]');
+    if (!catalog || !state || !stage || !numbers || !announcement || !previous || !next) return;
+    let activeIndex = 0, renderedNumbers = "";
+    let activeImage = 0;
+    let pending = false, refreshedAt = 0, rendered = "";
+    const displayNames = new Map([
+        ["itshaseebakbar/android-resoulation-and-dpi-changer", "Android Resolution & DPI Changer"],
+        ["itshaseebakbar/itshaseebakbar.github.io", "Portfolio website"],
+        ["itshaseebakbar/internet-downloader", "Internet Downloader"]
+    ]);
+    const descriptions = new Map([
+        ["itshaseebakbar/android-resoulation-and-dpi-changer", "Change Android screen resolution and interface density using ADB."],
+        ["itshaseebakbar/itshaseebakbar.github.io", "The source of this portfolio and its desktop-style navigation."],
+        ["itshaseebakbar/internet-downloader", "Download batches of links, with progress, pause, and cancel controls."]
+    ]);
+    const dateFormat = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
 
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, width, height);
-
-        let seed = 0;
-        const key = `${repo.name}:${repo.pushed_at}:${repo.size_kb}`;
-        for (let i = 0; i < key.length; i++) {
-            seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
-        }
-
-        const points = 24;
-        const pts = [];
-        for (let i = 0; i < points; i++) {
-            seed = (seed * 1664525 + 1013904223) >>> 0;
-            const norm = (seed % 1000) / 1000;
-            const recencyBoost = i > points - 5 ? 0.25 : 0;
-            const y = height - 5 - Math.min(0.92, norm * 0.68 + recencyBoost) * (height - 10);
-            const x = (i / (points - 1)) * (width - 10) + 5;
-            pts.push({ x, y });
-        }
-
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < pts.length; i++) {
-            const xc = (pts[i - 1].x + pts[i].x) / 2;
-            const yc = (pts[i - 1].y + pts[i].y) / 2;
-            ctx.quadraticCurveTo(pts[i - 1].x, pts[i - 1].y, xc, yc);
-        }
-        const last = pts[pts.length - 1];
-        ctx.lineTo(last.x, last.y);
-
-        const palette = getComputedStyle(canvas);
-        ctx.strokeStyle = color === "var(--teal)" ? palette.getPropertyValue("--teal").trim() : color;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(last.x, last.y, 2.6, 0, Math.PI * 2);
-        ctx.fillStyle = palette.getPropertyValue("--ivory").trim();
-        ctx.fill();
+    function projectTitle(repo) {
+        const parsed = parseRepoSlug(repo.repo_code_url);
+        return displayNames.get(parsed?.key) || repo.name || parsed?.repo || "";
     }
 
-    function createCardHtml(repo) {
-        const lang = repo.primary_language || "Code";
+    function galleryTemplate(count, title) {
+        return `<div class="vault-gallery" role="group" aria-label="Screenshots for ${escapeHtml(title)}">
+          <div class="vault-gallery-frame" aria-busy="true"></div>
+          <div class="vault-gallery-controls">
+            ${count > 1 ? '<button class="ui-button" type="button" data-gallery-step="-1" aria-label="Previous screenshot"><span aria-hidden="true">&#8592;</span></button>' : ""}
+            <span class="vault-gallery-count" role="status"></span>
+            ${count > 1 ? '<button class="ui-button" type="button" data-gallery-step="1" aria-label="Next screenshot"><span aria-hidden="true">&#8594;</span></button>' : ""}
+            <a class="ui-button vault-gallery-source" target="_blank" rel="noopener noreferrer" hidden>Full image <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>`;
+    }
+
+    function repoRow(repo) {
+        const parsed = parseRepoSlug(repo.repo_code_url);
+        if (!parsed) return "";
+        const language = repo.primary_language || "Language not listed";
+        const title = projectTitle(repo);
+        const description = descriptions.get(parsed.key) || repo.description;
         const color = getLanguageColor(repo.primary_language);
-        const monogram = getMonogram(repo.primary_language, repo.name);
-        const pushedText = formatRelativeUnits(repo.pushed_at);
-        const updatedText = formatRelativeUnits(repo.last_updated);
-        const desc80 = truncateTo80(repo.description);
-
-        const demoButton = repo.live_demo_url
-            ? `<a href="${escapeHtml(repo.live_demo_url)}" target="_blank" rel="noopener noreferrer" class="cartridge-symbol-btn ui-button ui-button--ghost ui-button--small" title="Live Demo" aria-label="Live Demo">↗</a>`
-            : "";
-
-        const codeButton = repo.repo_code_url
-            ? `<a href="${escapeHtml(repo.repo_code_url)}" target="_blank" rel="noopener noreferrer" class="cartridge-symbol-btn ui-button ui-button--ghost ui-button--small" title="Source Code" aria-label="Source Code">&lt;/&gt;</a>`
-            : "";
-
-        return `
-        <article class="repo-cartridge" style="--lang-color: ${color};">
-          <div class="cartridge-top-rail">
-            <div class="cartridge-timestamps" data-pushed="${escapeHtml(repo.pushed_at)}" data-updated="${escapeHtml(repo.last_updated)}">
-              <span>Pushed ${escapeHtml(pushedText)}</span>
-              <span>•</span>
-              <span>Last ${escapeHtml(updatedText)}</span>
-            </div>
-
-            <span class="cartridge-lang-badge">
-              <span class="cartridge-lang-dot"></span>
-              <span>${escapeHtml(lang)}</span>
-            </span>
+        const date = new Date(repo.pushed_at);
+        const pushed = Number.isNaN(date.getTime()) ? "" :
+            `<div><dt>Last push</dt><dd><time datetime="${escapeHtml(repo.pushed_at)}">${escapeHtml(dateFormat.format(date))}</time></dd></div>`;
+        const activity = repo.pending ? "" :
+            `<div><dt>Stars</dt><dd>${Number(repo.stars) || 0}</dd></div><div><dt>Forks</dt><dd>${Number(repo.forks) || 0}</dd></div>`;
+        const clone = "git clone " + parsed.url + ".git";
+        const pages = httpsPagesUrl(repo.github_pages_url);
+        return `<li class="vault-repo-row${repo.images?.length ? " has-gallery" : ""}" style="--repo-lang: ${color}">
+          <div class="vault-repo-copy">
+            <h2>${escapeHtml(title)}</h2>
+            ${description ? `<p>${escapeHtml(description)}</p>` : ""}
           </div>
-
-          <div class="cartridge-title-row">
-            <div class="cartridge-title-left">
-              <span class="cartridge-monogram">${escapeHtml(monogram)}</span>
-              <a href="${escapeHtml(repo.repo_code_url)}" target="_blank" rel="noopener noreferrer" class="cartridge-name" title="${escapeHtml(repo.name)}">
-                ${escapeHtml(repo.name)}
-              </a>
-            </div>
-            <div class="cartridge-actions">
-              ${demoButton}
-              ${codeButton}
+          <div class="vault-repo-details">
+            <dl class="vault-repo-meta">
+              <div><dt>Language</dt><dd class="vault-repo-language"><i aria-hidden="true"></i>${escapeHtml(language)}</dd></div>
+              ${activity}${pushed}
+            </dl>
+            <div class="vault-repo-actions">
+              <a class="ui-button vault-repo-link" title="${escapeHtml(title)}" href="${escapeHtml(parsed.url)}">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+              ${pages ? `<a class="ui-button vault-live-link" href="${escapeHtml(pages)}" target="_blank" rel="noopener noreferrer">View live site <span aria-hidden="true">&#8599;</span></a>` : ""}
+              <button class="ui-button vault-copy" type="button" data-clone="${escapeHtml(clone)}" aria-label="Copy clone command for ${escapeHtml(title)}">Copy clone</button>
             </div>
           </div>
-
-          <p class="cartridge-desc">${escapeHtml(desc80)}</p>
-
-          <div class="cartridge-metrics">
-            <div class="cartridge-metric-cell">
-              <span class="cartridge-metric-k">STARS</span>
-              <span class="cartridge-metric-v stars">★ ${repo.stars}</span>
-            </div>
-            <div class="cartridge-metric-cell">
-              <span class="cartridge-metric-k">FORKS</span>
-              <span class="cartridge-metric-v">⑂ ${repo.forks}</span>
-            </div>
-            <div class="cartridge-metric-cell">
-              <span class="cartridge-metric-k">WEIGHT</span>
-              <span class="cartridge-metric-v">${escapeHtml(formatCodeWeight(repo.size_kb))}</span>
-            </div>
-          </div>
-
-          <div class="cartridge-pulse-wrap">
-            <canvas class="cartridge-sparkline"></canvas>
-          </div>
-
-          <div class="cartridge-clone-bar">
-            <code class="cartridge-clone-cmd"><span>&gt;</span>${escapeHtml(repo.git_clone_command)}</code>
-            <button type="button" class="cartridge-copy-btn ui-button ui-button--ghost ui-button--small" data-clone="${escapeHtml(repo.git_clone_command)}">COPY</button>
-          </div>
-        </article>
-      `;
+          ${repo.images?.length ? galleryTemplate(repo.images.length, title) : ""}
+        </li>`;
     }
 
-    function bindCardInteractions(trackEl, repos) {
-        const cards = trackEl.querySelectorAll(".repo-cartridge");
-        cards.forEach((card, idx) => {
-            const repo = repos[idx];
-            const canvas = card.querySelector(".cartridge-sparkline");
-            if (canvas && repo) {
-                drawSparkline(canvas, repo, getLanguageColor(repo.primary_language));
+    function mountGallery(row, images) {
+        const gallery = row?.querySelector(".vault-gallery");
+        if (!gallery || !images?.length) return;
+
+        const frame = gallery.querySelector(".vault-gallery-frame");
+        const counter = gallery.querySelector(".vault-gallery-count");
+        const openImage = gallery.querySelector(".vault-gallery-source");
+        const broken = new Set();
+        let index = Math.min(activeImage, images.length - 1);
+
+        function show(step = 0) {
+            if (broken.size === images.length) {
+                const restoreFocus = gallery.contains(document.activeElement);
+                gallery.remove();
+                row.classList.remove("has-gallery");
+                if (restoreFocus) row.querySelector(".vault-repo-link")?.focus({ preventScroll: true });
+                return;
             }
-
-            card.addEventListener("pointermove", (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                card.style.setProperty("--mx", `${x}px`);
-                card.style.setProperty("--my", `${y}px`);
-
-                const rx = ((y / rect.height) - 0.5) * -5;
-                const ry = ((x / rect.width) - 0.5) * 5;
-                card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
-            });
-
-            card.addEventListener("pointerleave", () => {
-                card.style.transform = "";
-            });
-
-            const copyBtn = card.querySelector(".cartridge-copy-btn");
-            if (copyBtn) {
-                copyBtn.addEventListener("click", async () => {
-                    const cmd = copyBtn.getAttribute("data-clone") || "";
-                    if (!cmd) return;
-                    try {
-                        await navigator.clipboard.writeText(cmd);
-                        copyBtn.textContent = "COPIED";
-                        copyBtn.classList.add("copied");
-                        setTimeout(() => {
-                            copyBtn.textContent = "COPY";
-                            copyBtn.classList.remove("copied");
-                        }, 1600);
-                    } catch (_) {
-                        copyBtn.textContent = "FAILED";
-                        setTimeout(() => {
-                            copyBtn.textContent = "COPY";
-                        }, 1400);
-                    }
-                });
-            }
-        });
-    }
-
-    function goToSlide(index) {
-        const trackEl = document.getElementById("gh-vault-slider-track");
-        const dotsEl = document.getElementById("gh-vault-dots");
-        if (!trackEl) return;
-
-        currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
-        trackEl.style.transform = `translateX(-${currentSlide * 100}%)`;
-
-        if (dotsEl) {
-            dotsEl.querySelectorAll(".vault-dot").forEach((dot, i) => {
-                dot.classList.toggle("active", i === currentSlide);
-            });
+            index = (index + step + images.length) % images.length;
+            while (broken.has(index)) index = (index + (step < 0 ? -1 : 1) + images.length) % images.length;
+            activeImage = index;
+            const selected = images[index];
+            const img = document.createElement("img");
+            img.alt = selected.alt || "Project screenshot " + (index + 1);
+            img.decoding = "async";
+            img.referrerPolicy = "no-referrer";
+            counter.textContent = images.length > 1 ? (index + 1) + " / " + images.length : "";
+            openImage.hidden = true;
+            frame.setAttribute("aria-busy", "true");
+            img.addEventListener("load", () => {
+                if (frame.firstElementChild !== img || !gallery.isConnected) return;
+                frame.setAttribute("aria-busy", "false");
+                openImage.href = selected.source || selected.src;
+                openImage.firstChild.nodeValue = selected.source ? "Image source " : "Full image ";
+                openImage.hidden = false;
+            }, { once: true });
+            img.addEventListener("error", () => {
+                if (frame.firstElementChild !== img || !gallery.isConnected) return;
+                broken.add(index);
+                show(step < 0 ? -1 : 1);
+            }, { once: true });
+            frame.replaceChildren(img);
+            img.src = selected.src;
         }
+
+        gallery.addEventListener("click", event => {
+            const button = event.target.closest("[data-gallery-step]");
+            if (button) show(Number(button.dataset.galleryStep));
+        });
+        gallery.addEventListener("keydown", event => {
+            if (event.altKey || event.ctrlKey || event.metaKey || images.length < 2) return;
+            const step = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+            if (!step) return;
+            event.preventDefault();
+            show(step);
+        });
+        show();
     }
 
-    function renderSlider(repos) {
-        const trackEl = document.getElementById("gh-vault-slider-track");
-        const dotsEl = document.getElementById("gh-vault-dots");
-        if (!trackEl || !dotsEl) return;
+    function revealNumber() {
+        const selected = numbers.querySelector('[aria-current="true"]');
+        if (!selected || !numbers.clientWidth) return;
+        const container = numbers.getBoundingClientRect();
+        const button = selected.getBoundingClientRect();
+        if (button.left < container.left + 4) numbers.scrollLeft += button.left - container.left - 4;
+        else if (button.right > container.right - 4) numbers.scrollLeft += button.right - container.right + 4;
+    }
 
-        if (!repos.length) {
-            totalSlides = 1;
-            currentSlide = 0;
-            trackEl.innerHTML = `
-          <div class="vault-slide-page">
-            <div class="vault-empty-state">
-              Add repository URLs to github/urls.json to display them here.
-            </div>
-          </div>
-        `;
-            dotsEl.innerHTML = "";
+    function renderProject(index = activeIndex, interactive = false) {
+        const total = currentRepos.length;
+        const selected = Math.min(Math.max(0, index), Math.max(0, total - 1));
+        const changed = selected !== activeIndex;
+        activeIndex = selected;
+        if (changed) activeImage = 0;
+        const project = currentRepos[activeIndex];
+        const row = project ? repoRow(project) : "";
+        if (row !== rendered) {
+            catalog.innerHTML = row;
+            rendered = row;
+            mountGallery(catalog.firstElementChild, project?.images);
+        }
+        const titleList = JSON.stringify(currentRepos.map(projectTitle));
+        if (titleList !== renderedNumbers) {
+            const focused = numbers.contains(document.activeElement) ? document.activeElement.dataset.vaultProject : null;
+            numbers.innerHTML = currentRepos.map((repo, i) => {
+                const position = i + 1;
+                return '<button class="ui-button vault-project-number" type="button" data-vault-project="' + i +
+                    '" aria-controls="gh-vault-repositories" aria-label="' +
+                    escapeHtml(position + ": " + projectTitle(repo)) + '">' + position + "</button>";
+            }).join("");
+            renderedNumbers = titleList;
+            if (focused !== null) numbers.children[Number(focused)]?.focus({ preventScroll: true });
+        }
+        numbers.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
+        numbers.children[activeIndex]?.setAttribute("aria-current", "true");
+        previous.setAttribute("aria-disabled", String(activeIndex === 0));
+        next.setAttribute("aria-disabled", String(activeIndex + 1 >= total));
+        if (interactive && project && changed) announcement.textContent = projectTitle(project) + ", " + (activeIndex + 1) + " of " + total;
+        revealNumber();
+    }
+
+    let waitingRows = null;
+    function publishRows(repos) {
+        if (catalog.contains(document.activeElement)) {
+            waitingRows = repos;
             return;
         }
+        waitingRows = null;
+        currentRepos = repos;
+        renderProject();
+        renderOverallStats(repos.filter(repo => !repo.pending));
+    }
+    catalog.addEventListener("focusout", () => {
+        queueMicrotask(() => {
+            if (catalog.contains(document.activeElement)) return;
+            if (waitingRows) publishRows(waitingRows);
+            else renderProject();
+        });
+    });
+    let stopProjectDust = null;
 
-        const pages = [];
-        for (let i = 0; i < repos.length; i += CARDS_PER_SLIDE) {
-            pages.push(repos.slice(i, i + CARDS_PER_SLIDE));
+    function cancelProjectDust() {
+        stopProjectDust?.();
+        stopProjectDust = null;
+    }
+
+    function switchProject(index, origin, moveFocus = false) {
+        const selected = Math.min(Math.max(0, index), Math.max(0, currentRepos.length - 1));
+        if (selected === activeIndex) return;
+        cancelProjectDust();
+        renderProject(selected, true);
+        if (moveFocus && pager.contains(document.activeElement)) {
+            numbers.children[activeIndex]?.focus({ preventScroll: true });
         }
-
-        totalSlides = pages.length;
-        currentSlide = Math.min(currentSlide, totalSlides - 1);
-
-        trackEl.innerHTML = pages
-            .map(
-                (pageRepos) => `
-            <div class="vault-slide-page">
-              ${pageRepos.map(createCardHtml).join("")}
-            </div>
-          `
-            )
-            .join("");
-
-        dotsEl.innerHTML =
-            totalSlides > 1
-                ? pages
-                    .map(
-                        (_, i) =>
-                            `<button type="button" class="vault-dot ${i === currentSlide ? "active" : ""}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`
-                    )
-                    .join("")
-                : "";
-
-        dotsEl.querySelectorAll(".vault-dot").forEach((dot) => {
-            dot.addEventListener("click", () => {
-                goToSlide(Number(dot.getAttribute("data-slide")) || 0);
-            });
-        });
-
-        bindCardInteractions(trackEl, repos);
-        goToSlide(currentSlide);
+        stopProjectDust = playDust(stage, [catalog], { duration: 640, origin });
     }
 
-    function setupCardAwareSlider() {
-        const viewport = document.getElementById("gh-vault-slider-viewport");
-        if (!viewport) return;
+    document.addEventListener("portfolio:route-start", cancelProjectDust);
+    pager.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (!button || button.getAttribute("aria-disabled") === "true") return;
+        const origin = activationPoint(event, button);
+        if (button.hasAttribute("data-vault-project")) switchProject(Number(button.dataset.vaultProject), origin);
+        else if (button.hasAttribute("data-vault-step")) switchProject(activeIndex + Number(button.dataset.vaultStep), origin);
+    });
+    pager.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || !event.target.closest("button")) return;
+        const total = currentRepos.length;
+        if (!total) return;
+        const destination = { ArrowLeft: activeIndex - 1, ArrowRight: activeIndex + 1, Home: 0, End: total - 1 }[event.key];
+        if (typeof destination !== "number") return;
+        event.preventDefault();
+        switchProject(destination, activationPoint(event, event.target.closest("button")), true);
+    });
+    new ResizeObserver(() => revealNumber()).observe(numbers);
 
-        viewport.addEventListener(
-            "wheel",
-            (e) => {
-                if (totalSlides <= 1) return;
-                const hoveredCard = e.target.closest(".repo-cartridge");
-                if (!hoveredCard) return;
-
-                const vertical = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
-                if (vertical && document.documentElement.classList.contains("portfolio-desktop-mode")) return;
-                const delta = vertical ? e.deltaY : e.deltaX;
-                if (Math.abs(delta) < 8) return;
-
-                if (delta > 0 && currentSlide < totalSlides - 1) {
-                    e.preventDefault();
-                    if (!wheelLock) {
-                        wheelLock = true;
-                        goToSlide(currentSlide + 1);
-                        setTimeout(() => { wheelLock = false; }, 420);
-                    }
-                } else if (delta < 0 && currentSlide > 0) {
-                    e.preventDefault();
-                    if (!wheelLock) {
-                        wheelLock = true;
-                        goToSlide(currentSlide - 1);
-                        setTimeout(() => { wheelLock = false; }, 420);
-                    }
-                }
-            },
-            { passive: false }
-        );
-
-        let touchStartX = 0;
-        viewport.addEventListener(
-            "touchstart",
-            (e) => {
-                touchStartX = e.changedTouches[0].clientX;
-            },
-            { passive: true }
-        );
-
-        viewport.addEventListener(
-            "touchend",
-            (e) => {
-                if (totalSlides <= 1) return;
-                const dx = touchStartX - e.changedTouches[0].clientX;
-                if (Math.abs(dx) > 45) {
-                    goToSlide(dx > 0 ? currentSlide + 1 : currentSlide - 1);
-                }
-            },
-            { passive: true }
-        );
-    }
-
-    function refreshRelativeTimestamps() {
-        document.querySelectorAll(".cartridge-timestamps").forEach((el) => {
-            const pushed = el.getAttribute("data-pushed");
-            const updated = el.getAttribute("data-updated");
-            const spans = el.querySelectorAll("span");
-            if (spans.length >= 3) {
-                spans[0].textContent = `Pushed ${formatRelativeUnits(pushed)}`;
-                spans[2].textContent = `Last ${formatRelativeUnits(updated)}`;
-            }
-        });
-    }
+    catalog.addEventListener("click", async event => {
+        const button = event.target.closest("button[data-clone]");
+        if (!button) return;
+        try {
+            await navigator.clipboard.writeText(button.dataset.clone);
+            button.textContent = "Copied";
+            state.textContent = "Clone command copied.";
+        } catch (_) {
+            button.textContent = "Try again";
+            state.textContent = "Could not copy the clone command.";
+        }
+        clearTimeout(button.feedbackTimer);
+        button.feedbackTimer = setTimeout(() => { button.textContent = "Copy clone"; }, 1600);
+    });
 
     async function syncAllRepositories() {
-        const pill = document.getElementById("gh-vault-sync-trigger");
-        const label = document.getElementById("gh-vault-sync-label");
-
-        if (pill) {
-            pill.classList.remove("error");
-            pill.classList.add("syncing");
-        }
-        if (label) label.textContent = "SYNCING...";
-
-        // Hydrate immediately from localStorage cache if available
-        if (!currentRepos.length) {
-            try {
-                const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-                if (Array.isArray(cached) && cached.length) {
-                    currentRepos = cached;
-                    renderOverallStats(currentRepos);
-                    renderSlider(currentRepos);
-                }
-            } catch (_) { }
-        }
-
+        if (pending) return;
+        pending = true;
+        state.textContent = currentRepos.length ? "" : "Loading repositories…";
         try {
-            const { entries, preloadedMap } = await readGithubFolderSources();
-
-            // Render immediately from github/repos-data.json while live updates fetch
-            const initialList = entries
-                .map((e) => preloadedMap.get(e.key))
-                .filter(Boolean);
-
-            if (initialList.length) {
-                currentRepos = initialList;
-                renderOverallStats(currentRepos);
-                renderSlider(currentRepos);
+            const { entries, preloadedMap, mediaByRepo } = await readGithubFolderSources();
+            if (!entries.length) {
+                state.textContent = "No repositories are available yet.";
+                return;
             }
+            const saved = entries.map(entry => ({
+                ...(preloadedMap.get(entry.key) || { name: entry.repo, repo_code_url: entry.url, pending: true }),
+                images: mediaByRepo.get(entry.key) || []
+            }));
+            publishRows(saved);
+            state.textContent = "";
 
-            // Fetch live real-time stats for every URL from github/urls.json & github/repos-data.json
-            const liveResults = await Promise.all(
-                entries.map((entry) => fetchLiveRepoEntry(entry, preloadedMap.get(entry.key)))
-            );
-
-            const resolved = liveResults.filter(Boolean);
-            if (resolved.length) {
-                currentRepos = resolved;
-                try {
-                    localStorage.setItem(CACHE_KEY, JSON.stringify(resolved));
-                } catch (_) { }
-                renderOverallStats(currentRepos);
-                renderSlider(currentRepos);
+            const live = new Array(entries.length);
+            let cursor = 0, limited = false;
+            const markLimited = () => { limited = true; };
+            async function worker() {
+                while (!limited && cursor < entries.length) {
+                    const i = cursor++;
+                    live[i] = await fetchLiveRepoEntry(entries[i], preloadedMap.get(entries[i].key), markLimited);
+                }
             }
-
-            if (pill) pill.classList.remove("syncing", "error");
-            if (label) label.textContent = `LIVE • ${String(currentRepos.length).padStart(2, "0")} ↻`;
-        } catch (err) {
-            console.error("Repository sync error:", err);
-            if (pill) {
-                pill.classList.remove("syncing");
-                pill.classList.add("error");
-            }
-            if (label) label.textContent = "RETRY SYNC ↻";
+            await Promise.all(Array.from({ length: Math.min(4, entries.length) }, worker));
+            publishRows(saved.map((entry, i) => live[i] ? { ...live[i], images: entry.images } : entry));
+            refreshedAt = Date.now();
+        } catch (error) {
+            console.warn("Unable to refresh GitHub repositories:", error);
+            if (!currentRepos.length) state.textContent = "Could not load repositories.";
+        } finally {
+            pending = false;
         }
     }
 
-    setupCardAwareSlider();
-
-    const triggerBtn = document.getElementById("gh-vault-sync-trigger");
-    if (triggerBtn) {
-        triggerBtn.addEventListener("click", syncAllRepositories);
+    function syncWhenVisible() {
+        if (catalog.closest(".desktop-screen-panel:not([hidden])") && !document.hidden && Date.now() - refreshedAt > 120000) {
+            syncAllRepositories();
+        }
     }
-
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) syncAllRepositories();
-    });
-
-    syncAllRepositories();
-    setInterval(syncAllRepositories, REALTIME_POLL_MS);
-    setInterval(refreshRelativeTimestamps, 15000);
-    window.addEventListener("resize", () => {
-        if (currentRepos.length) renderSlider(currentRepos);
-    });
+    document.addEventListener("visibilitychange", syncWhenVisible);
+    window.addEventListener("resize", syncWhenVisible);
+    syncWhenVisible();
 })();

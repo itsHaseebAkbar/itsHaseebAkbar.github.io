@@ -2,6 +2,8 @@
 html.portfolio-desktop-mode, html.portfolio-desktop-mode body { overflow: hidden; }
 html.portfolio-desktop-mode #portfolio-desktop:not([hidden]) {
   --desktop-side-gutter: clamp(2rem, 6.8vw, 6.2rem);
+  --screen-inset: clamp(1.05rem, 3.3vh, 2rem);
+  --screen-display: clamp(2.5rem, 5.75vw, 5.5rem);
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   block-size: 100dvh;
@@ -16,11 +18,12 @@ html.portfolio-desktop-mode #portfolio-desktop:not([hidden]) {
   padding: 0;
 }
 #portfolio-desktop .desktop-header {
-  padding: clamp(.9rem, 2.5vw, 2rem) var(--desktop-side-gutter);
+  padding: clamp(.55rem, 1.25vw, 1rem) var(--desktop-side-gutter);
 }
 #portfolio-desktop .desktop-edge-slot { position: static; }
 #portfolio-desktop .desktop-footer { padding-inline: var(--desktop-side-gutter); }
 #portfolio-desktop .desktop-screen {
+  position: relative;
   min-block-size: 0;
   min-inline-size: 0;
   overflow: hidden;
@@ -32,6 +35,34 @@ html.portfolio-desktop-mode #portfolio-desktop:not([hidden]) {
   block-size: 100%;
   overflow: hidden auto;
   overscroll-behavior: contain;
+}
+
+/* Let the scrolling panel pass underneath the header, but keep its starting inset. */
+@media screen {
+  #portfolio-desktop .desktop-header {
+    grid-area: 1 / 1;
+    position: relative;
+    z-index: 2;
+    background: var(--nav-bg);
+  }
+  #portfolio-desktop .desktop-screen {
+    grid-area: 1 / 1 / 3 / 2;
+    z-index: 0;
+  }
+  #portfolio-desktop .desktop-screen-panel {
+    padding-block-start: var(--desktop-header-height, 4.25rem);
+    scroll-padding-block-start: calc(var(--desktop-header-height, 4.25rem) + .35rem);
+  }
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media screen and (forced-colors: none) {
+    #portfolio-desktop .desktop-header {
+      background: rgb(var(--void-black-rgb) / 58%);
+      -webkit-backdrop-filter: blur(11px);
+      backdrop-filter: blur(11px);
+    }
+  }
 }
 #portfolio-desktop .desktop-screen-panel[hidden] { display: none; }
 #portfolio-desktop .desktop-screen-panel:focus-visible {
@@ -60,4 +91,26 @@ html.portfolio-desktop-mode #portfolio-desktop:not([hidden]) {
   block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* Decorative dust overlays the window or the entire shell on startup. */
+#portfolio-desktop { position: relative; isolation: isolate; }
+#portfolio-desktop .desktop-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+#page-loader.desktop-opening { transition: none; }
+
+@media print { #portfolio-desktop .desktop-dust { display: none; } }
+
+/* Desktop surface behavior; does not affect browser controls. */
+html.portfolio-desktop-mode body,
+#portfolio-desktop, #portfolio-desktop * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }

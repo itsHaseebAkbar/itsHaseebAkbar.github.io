@@ -1,3 +1,5 @@
+import { activationPoint, playDust } from "./desktop-dust.js";
+
 /* The taskbar supplies the routes; each route reuses its existing section module. */
 const siteRoot = new URL("../", import.meta.url);
 const pathKey = path => path.replace(/(?:\/index\.html|\/+)$/, "/");
@@ -11,10 +13,8 @@ export function mountDesktopScreen(root) {
     const hero = "#section-hero";
     const entries = new Map();
     const routes = new Map([[pathKey(siteRoot.pathname), home]]);
-    const order = [];
     let current = null;
     let active = null;
-    let animation = null;
 
     function addEntry(key, title, source, url, note = false) {
         const panel = document.createElement("section");
@@ -32,6 +32,8 @@ export function mountDesktopScreen(root) {
         entries.set(key, { panel, content, title, url });
     }
 
+    const heroSource = document.getElementById(hero.slice(1));
+    addEntry(home, "Home", heroSource, siteRoot);
     for (const link of links) {
         const key = link.dataset.desktopPage;
         if (!key) continue;
@@ -43,7 +45,6 @@ export function mountDesktopScreen(root) {
         const url = new URL(link.getAttribute("href"), siteRoot);
         addEntry(key, link.textContent.trim(), source, url);
         routes.set(pathKey(url.pathname), key);
-        order.push(key);
     }
     for (const note of root.querySelectorAll('template[id^="desktop-note-"]')) {
         const name = note.id.slice("desktop-note-".length);
@@ -63,32 +64,24 @@ export function mountDesktopScreen(root) {
     const socials = document.getElementById("section-socials");
     if (socials) root.querySelector("#desktop-socials").append(socials);
     const clock = root.querySelector("[data-desktop-clock]");
-    const format = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", hour12: false
+    const format = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Karachi", hour: "numeric", minute: "2-digit", hour12: true
     });
     const tick = () => { clock.textContent = format.format(new Date()) + " PKT"; };
     tick();
     setInterval(tick, 15000);
 
-    function show(key, { animate = true, writeHistory = false, focus = false } = {}) {
-        const entry = entries.get(key === home ? hero : key);
+    function applyRoute(key, { writeHistory = false, focus = false } = {}) {
+        const entry = entries.get(key);
         if (!entry) return;
         const changed = entry !== active;
-        const destinationTitle = key === home ? "Home" : entry.title;
-        const previousIndex = order.indexOf(current === home ? hero : current);
-        const nextIndex = order.indexOf(key === home ? hero : key);
+        const destinationTitle = entry.title;
         if (changed) {
             const moveFocus = focus || active?.panel.contains(document.activeElement);
-            animation?.cancel();
+            screen.dispatchEvent(new Event("portfolio:route"));
             if (active) active.panel.hidden = true;
             entry.panel.hidden = false;
             entry.panel.scrollTop = 0;
-            if (animate && current !== null && !matchMedia("(prefers-reduced-motion: reduce)").matches && entry.content.animate) {
-                animation = entry.content.animate(
-                    [{ transform: nextIndex >= previousIndex ? "translateX(100vw)" : "translateX(-100vw)" }, { transform: "translateX(0)" }],
-                    { duration: 430, easing: "cubic-bezier(.22,.78,.25,1)" }
-                );
-            }
             active = entry;
             if (moveFocus) entry.panel.focus({ preventScroll: true });
             requestAnimationFrame(() => {
@@ -112,23 +105,56 @@ export function mountDesktopScreen(root) {
         }
     }
 
+    let stopDust = null;
+
+    function show(key, options = {}) {
+        const entry = entries.get(key);
+        if (!entry) return;
+        if (active === entry) return applyRoute(key, options);
+        stopDust?.();
+        stopDust = null;
+        const entering = Boolean(active);
+        if (entering) screen.dispatchEvent(new Event("portfolio:route-start", { bubbles: true }));
+        applyRoute(key, options);
+        if (entering) stopDust = playDust(screen, [entry.panel], { origin: options.origin });
+    }
+
     root.addEventListener("click", event => {
+        if (event.target.closest("button[data-desktop-print]")) {
+            window.print();
+            return;
+        }
         const link = event.target.closest("a[data-desktop-home], a[data-desktop-page]");
         if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         const key = link.hasAttribute("data-desktop-home") ? home : link.dataset.desktopPage;
         if (key !== home && !entries.has(key)) return;
         event.preventDefault();
-        show(key, { focus: true, writeHistory: true });
+        show(key, { focus: true, writeHistory: true, origin: activationPoint(event, link) });
     });
 
-    function fromAddress(animate) {
-        const legacy = entries.has(location.hash) ? location.hash : null;
-        show(legacy || routes.get(pathKey(location.pathname)) || home, { animate });
+    function fromAddress() {
+        const legacy = location.hash === hero ? home : entries.has(location.hash) ? location.hash : null;
+        show(legacy || routes.get(pathKey(location.pathname)) || home);
     }
-    window.addEventListener("popstate", () => fromAddress(true));
-    window.addEventListener("hashchange", () => fromAddress(true));
+    window.addEventListener("popstate", fromAddress);
+    window.addEventListener("hashchange", fromAddress);
+    const preventSurfaceDefault = event => { if (!root.hidden) event.preventDefault(); };
+    document.addEventListener("contextmenu", preventSurfaceDefault);
+    document.addEventListener("selectstart", preventSurfaceDefault);
     root.hidden = false;
     document.documentElement.classList.add("portfolio-desktop-mode");
+    const header = root.querySelector(".desktop-header");
+    if (header) {
+        const measureHeader = () => {
+            const height = header.getBoundingClientRect().height;
+            if (height > 0) root.style.setProperty("--desktop-header-height", height + "px");
+        };
+        measureHeader();
+        if ("ResizeObserver" in window) new ResizeObserver(measureHeader).observe(header);
+        else window.addEventListener("resize", measureHeader);
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    fromAddress(false);
+    fromAddress();
+    const opening = [header, active?.panel, root.querySelector(".desktop-edge-slot")].filter(Boolean);
+    stopDust = playDust(root, opening, { duration: 1120 });
 }

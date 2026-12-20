@@ -1,8 +1,9 @@
 // Shared section modules, loaded once before the desktop shell is shown.
 const PORTFOLIO_SECTIONS = [
-    { id: "section-hero", file: "pages/about.html", css: "css/hero.css", js: "scripts/hero.js", module: true },
+    { id: "section-hero", file: "index.html", css: "css/hero.css", js: "scripts/hero.js", module: true },
+    { id: "section-about", file: "pages/about.html", css: "css/about.css", js: "scripts/about.js", module: true },
     { id: "section-socials", file: "pages/social-rail.html", css: "css/social-rail.css", js: "scripts/social-rail.js", module: true },
-    { id: "section-github", file: "pages/projects.html", css: "css/github.css", js: "scripts/github.js", module: false },
+    { id: "section-github", file: "pages/projects.html", css: "css/github.css", js: "scripts/github.js", module: true },
     { id: "section-skills", file: "pages/skills.html", css: "css/skills.css", js: "scripts/skills.js", module: false },
     { id: "section-contact", file: "pages/contact.html", css: "css/contact.css", js: "scripts/contact.js", module: true }
 ];
@@ -41,7 +42,7 @@ async function loadSection({ id, file, css, js, module }, staging) {
         }
         if (!content) throw new Error("Page content template not found");
         slot.append(content.content.cloneNode(true));
-        await attachScript(js, module);
+        if (js) await attachScript(js, module);
     } catch (error) {
         console.warn(`Unable to load ${file}:`, error.message);
     }
@@ -64,6 +65,5 @@ window.addEventListener("DOMContentLoaded", async () => {
     staging.hidden = true;
     document.body.append(staging);
     await Promise.all(PORTFOLIO_SECTIONS.map(section => loadSection(section, staging)));
-    document.getElementById("hero-wrapper")?.classList.add("hero-enter");
     document.dispatchEvent(new Event("portfolio:ready"));
 });

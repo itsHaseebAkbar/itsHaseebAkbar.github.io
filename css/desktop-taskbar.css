@@ -35,7 +35,7 @@ html.portfolio-desktop-mode #portfolio-desktop {
   font: 500 .72rem/1.15 var(--font-mono);
 }
 .desktop-taskbar a svg { inline-size: 15px; block-size: 15px; flex: none; }
-.desktop-taskbar a:not([aria-current="page"]):hover { background: var(--surface-raised); color: var(--text-primary); }
+.desktop-taskbar a:hover { color: var(--link); }
 .desktop-taskbar a[aria-current="page"] { color: var(--nav-current); }
 dialog.desktop-window[open] {
   display: grid;

@@ -5,9 +5,9 @@ const list = root?.querySelector("[data-contact-links]");
 const status = root?.querySelector("[data-contact-status]");
 
 const routes = {
-    linkedin: "Work and collaborations",
-    x: "Ideas and conversations",
-    instagram: "Casual hello",
+    linkedin: "Research and collaboration",
+    x: "Ideas and conversation",
+    instagram: "A casual hello",
     github: "Code and project issues"
 };
 const priority = Object.keys(routes);
@@ -32,12 +32,13 @@ async function renderContact() {
             link.className = "contact-link";
             link.href = href;
             title.textContent = label;
-            description.textContent = Object.hasOwn(routes, id) ? routes[id] : "Open profile";
+            description.textContent = Object.hasOwn(routes, id) ? routes[id] : "";
             arrow.className = "contact-link-arrow";
             arrow.setAttribute("aria-hidden", "true");
-            arrow.textContent = "↗";
+            arrow.textContent = "\u2197";
 
-            content.append(title, description);
+            content.append(title);
+            if (description.textContent) content.append(description);
             link.append(content, arrow);
             item.append(link);
             list.append(item);

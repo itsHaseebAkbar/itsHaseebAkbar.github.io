@@ -7,6 +7,14 @@ Read [the styling guidelines](docs/STYLING_GUIDELINES.md), [the color tokens](cs
 
 - Do not add decorative or ordinal numbering anywhere in the portfolio unless Haseeb explicitly requests it for that change. Keep headings, eyebrows, navigation, category labels, cards, links, and notes unnumbered. This does not apply to numbers that convey real information, such as counts, dates, times, measurements, or version numbers.
 
+## Keep the portfolio content-first
+
+- Do not add games, fictional tools, or interactive demos to Home or Skills unless Haseeb explicitly asks for one. Make the layout and real content carry the design.
+
+## Avoid redundant interface copy
+
+- Do not add visible instructions that explain an obvious interaction, labels that merely restate the controls beneath them, or decorative text above a heading. Use a real descriptive label where needed and retain accessible names for controls and groups without adding visible filler. Keep real help, error, and status text when people need it.
+
 ## Choose colors by purpose
 
 The theme uses only **Void Black `#000000`**, **Ivory `#FDFFFC`**, and **Teal `#2EC4B6`**. Opacity and mixes of these colors are part of the system, not extra base colors.
@@ -24,6 +32,10 @@ The theme uses only **Void Black `#000000`**, **Ivory `#FDFFFC`**, and **Teal `#
 - Reference semantic tokens with `var(...)` instead of hardcoding hex/RGB values, adding off-palette framework utilities, or inventing a local palette. Reuse existing roles first, including currently unused roles when their purpose fits. Do not force all tokens into a section.
 - If no role fits a recurring need, define one named shared token in `css/colors.css` using the existing base colors, then document its purpose. Do not change base colors or retune existing shared tokens for a single section without the owner's approval.
 - Keep official GitHub language colors for language badges, charts, and language-linked repo accents. This does not make those colors available for unrelated sections.
+
+## Hover changes foreground only
+
+- For links, buttons, and taskbar items, animate only the text and icon color on pointer hover. Never add a hover fill, colored border, outline, or glow. Use the shared hover rule; keep keyboard focus, pressed and selected states distinct. Respect reduced motion. Taskbar items stay transparent, including when hovered or selected.
 
 ## Integrate and check
 

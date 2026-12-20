@@ -5,35 +5,45 @@ const GITHUB_DIR = path.resolve("github");
 const OUTPUT_FILE = path.join(GITHUB_DIR, "repos-data.json");
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
-function extractUrlsFromGithubFolder() {
-  const urlSet = new Set();
-  if (!fs.existsSync(GITHUB_DIR)) return [];
-
-  const files = fs.readdirSync(GITHUB_DIR);
-  const urlRegex = /https?:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/g;
-
-  for (const file of files) {
-    if (file === "repos-data.json" || file === "sync-repos.js") continue;
-    if (!file.endsWith(".json") && !file.endsWith(".js")) continue;
-
-    const content = fs.readFileSync(path.join(GITHUB_DIR, file), "utf8");
-    const matches = content.match(urlRegex) || [];
-    for (const raw of matches) {
-      const cleaned = raw.replace(/\.git$/i, "").replace(/\/+$/, "");
-      urlSet.add(cleaned);
-    }
-  }
-
-  return Array.from(urlSet);
+function parseRepoUrl(rawUrl) {
+  if (typeof rawUrl !== "string") return null;
+  try {
+    const url = new URL(rawUrl.trim());
+    if (url.protocol !== "https:" || url.host !== "github.com" || url.username || url.password) return null;
+    const match = url.pathname.match(/^\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-]+)\/?$/);
+    if (!match) return null;
+    const repo = match[2].replace(/\.git$/i, "");
+    return repo && repo !== "." && repo !== ".." ? { owner: match[1], repo } : null;
+  } catch (_) { return null; }
 }
 
-function parseRepoUrl(rawUrl) {
-  const cleaned = rawUrl.trim().replace(/\.git$/i, "").replace(/\/+$/, "");
-  const match = cleaned.match(/github\.com\/([^/]+)\/([^/]+)/i);
-  if (!match) {
-    throw new Error(`Invalid GitHub repository URL: ${rawUrl}`);
+function extractUrlsFromGithubFolder() {
+  const urls = new Map();
+  if (!fs.existsSync(GITHUB_DIR)) return [];
+
+  function add(entry) {
+    const raw = typeof entry === "string" ? entry : entry?.repo_code_url || entry?.html_url || entry?.url ||
+      (entry?.full_name ? "https://github.com/" + entry.full_name : "");
+    const parsed = parseRepoUrl(raw);
+    if (!parsed) return;
+    const slug = parsed.owner + "/" + parsed.repo;
+    if (!urls.has(slug.toLowerCase())) urls.set(slug.toLowerCase(), "https://github.com/" + slug);
   }
-  return { owner: match[1], repo: match[2] };
+
+  for (const file of ["urls.json", ...fs.readdirSync(GITHUB_DIR).filter(name => name !== "urls.json")]) {
+    if (file === "repos-data.json" || file === "sync-repos.js") continue;
+    const filePath = path.join(GITHUB_DIR, file);
+    if (file.endsWith(".json") && fs.existsSync(filePath)) {
+      // Read repository fields only. Screenshot references are not repositories.
+      const data = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      const entries = Array.isArray(data) ? data : data?.repositories || data?.urls;
+      if (Array.isArray(entries)) entries.forEach(add);
+    } else if (file.endsWith(".js")) {
+      const matches = fs.readFileSync(filePath, "utf8").match(/https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+/g) || [];
+      matches.forEach(add);
+    }
+  }
+  return Array.from(urls.values());
 }
 
 async function githubFetch(endpoint) {
@@ -52,6 +62,20 @@ async function githubFetch(endpoint) {
     throw new Error(`GitHub API ${res.status} on ${endpoint}: ${errBody}`);
   }
   return res.json();
+}
+
+async function fetchPagesUrl(repoData, fallbackSlug) {
+  if (repoData.has_pages !== true) return "";
+  const { owner, repo } = parseRepoUrl(repoData.html_url) || fallbackSlug;
+  try {
+    const pages = await githubFetch(`/repos/${owner}/${repo}/pages`);
+    const site = new URL(pages.html_url);
+    if (pages.public !== false && site.protocol === "https:" && !site.username && !site.password) return site.href;
+  } catch (_) {
+    // Pages metadata can be unavailable to the sync token, even for public sites.
+  }
+  const host = owner.toLowerCase() + ".github.io";
+  return "https://" + host + "/" + (repo.toLowerCase() === host ? "" : encodeURIComponent(repo) + "/");
 }
 
 async function fetchRepoDetails(rawUrl) {
@@ -78,6 +102,8 @@ async function fetchRepoDetails(rawUrl) {
     description: repoData.description || "",
     repo_code_url: repoData.html_url,
     live_demo_url: repoData.homepage || "",
+    has_pages: repoData.has_pages === true,
+    github_pages_url: await fetchPagesUrl(repoData, { owner, repo }),
     primary_language: repoData.language || null,
     languages: Object.keys(languagesMap),
     languages_breakdown: languagesBreakdown,

@@ -37,7 +37,7 @@
   <section id="portfolio-desktop" aria-label="Portfolio desktop" hidden>
     <div class="desktop-shell">
       <header class="desktop-header">
-        <a class="desktop-brand" href="./" data-desktop-home><span aria-hidden="true"></span> Haseeb Akbar</a>
+        <a class="desktop-brand" href="./" data-desktop-home>HASEEB</a>
         <div id="desktop-socials"></div>
       </header>
       <main class="desktop-screen" aria-label="Main screen"></main>
@@ -52,13 +52,13 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg >
               <span>Desktop</span>
             </a>
-            <a href="pages/about.html" data-desktop-page="#section-hero">
+            <a href="pages/about.html" data-desktop-page="#section-about">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"></path></svg >
               <span>About</span>
             </a>
             <a href="pages/projects.html" data-desktop-page="#section-github">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg >
-              <span>Projects</span>
+              <span>GitHub</span>
             </a>
             <a href="pages/skills.html" data-desktop-page="#section-skills">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3 3 19h18zM12 3v16M3 19l9-7 9 7"></path></svg >
@@ -80,7 +80,7 @@
         <ul><li><strong>Resolution:</strong> change the number of rendered pixels.</li><li><strong>Density:</strong> change how large Android draws the interface.</li></ul>
         <div class="desktop-note-links">
           <a href="https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer">Open source ↗</a>
-          <a href="#section-github" data-desktop-open>See all projects →</a>
+          <a href="#section-github" data-desktop-open>Browse GitHub repositories →</a>
         </div>
       </article>
     </template>
@@ -91,11 +91,51 @@
         <p>Internet Downloader is a Python utility that takes a batch of links. Progress, pause, and cancel let you see what it's doing and decide what should happen next.</p>
         <div class="desktop-note-links">
           <a href="https://github.com/itsHaseebAkbar/Internet-Downloader">Open source ↗</a>
-          <a href="#section-github" data-desktop-open>See all projects →</a>
+          <a href="#section-github" data-desktop-open>Browse GitHub repositories →</a>
         </div>
       </article>
     </template>
   </section>
+
+<template data-portfolio-content="section-hero">
+<section id="hero-wrapper" aria-labelledby="hero-title">
+  <div class="home-grid">
+    <div class="home-intro">
+      <p class="home-kicker">An Experiment in Being Human</p>
+      <h1 id="hero-title">One brain.<br><span class="hero-title-line">Too many worlds<span class="heading-dot">.</span></span></h1>
+      <p class="home-intro-copy">Exploring ideas, questioning realities, building things, and getting lost in the process.</p>
+      <div class="home-actions">
+        <a href="#section-github">View Projects <span aria-hidden="true">&#8599;</span></a>
+        <a href="#section-skills">Explore My World <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+
+    <figure class="home-portrait">
+      <button class="home-portrait-control" type="button" aria-pressed="false" aria-label="Half color for Haseeb's portrait">
+        <span class="home-portrait-mat">
+          <img class="home-portrait-image" src="assets/pic.png" alt="Haseeb Akbar" decoding="async">
+        </span>
+      </button>
+    </figure>
+  </div>
+
+  <div class="home-interests">
+    <ul class="home-lenses" aria-label="Interests">
+      <li>Economics</li>
+      <li>Technology</li>
+      <li>Gaming</li>
+      <li>Ideas</li>
+      <li>Creativity</li>
+    </ul>
+    <div class="home-quote">
+      <blockquote>
+        <span data-quote-text>Curiosity is the only constant.</span>
+        <span class="home-quote-visual" data-quote-visual aria-hidden="true" hidden></span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+</template>
 
   <!-- Loading javascript -->
   <script src="scripts/main.js"></script>

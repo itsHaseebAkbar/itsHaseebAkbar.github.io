@@ -20,7 +20,6 @@
   height: 44px;
   border-radius: 6px;
   color: inherit;
-  transition: color 150ms ease, transform 150ms ease;
 }
 
 .social-rail-link svg {
@@ -31,17 +30,9 @@
 .social-rail-link:hover,
 .social-rail-link:focus-visible {
   color: var(--link);
-  transform: translateY(-2px);
 }
 
 .social-rail-link:focus-visible {
   outline: 1px solid var(--focus-ring);
   outline-offset: -3px;
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .social-rail-link { transition: none; }
-  .social-rail-link:hover,
-  .social-rail-link:focus-visible { transform: none; }
 }

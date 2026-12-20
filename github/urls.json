@@ -1,6 +1,14 @@
 [
-  "https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer",
-  "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io",
-  "https://github.com/itsHaseebAkbar/Internet-Downloader"
-  
+  {
+    "url": "https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer",
+    "images": []
+  },
+  {
+    "url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io",
+    "images": []
+  },
+  {
+    "url": "https://github.com/itsHaseebAkbar/Internet-Downloader",
+    "images": []
+  }
 ]

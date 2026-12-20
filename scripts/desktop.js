@@ -26,6 +26,7 @@ if (mount) {
             document.head.prepend(base);
         }
         mountDesktopScreen(mount);
+        if (mount.querySelector(".desktop-dust")) loader?.classList.add("desktop-opening");
         loader?.classList.add("hidden");
     }).catch(error => {
         console.warn("Unable to start the portfolio:", error.message);

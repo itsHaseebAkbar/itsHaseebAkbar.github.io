@@ -12,51 +12,92 @@
 </head>
 <body data-portfolio-entry>
   <noscript><p>This portfolio page needs JavaScript. <a href="./">Portfolio home</a>.</p></noscript>
-<template data-portfolio-content="section-hero">
-<section id="hero-wrapper" aria-labelledby="hero-title">
-  <div class="home-grid">
-    <div class="home-intro">
-      <h1 id="hero-title">One brain.<br><span>Too many worlds.</span></h1>
-      <p class="home-intro-copy">I build tools, follow economic questions, and borrow ideas from games. This is where they meet.</p>
-      <div class="home-actions">
-        <a href="#section-github" class="ui-button ui-button--primary ui-button--compact">View Projects <span aria-hidden="true">↗</span></a>
-        <a href="#section-skills" class="ui-button ui-button--ghost">Explore My World <span aria-hidden="true">↗</span></a>
-      </div>
+<template data-portfolio-content="section-about">
+<article class="about-cv" aria-labelledby="cv-name">
+  <header class="cv-intro">
+    <h1 id="cv-name"><span>Haseeb</span> <span>Ali</span></h1>
+    <div class="cv-identity">
+      <p class="cv-role">Research Assistant &#183; BS Economics</p>
+      <p class="cv-summary">I support PhD scholars with literature searches, research data, and manuscript editing while pursuing a BS in Economics. Before academic research, I spent over three years in freelance data entry and lead research.</p>
+      <nav class="cv-actions" aria-label="CV actions">
+        <button class="ui-button ui-button--ghost" type="button" data-desktop-print>Print / save PDF</button>
+        <a class="ui-button ui-button--ghost" href="pages/contact.html" data-desktop-page="#section-contact">Contact</a>
+      </nav>
     </div>
-
-    <figure class="home-portrait">
-      <button class="home-portrait-control" type="button" aria-pressed="false" aria-label="Full color for Haseeb's portrait" aria-describedby="home-portrait-hint">
-        <span class="home-portrait-mat">
-          <img class="home-portrait-image" src="assets/pic.png" alt="Haseeb Akbar" decoding="async">
-        </span>
-        <span class="home-portrait-mode" aria-hidden="true">
-          <span class="home-mode-mono">Monochrome</span><span class="home-mode-color">Full color</span>
-        </span>
-      </button>
-      <figcaption id="home-portrait-hint">Select the portrait to switch between black and white and color.</figcaption>
+    <figure class="cv-print" aria-hidden="true">
+      <span class="cv-impression"><img src="assets/pic.png" alt="" width="1331" height="1182" decoding="async"></span>
+      <span class="cv-impression"><img src="assets/pic.png" alt="" width="1331" height="1182" decoding="async"></span>
+      <span class="cv-impression"><img src="assets/pic.png" alt="" width="1331" height="1182" decoding="async"></span>
     </figure>
-  </div>
+  </header>
 
-  <div class="home-lenses">
-    <div class="home-lens-picker">
-      <p class="home-lens-label" id="home-lens-label">Choose a lens</p>
-      <div class="home-lens-buttons" role="group" aria-labelledby="home-lens-label">
-        <button type="button" aria-pressed="true" data-home-lens="economics">Economics</button>
-        <button type="button" aria-pressed="false" data-home-lens="technology">Technology</button>
-        <button type="button" aria-pressed="false" data-home-lens="gaming">Gaming</button>
-        <button type="button" aria-pressed="false" data-home-lens="ideas">Ideas</button>
-        <button type="button" aria-pressed="false" data-home-lens="creativity">Creativity</button>
+  <div class="cv-layout">
+    <section class="cv-experience" aria-labelledby="cv-experience">
+      <h2 id="cv-experience">Experience</h2>
+      <div class="cv-experience-grid">
+        <article class="cv-entry">
+          <header>
+            <div><h3>Research Assistant</h3><p>Academic research support for PhD scholars</p></div>
+            <p class="cv-date">2026–Present</p>
+          </header>
+          <ul>
+            <li>Built <strong>30+ analysis-ready datasets and panels</strong>, including multi-indicator data for G20 countries covering 1990–2024, using sources such as the World Bank, Harvard Growth Lab, and Global Footprint Network.</li>
+            <li>Edited and formatted <strong>30+ research papers</strong> in macroeconomics and sustainable development. Improved the structure, clarity, and consistency of discussion, recommendations, and conclusions.</li>
+            <li>Conduct literature searches, gather data, and document research for multiple PhD scholars.</li>
+            <li>Prepare manuscripts and datasets for submission and analysis, and manage deadlines across concurrent projects.</li>
+          </ul>
+        </article>
+        <article class="cv-entry">
+          <header>
+            <div><h3>Lead Generation &amp; Data Entry Specialist</h3><p>Freelance · Remote</p></div>
+            <p class="cv-date">Aug 2022–Dec 2025</p>
+          </header>
+          <ul>
+            <li>Handled high-volume data entry and used data cleaning and validation to keep records accurate.</li>
+            <li>Researched and qualified leads using industry publications, business directories, company websites, and social platforms.</li>
+            <li>Built and maintained segmented CRM prospect lists. Verified information against online resources and official company sources.</li>
+          </ul>
+        </article>
       </div>
-    </div>
-    <div class="home-lens-reading" aria-live="polite" aria-atomic="true">
-      <p data-home-reading="economics">How do the rules of a system change the choices people make?</p>
-      <p data-home-reading="technology" hidden>Which awkward task could a small tool make simpler?</p>
-      <p data-home-reading="gaming" hidden>What makes a game feel fair, even when you lose?</p>
-      <p data-home-reading="ideas" hidden>What changes if we question the assumption everyone starts with?</p>
-      <p data-home-reading="creativity" hidden>What happens when you take an idea from one world and try it in another?</p>
+    </section>
+
+    <div class="cv-credentials">
+      <section aria-labelledby="cv-education">
+        <h2 id="cv-education">Education</h2>
+        <div class="cv-credential-body">
+          <div class="cv-credential">
+            <h3>BS in Economics</h3>
+            <p>The Islamia University of Bahawalpur</p>
+            <p class="cv-date">Expected 2028</p>
+          </div>
+          <div class="cv-credential">
+            <h3>Higher Secondary School Certificate (F.A.)</h3>
+            <p>BISE Sahiwal</p>
+            <p class="cv-date">2023</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="cv-skills">
+        <h2 id="cv-skills">Core skills</h2>
+        <dl>
+          <dt>Data &amp; research</dt>
+          <dd>Data entry and management, multi-source dataset compilation, data cleaning and validation, literature review, online research</dd>
+          <dt>Software</dt>
+          <dd>Microsoft Excel, Google Sheets, Microsoft Word, CRM systems, email marketing tools</dd>
+          <dt>Professional</dt>
+          <dd>Written and verbal communication, organization, time management, problem-solving, attention to detail</dd>
+        </dl>
+      </section>
+      <section aria-labelledby="cv-languages">
+        <h2 id="cv-languages">Languages</h2>
+        <dl class="cv-languages">
+          <div><dt>Urdu</dt><dd>Native</dd></div>
+          <div><dt>English</dt><dd>Professional working proficiency</dd></div>
+        </dl>
+      </section>
     </div>
   </div>
-</section>
+</article>
 </template>
   <script src="scripts/main.js"></script>
   <script type="module" src="scripts/desktop.js"></script>

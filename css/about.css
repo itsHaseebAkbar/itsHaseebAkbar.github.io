@@ -1,0 +1,202 @@
+/* About: a three-strip photographic print, followed by the readable CV. */
+.about-cv {
+  --cv-gap: clamp(1.25rem, 4.5vw, 4rem);
+  --cv-rule: var(--divider);
+  padding-block: var(--screen-inset, 1.2rem) clamp(1.7rem, 4vw, 3.5rem);
+  color: var(--text-primary);
+}
+.cv-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.10fr) minmax(0, 1fr);
+  grid-template-areas: "name portrait" "details portrait";
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: end;
+  min-block-size: clamp(19rem, 35vw, 31rem);
+  column-gap: var(--cv-gap);
+  position: relative;
+  isolation: isolate;
+}
+.cv-intro h1 {
+  grid-area: name;
+  position: relative;
+  z-index: 1;
+  margin-inline-start: -.05em;
+  font: 700 clamp(3.6rem, 10vw, 10rem)/.78 var(--font-display);
+  letter-spacing: -.1em;
+}
+.cv-intro h1 > span { display: block; }
+.cv-intro h1 > span + span { margin-block-start: .13em; }
+.cv-identity { grid-area: details; z-index: 1; min-inline-size: 0; }
+.cv-role {
+  margin-block: 1.35rem .5rem;
+  font: 600 clamp(.94rem, 1.5vw, 1.25rem)/1.35 var(--font-display);
+}
+.cv-role::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1.35rem;
+  block-size: 1px;
+  margin-inline-end: .5rem;
+  vertical-align: .28em;
+  background: linear-gradient(90deg,var(--link), transparent);
+}
+.cv-summary {
+  max-inline-size: 51ch;
+  color: var(--text-secondary);
+  font-size: clamp(.88rem, 1.24vw, 1rem);
+  line-height: 1.65;
+}
+.cv-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: 1rem; }
+.cv-actions .ui-button { min-block-size: 44px; padding: .5rem .85rem; font-size: .82rem; }
+
+.cv-print {
+  grid-area: portrait;
+  align-self: stretch;
+  position: relative;
+  min-inline-size: 0;
+  display: grid;
+  overflow: clip;
+  pointer-events: none;
+}
+.cv-impression {
+  grid-area: 1 / 1;
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100%;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--ivory-85) 2%, var(--ivory) 58%, var(--ivory-70) 100%);
+  transform-origin: bottom center;
+}
+.cv-impression:nth-child(1) { clip-path: polygon(0 12%, 27% 6%, 22% 94%, 0 100%); --cv-drift: -10%; --cv-lag: 0ms; }
+.cv-impression:nth-child(2) { clip-path: polygon(28.3% 6%, 76% 2%, 71% 89%, 23.3% 94%); --cv-drift: 4%; --cv-lag: 85ms; }
+.cv-impression:nth-child(3) { clip-path: polygon(77.3% 2%, 100% 0, 100% 84%, 72.3% 89%); --cv-drift: 10%; --cv-lag: 170ms; }
+.cv-impression img {
+  position: absolute;
+  inset: 7% 0 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 93%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: grayscale(1) contrast(1.12);
+  mix-blend-mode: multiply;
+}
+.cv-impression:nth-child(1) img { opacity: .79; }
+.cv-impression:nth-child(3) img { opacity: .83; }
+
+.cv-layout { display: grid; gap: clamp(1.7rem, 4.5vw, 3.9rem); margin-block-start: clamp(2rem, 5vw, 4.7rem); }
+.about-cv h2 {
+  color: var(--text-primary);
+  font: 600 clamp(1.35rem, 3.5vw, 3.3rem)/1.04 var(--font-display);
+  letter-spacing: -.065em;
+}
+.about-cv h3 { color: var(--text-primary); font: 600 clamp(1.05rem, 1.7vw, 1.36rem)/1.25 var(--font-display); }
+.cv-date { color: var(--text-secondary); font: 500 .75rem/1.45 var(--font-mono); }
+.cv-experience, .cv-credentials > section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--cv-gap);
+  row-gap: .85rem;
+  align-items: start;
+}
+.cv-experience-grid, .cv-credential-body { min-inline-size: 0; }
+.cv-entry + .cv-entry { margin-block-start: 1.2rem; padding-block-start: 1.1rem; border-block-start: 1px solid var(--cv-rule); }
+.cv-entry header { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .34rem 1rem; }
+.cv-entry header .cv-date { padding-block-start: .18rem; }
+.cv-entry header p:not(.cv-date), .cv-credential > p:not(.cv-date) { color: var(--text-secondary); font-size: .87rem; line-height: 1.45; }
+.cv-entry ul { list-style: disc; padding-inline-start: 1.08em; margin: .68rem 0 0; }
+.cv-entry li { padding-inline-start: .13em; margin-block-end: .42rem; color: var(--text-secondary); font-size: .93rem; line-height: 1.63; }
+.cv-entry li::marker { color: var(--text-muted); }
+.cv-entry strong { color: var(--text-primary); }
+.cv-credentials { display: grid; gap: clamp(1.55rem, 3.6vw, 2.9rem); }
+.cv-credentials h3 { font-size: 1rem; }
+.cv-credential + .cv-credential { margin-block-start: .8rem; }
+.cv-credential .cv-date { margin-block-start: .23rem; }
+.cv-credentials dt { color: var(--text-primary); font-size: .91rem; font-weight: 600; }
+.cv-credentials dd { margin: .14rem 0 .55rem; color: var(--text-secondary); font-size: .87rem; line-height: 1.5; }
+.cv-languages { display: flex; flex-wrap: wrap; gap: .3rem 2rem; }
+
+@media screen and (width < 690px) {
+  .cv-intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "name" "portrait" "details";
+    gap: .65rem;
+    min-block-size: 0;
+  }
+  .cv-intro h1 { font-size: clamp(2.75rem, 12.3vw, 5.1rem); line-height: .96; letter-spacing: -.085em; }
+  .cv-intro h1 > span { display: inline; }
+  .cv-print { aspect-ratio: 1.23; max-block-size: 22rem; }
+  .cv-role { margin-block-start: .27rem; }
+  .cv-experience, .cv-credentials > section { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .cv-print { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .cv-intro.cv-in-view .cv-impression {
+    animation: cv-impress .88s var(--cv-lag) cubic-bezier(.21,.75,.24,1) both;
+  }
+  .cv-intro.cv-in-view .cv-role::before { animation: cv-ink .70s .24s ease-out both; }
+  @keyframes cv-impress {
+    from { opacity: .15; translate: var(--cv-drift) 8%; }
+    to { opacity: 1; translate: none; }
+  }
+  @keyframes cv-ink {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+}
+
+@media print {
+  html.portfolio-desktop-mode:has(.desktop-screen-panel:not([hidden]) .about-cv),
+  html.portfolio-desktop-mode:has(.desktop-screen-panel:not([hidden]) .about-cv) body {
+    overflow: visible !important;
+    height: auto !important;
+    background: white !important;
+  }
+  html.portfolio-desktop-mode #portfolio-desktop:has(.desktop-screen-panel:not([hidden]) .about-cv) {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background: white;
+    color: black;
+    color-scheme: light;
+  }
+  #portfolio-desktop:has(.desktop-screen-panel:not([hidden]) .about-cv) :is(.desktop-header, .desktop-edge-slot, .desktop-screen-status, .cv-actions) { display: none; }
+  #portfolio-desktop:has(.desktop-screen-panel:not([hidden]) .about-cv) :is(.desktop-shell, .desktop-screen, .desktop-screen-panel:not([hidden]), .desktop-screen-panel:not([hidden]) .desktop-screen-content) {
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    outline: 0;
+    background: transparent;
+  }
+  .about-cv {
+    --text-primary: var(--void-black);
+    --text-secondary: var(--void-black);
+    --text-muted: var(--void-black);
+    --cv-rule: color-mix(in srgb, var(--void-black) 26%, var(--ivory));
+    padding: 0;
+  }
+  .about-cv :is(p,li,dd,dt) { font-size: 10pt; line-height: 1.35; }
+  .about-cv h1 { margin: 0; font-size: 27pt; line-height: 1.1; letter-spacing: -.05em; }
+  .about-cv h1 > span { display: inline; }
+  .about-cv h2 { font-size: 15pt; margin: 0 0 .32rem; break-after: avoid; }
+  .about-cv h3 { font-size: 11pt; }
+  .cv-print, .cv-role::before { display: none; }
+  .cv-intro { display: block; min-block-size: 0; }
+  .cv-role { margin-block: .4rem .25rem; }
+  .cv-summary { max-inline-size: none; }
+  .cv-layout { display: block; margin-block-start: 1rem; }
+  .cv-experience, .cv-credentials > section { display: block; }
+  .cv-credentials { display: grid; grid-template-columns: 1fr 1.25fr .85fr; gap: .75rem; margin-block-start: 1rem; }
+  .cv-entry + .cv-entry { margin-block-start: .55rem; padding-block-start: .45rem; }
+  .cv-entry header, .cv-entry li, .cv-credential { break-inside: avoid; }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="../">
-  <title>Projects | Haseeb Akbar</title>
+  <title>GitHub | Haseeb Akbar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -13,82 +13,33 @@
 <body data-portfolio-entry>
   <noscript><p>This portfolio page needs JavaScript. <a href="./">Portfolio home</a>.</p></noscript>
 <template data-portfolio-content="section-github">
-<!-- =========================================================
-     SECTION: GITHUB PROJECTS & EXPERIMENTS
-     Data Source: ./github/repos-data.json (Synced via GitHub Actions)
-     ========================================================= -->
-<section id="gh-vault-section" aria-labelledby="workbench-title">
-  <div class="vault-container">
-    <div class="vault-heading-wrap">
-      <h2 class="vault-title portfolio-section-heading" id="workbench-title">Projects &amp; Experiments</h2>
-    </div>
-
-    <!-- Overall Real-Time Stats Dashboard -->
-    <div class="vault-stats-dashboard">
-      <div class="vault-stats-grid">
-        <div class="vault-stat-card">
-          <div class="vault-stat-label">
-            <span>Registered Repositories</span>
-            <span>VAULT</span>
-          </div>
-          <div class="vault-stat-value frost" id="gh-stat-total-repos">—</div>
-          <div class="vault-stat-sub" id="gh-stat-active-repos">Reading github folder files...</div>
-        </div>
-
-        <div class="vault-stat-card">
-          <div class="vault-stat-label">
-            <span>Total Stars Earned</span>
-            <span>★</span>
-          </div>
-          <div class="vault-stat-value amber" id="gh-stat-total-stars">—</div>
-          <div class="vault-stat-sub" id="gh-stat-top-starred">Syncing real-time stars...</div>
-        </div>
-
-        <div class="vault-stat-card">
-          <div class="vault-stat-label">
-            <span>Total Languages</span>
-            <span>STACK</span>
-          </div>
-          <div class="vault-stat-value cyan" id="gh-stat-total-langs">—</div>
-          <div class="vault-stat-sub" id="gh-stat-primary-lang">Scanning language mix...</div>
-        </div>
-
-        <div class="vault-stat-card">
-          <div class="vault-stat-label">
-            <span>Total Code Weight</span>
-            <span>KB / MB</span>
-          </div>
-          <div class="vault-stat-value emerald" id="gh-stat-code-weight">—</div>
-          <div class="vault-stat-sub" id="gh-stat-latest-push">Awaiting push timestamp...</div>
+<section id="gh-vault-section" aria-labelledby="vault-title">
+  <div class="section-container vault-container">
+    <header class="vault-masthead">
+      <h1 id="vault-title">GitHub</h1>
+      <div class="vault-stats-dashboard" id="gh-vault-stats" aria-label="Repository stats" role="region">
+        <div class="vault-stats-grid">
+          <div class="vault-stat-card"><p class="vault-stat-label">Repos</p><p class="vault-stat-value" id="gh-stat-total-repos">&#8212;</p><p class="vault-stat-sub" id="gh-stat-active-repos"></p></div>
+          <div class="vault-stat-card"><p class="vault-stat-label">Stars</p><p class="vault-stat-value" id="gh-stat-total-stars">&#8212;</p><p class="vault-stat-sub" id="gh-stat-top-starred"></p></div>
+          <div class="vault-stat-card"><p class="vault-stat-label">Languages</p><p class="vault-stat-value" id="gh-stat-total-langs">&#8212;</p><p class="vault-stat-sub" id="gh-stat-primary-lang"></p></div>
+          <div class="vault-stat-card"><p class="vault-stat-label">Total size</p><p class="vault-stat-value" id="gh-stat-code-weight">&#8212;</p><p class="vault-stat-sub" id="gh-stat-latest-push"></p></div>
         </div>
       </div>
-
-      <!-- Multi-Language Distribution Bar + Live Sync Status -->
-      <div class="vault-lang-telemetry">
-        <div class="vault-lang-bar-track" id="gh-vault-lang-bar"></div>
-        <div class="vault-lang-legend-row">
-          <div class="vault-lang-legend" id="gh-vault-lang-legend">
-            <span class="vault-legend-item">Loading language distribution...</span>
-          </div>
-
-          <button type="button" class="vault-sync-pill ui-button ui-button--ghost ui-button--small syncing" id="gh-vault-sync-trigger"
-            title="Real-time sync every 15s • Click to refresh now">
-            <span class="vault-sync-led"></span>
-            <span id="gh-vault-sync-label">SYNCING...</span>
-          </button>
-        </div>
-      </div>
+    </header>
+    <div class="vault-language-divider">
+      <div class="vault-lang-bar-track" id="gh-vault-lang-bar" aria-hidden="true"></div>
+      <div class="vault-lang-legend" id="gh-vault-lang-legend" aria-label="Language mix"></div>
     </div>
-
-    <!-- Minimal Pagination Indicators -->
-    <div class="vault-pagination-bar">
-      <div class="vault-dots" id="gh-vault-dots" role="tablist" aria-label="Repository pages"></div>
+    <div class="vault-stage">
+      <ul class="vault-repo-list" id="gh-vault-repositories" aria-label="GitHub repositories"></ul>
     </div>
-
-    <!-- 2-Row Horizontal Slider (Up to 6 Cards per Slide) -->
-    <div class="vault-slider-viewport" id="gh-vault-slider-viewport">
-      <div class="vault-slider-track" id="gh-vault-slider-track"></div>
-    </div>
+    <nav class="vault-pager" aria-label="Choose a GitHub project">
+      <button class="ui-button vault-page-button" type="button" data-vault-step="-1" aria-label="Previous project" aria-controls="gh-vault-repositories" aria-disabled="true"><span aria-hidden="true">&#8592;</span></button>
+      <div class="vault-project-numbers"></div>
+      <button class="ui-button vault-page-button" type="button" data-vault-step="1" aria-label="Next project" aria-controls="gh-vault-repositories" aria-disabled="true"><span aria-hidden="true">&#8594;</span></button>
+      <span class="vault-project-announcement" role="status"></span>
+    </nav>
+    <p class="vault-index-state" id="gh-vault-state" role="status"></p>
   </div>
 </section>
 </template>
