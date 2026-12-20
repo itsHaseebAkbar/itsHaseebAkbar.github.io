@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-20T19:36:54.017Z",
+  "synced_at": "2026-12-20T22:27:48.506Z",
   "total_repositories": 3,
   "repositories": [
     {
@@ -8,6 +8,8 @@
       "description": "Change android phone screen resolution and dpi",
       "repo_code_url": "https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer",
       "live_demo_url": "",
+      "has_pages": false,
+      "github_pages_url": "",
       "primary_language": "Batchfile",
       "languages": [
         "Batchfile"
@@ -52,6 +54,8 @@
       "description": "Portfolio Project...",
       "repo_code_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io",
       "live_demo_url": "https://itshaseebakbar.github.io/",
+      "has_pages": true,
+      "github_pages_url": "https://itshaseebakbar.github.io/",
       "primary_language": "JavaScript",
       "languages": [
         "JavaScript",
@@ -73,7 +77,7 @@
         }
       },
       "last_updated": "2026-12-06T05:00:59Z",
-      "pushed_at": "2026-12-20T15:44:58Z",
+      "pushed_at": "2026-12-20T22:27:36Z",
       "created_at": "2023-06-11T02:57:40Z",
       "git_clone_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
       "git_clone_command": "git clone https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
@@ -82,7 +86,7 @@
         "forks": 0,
         "watchers": 1,
         "open_issues": 0,
-        "size_kb": 1989,
+        "size_kb": 1990,
         "default_branch": "main",
         "topics": [
           "portfolio",
@@ -97,6 +101,8 @@
       "description": "Internet download manager software",
       "repo_code_url": "https://github.com/itsHaseebAkbar/Internet-Downloader",
       "live_demo_url": "",
+      "has_pages": true,
+      "github_pages_url": "https://itshaseebakbar.github.io/Internet-Downloader/",
       "primary_language": "Python",
       "languages": [
         "Python"
