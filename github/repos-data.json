@@ -1,6 +1,6 @@
 {
   "synced_at": "2026-12-23T16:54:54.043Z",
-  "total_repositories": 3,
+  "total_repositories": 4,
   "repositories": [
     {
       "name": "Android-resoulation-and-dpi-changer",
@@ -126,6 +126,69 @@
         "size_kb": 6,
         "default_branch": "main",
         "topics": []
+      }
+    },
+    {
+      "name": "zeroscript",
+      "full_name": "itsHaseebAkbar/zeroscript",
+      "description": "ZeroScript — a local-first visual website builder with a free canvas, responsive layouts, editable effects and motion, and clean website exports.",
+      "repo_code_url": "https://github.com/itsHaseebAkbar/zeroscript",
+      "live_demo_url": "https://itshaseebakbar.github.io/zeroscript/",
+      "has_pages": true,
+      "github_pages_url": "https://itshaseebakbar.github.io/zeroscript/",
+      "primary_language": "JavaScript",
+      "languages": [
+        "JavaScript",
+        "PHP",
+        "PowerShell",
+        "Batchfile"
+      ],
+      "languages_breakdown": {
+        "JavaScript": {
+          "bytes": 676761,
+          "percentage": 79.12
+        },
+        "PHP": {
+          "bytes": 171946,
+          "percentage": 20.1
+        },
+        "PowerShell": {
+          "bytes": 6430,
+          "percentage": 0.75
+        },
+        "Batchfile": {
+          "bytes": 237,
+          "percentage": 0.03
+        }
+      },
+      "last_updated": "2026-12-27T17:28:49Z",
+      "pushed_at": "2026-12-27T17:47:07Z",
+      "created_at": "2026-12-27T17:06:08Z",
+      "git_clone_url": "https://github.com/itsHaseebAkbar/zeroscript.git",
+      "git_clone_command": "git clone https://github.com/itsHaseebAkbar/zeroscript.git",
+      "stats": {
+        "stars": 0,
+        "forks": 0,
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 0,
+        "default_branch": "main",
+        "topics": [
+          "css",
+          "drag-and-drop",
+          "html",
+          "javascript",
+          "local-first",
+          "mariadb",
+          "no-code",
+          "open-source",
+          "php",
+          "responsive-design",
+          "visual-editor",
+          "web-design",
+          "website-builder",
+          "xampp"
+        ]
       }
     }
   ]

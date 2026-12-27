@@ -1,5 +1,22 @@
 [
   {
+    "url": "https://github.com/itsHaseebAkbar/zeroscript",
+    "images": [
+      {
+        "src": "https://itshaseebakbar.github.io/zeroscript/showcase-orbit.png",
+        "alt": "ZeroScript editor: Orbit creative studio with nested layers and selected gradient planet"
+      },
+      {
+        "src": "https://itshaseebakbar.github.io/zeroscript/showcase-monograph.png",
+        "alt": "ZeroScript editor: Monograph editorial layout with selected feature cover"
+      },
+      {
+        "src": "https://itshaseebakbar.github.io/zeroscript/showcase-signal.png",
+        "alt": "ZeroScript editor: Signal illustrative analytics dashboard with editable bars and cards"
+      }
+    ]
+  }
+  {
     "url": "https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer",
     "images": []
   },
@@ -10,5 +27,6 @@
   {
     "url": "https://github.com/itsHaseebAkbar/Internet-Downloader",
     "images": []
-  }
+  },
+  
 ]

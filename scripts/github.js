@@ -507,12 +507,14 @@ import { activationPoint, playDust } from "./desktop-dust.js";
     const displayNames = new Map([
         ["itshaseebakbar/android-resoulation-and-dpi-changer", "Android Resolution & DPI Changer"],
         ["itshaseebakbar/itshaseebakbar.github.io", "Portfolio website"],
-        ["itshaseebakbar/internet-downloader", "Internet Downloader"]
+        ["itshaseebakbar/internet-downloader", "Internet Downloader"],
+        ["itshaseebakbar/zeroscript", "ZeroScript"]
     ]);
     const descriptions = new Map([
         ["itshaseebakbar/android-resoulation-and-dpi-changer", "Change Android screen resolution and interface density using ADB."],
         ["itshaseebakbar/itshaseebakbar.github.io", "The source of this portfolio and its desktop-style navigation."],
-        ["itshaseebakbar/internet-downloader", "Download batches of links, with progress, pause, and cancel controls."]
+        ["itshaseebakbar/internet-downloader", "Download batches of links, with progress, pause, and cancel controls."],
+        ["itshaseebakbar/zeroscript", "A local-first visual website builder with a free canvas, responsive layouts, editable effects and motion, and portable website exports."]
     ]);
     const dateFormat = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
 
