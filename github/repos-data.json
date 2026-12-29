@@ -1,7 +1,74 @@
 {
-  "synced_at": "2026-12-23T16:54:54.043Z",
+  "synced_at": "2026-12-29T09:54:01.230Z",
   "total_repositories": 4,
   "repositories": [
+    {
+      "name": "zeroscript",
+      "full_name": "itsHaseebAkbar/zeroscript",
+      "description": "ZeroScript — a local-first visual website builder with a free canvas, responsive layouts, editable effects and motion, and clean website exports.",
+      "repo_code_url": "https://github.com/itsHaseebAkbar/zeroscript",
+      "live_demo_url": "https://itshaseebakbar.github.io/zeroscript/",
+      "has_pages": true,
+      "github_pages_url": "https://itshaseebakbar.github.io/zeroscript/",
+      "primary_language": "JavaScript",
+      "languages": [
+        "JavaScript",
+        "PHP",
+        "HTML",
+        "PowerShell",
+        "Batchfile"
+      ],
+      "languages_breakdown": {
+        "JavaScript": {
+          "bytes": 680645,
+          "percentage": 77.79
+        },
+        "PHP": {
+          "bytes": 171946,
+          "percentage": 19.65
+        },
+        "HTML": {
+          "bytes": 15680,
+          "percentage": 1.79
+        },
+        "PowerShell": {
+          "bytes": 6430,
+          "percentage": 0.73
+        },
+        "Batchfile": {
+          "bytes": 237,
+          "percentage": 0.03
+        }
+      },
+      "last_updated": "2026-12-27T19:46:49Z",
+      "pushed_at": "2026-12-27T21:19:46Z",
+      "created_at": "2026-12-27T17:06:08Z",
+      "git_clone_url": "https://github.com/itsHaseebAkbar/zeroscript.git",
+      "git_clone_command": "git clone https://github.com/itsHaseebAkbar/zeroscript.git",
+      "stats": {
+        "stars": 1,
+        "forks": 0,
+        "watchers": 1,
+        "open_issues": 0,
+        "size_kb": 1665,
+        "default_branch": "main",
+        "topics": [
+          "drag-and-drop",
+          "front-end-development",
+          "frontend",
+          "frontend-development",
+          "frontend-web",
+          "no-code",
+          "responsive-design",
+          "visual-editor",
+          "web-design",
+          "web-development",
+          "webapp",
+          "website-builder",
+          "website-design"
+        ]
+      }
+    },
     {
       "name": "Android-resoulation-and-dpi-changer",
       "full_name": "itsHaseebAkbar/Android-resoulation-and-dpi-changer",
@@ -21,7 +88,7 @@
         }
       },
       "last_updated": "2026-03-10T09:37:07Z",
-      "pushed_at": "2026-03-09T18:59:17Z",
+      "pushed_at": "2026-12-27T21:25:58Z",
       "created_at": "2023-04-28T16:06:05Z",
       "git_clone_url": "https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer.git",
       "git_clone_command": "git clone https://github.com/itsHaseebAkbar/Android-resoulation-and-dpi-changer.git",
@@ -30,7 +97,7 @@
         "forks": 2,
         "watchers": 3,
         "open_issues": 0,
-        "size_kb": 40,
+        "size_kb": 41,
         "default_branch": "main",
         "topics": [
           "adb",
@@ -64,20 +131,20 @@
       ],
       "languages_breakdown": {
         "JavaScript": {
-          "bytes": 82865,
-          "percentage": 47.1
+          "bytes": 83098,
+          "percentage": 47.17
         },
         "CSS": {
           "bytes": 67498,
-          "percentage": 38.36
+          "percentage": 38.31
         },
         "HTML": {
           "bytes": 25578,
-          "percentage": 14.54
+          "percentage": 14.52
         }
       },
       "last_updated": "2026-12-06T05:00:59Z",
-      "pushed_at": "2026-12-27T12:03:20Z",
+      "pushed_at": "2026-12-29T09:53:47Z",
       "created_at": "2023-06-11T02:57:40Z",
       "git_clone_url": "https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
       "git_clone_command": "git clone https://github.com/itsHaseebAkbar/itsHaseebAkbar.github.io.git",
@@ -86,7 +153,7 @@
         "forks": 0,
         "watchers": 1,
         "open_issues": 0,
-        "size_kb": 2025,
+        "size_kb": 2028,
         "default_branch": "main",
         "topics": [
           "portfolio",
@@ -126,69 +193,6 @@
         "size_kb": 6,
         "default_branch": "main",
         "topics": []
-      }
-    },
-    {
-      "name": "zeroscript",
-      "full_name": "itsHaseebAkbar/zeroscript",
-      "description": "ZeroScript — a local-first visual website builder with a free canvas, responsive layouts, editable effects and motion, and clean website exports.",
-      "repo_code_url": "https://github.com/itsHaseebAkbar/zeroscript",
-      "live_demo_url": "https://itshaseebakbar.github.io/zeroscript/",
-      "has_pages": true,
-      "github_pages_url": "https://itshaseebakbar.github.io/zeroscript/",
-      "primary_language": "JavaScript",
-      "languages": [
-        "JavaScript",
-        "PHP",
-        "PowerShell",
-        "Batchfile"
-      ],
-      "languages_breakdown": {
-        "JavaScript": {
-          "bytes": 676761,
-          "percentage": 79.12
-        },
-        "PHP": {
-          "bytes": 171946,
-          "percentage": 20.1
-        },
-        "PowerShell": {
-          "bytes": 6430,
-          "percentage": 0.75
-        },
-        "Batchfile": {
-          "bytes": 237,
-          "percentage": 0.03
-        }
-      },
-      "last_updated": "2026-12-27T17:28:49Z",
-      "pushed_at": "2026-12-27T17:47:07Z",
-      "created_at": "2026-12-27T17:06:08Z",
-      "git_clone_url": "https://github.com/itsHaseebAkbar/zeroscript.git",
-      "git_clone_command": "git clone https://github.com/itsHaseebAkbar/zeroscript.git",
-      "stats": {
-        "stars": 0,
-        "forks": 0,
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 0,
-        "default_branch": "main",
-        "topics": [
-          "css",
-          "drag-and-drop",
-          "html",
-          "javascript",
-          "local-first",
-          "mariadb",
-          "no-code",
-          "open-source",
-          "php",
-          "responsive-design",
-          "visual-editor",
-          "web-design",
-          "website-builder",
-          "xampp"
-        ]
       }
     }
   ]
